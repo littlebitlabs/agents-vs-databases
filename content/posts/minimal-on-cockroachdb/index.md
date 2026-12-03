@@ -4,7 +4,7 @@ description: "Load an HR dataset into CockroachDB with plain psql, kill a node w
 date: 2026-12-03
 draft: false
 tags: ["cockroachdb", "postgres", "api", "mcp"]
-series: ["Databases"]
+series: ["Database Quickstarts"]
 author: "Littlebit Labs"
 ---
 
@@ -158,19 +158,7 @@ On CockroachDB Cloud you can't split ranges or kill nodes yourself, but the layo
 
 That is the property the rest of this post leans on: the database under your API can lose a machine without the API noticing for more than a few seconds.
 
-## The cloud flow: CockroachDB Cloud
-
-We ran this on a Standard cluster (v26.2.11) in AWS Mumbai, three replicas in three zones. New organisations got a 30-day trial with $400 of credit in November 2026.
-
-1. **Create** a Standard cluster in the Cloud Console.
-2. **Create a SQL user** on the SQL Users page.
-3. **Allow your address** in the cluster's network settings.
-4. **Connect** with `psql` on port `26257` using `sslmode=verify-full sslrootcert=system` (libpq 16 or newer).
-5. **Load** the data with `./load-acme.sh`. It took 58 seconds from India to Mumbai.
-6. **Add** the same host to Minimal: type CockroachDB, SSL mode `verify-full`, database `acme_crdb`.
-7. **Delete** the cluster when you are done: turn off deletion protection first. This cannot be undone.
-
-You cannot split ranges or stop a node on Cloud, so use the local three-node cluster for that.
+**On the managed service:** the cloud setup and its output are in [CockroachDB on CockroachDB Cloud](../cloud-cockroachdb/).
 
 ## Part 2: the same tables as governed APIs
 

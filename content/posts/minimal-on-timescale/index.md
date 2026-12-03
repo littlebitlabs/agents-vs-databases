@@ -4,7 +4,7 @@ description: "Load a small HR dataset into TimescaleDB as plain Postgres SQL, tu
 date: 2026-12-03
 draft: false
 tags: ["timescaledb", "postgres", "api", "mcp"]
-series: ["Databases"]
+series: ["Database Quickstarts"]
 author: "Littlebit Labs"
 ---
 
@@ -183,16 +183,7 @@ GROUP BY 1;
 
 It reads like a view. Keep its name in mind: `attendance_monthly` comes back in part 2.
 
-## The cloud flow: Tiger Cloud
-
-We ran this on a Tiger Cloud service (PostgreSQL 18.7, TimescaleDB 2.32.1). Tiger Data's docs listed free services in `us-east-1` in November 2026.
-
-1. **Create** a service in the Tiger Cloud console.
-2. **Save the config file.** The password is shown once, in that download.
-3. **Note** the host `<service>.<project>.tsdb.cloud.timescale.com`, the port (it differs per service), user `tsdbadmin` and database `tsdb`.
-4. **Connect** with `psql` and `sslmode=require`, then load the data with `./load-acme.sh`.
-5. **Add** the same host and port to Minimal: type TimescaleDB, SSL mode `require`, database `tsdb`.
-6. **Delete** the service when you are done.
+**On the managed service:** the cloud setup and its output are in [TimescaleDB on Tiger Cloud](../cloud-timescale/).
 
 ## Part 2: the same tables as governed APIs
 

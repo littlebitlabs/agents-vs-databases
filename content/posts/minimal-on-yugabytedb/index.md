@@ -4,7 +4,7 @@ description: "Load a Postgres HR dataset into a three-node YugabyteDB cluster, l
 date: 2026-12-03
 draft: false
 tags: ["yugabytedb", "postgres", "api", "mcp"]
-series: ["Databases"]
+series: ["Database Quickstarts"]
 author: "Littlebit Labs"
 ---
 
@@ -199,18 +199,7 @@ The query returns the same 11 rows, and the plan shows the same 14 read requests
 
 Run the loader the instant `docker compose up` returns and `CREATE DATABASE` may fail with `Keyspace 'acme' already exists`, with no such database in sight. The cluster was still settling after the third node joined. Running the loader again worked. It happened to me once; `--wait` plus a second try is the whole fix.
 
-## The cloud flow: YugabyteDB Aeon Sandbox
-
-We ran this on a free Sandbox (one node, AWS us-east-1, `2026.1.3.1`). The console offered it with no card, one per organisation, in November 2026.
-
-1. **Create** a Sandbox cluster in the Aeon console and keep the `admin` password it gives you.
-2. **Allow your address.** Assign an IP allow list to the cluster; nothing connects without one.
-3. **Connect** with `psql` to `us-east-1.<cluster-id>.aws.yugabyte.cloud`, port `5433`, `sslmode=require`.
-4. **Load** the data with `./load-acme.sh`. It took 51 seconds from our laptop.
-5. **Add** the same host to Minimal: type YugabyteDB, SSL mode `require`.
-6. **Delete** the cluster when you are done.
-
-A Sandbox is a single node, so use the local three-node cluster to see a node stop.
+**On the managed service:** the cloud setup and its output are in [YugabyteDB on YugabyteDB Aeon](../cloud-yugabytedb/).
 
 ## Part 2: the same tables as governed APIs
 

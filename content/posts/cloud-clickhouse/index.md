@@ -1,16 +1,23 @@
 ---
-title: "ClickHouse Cloud: connect it to Minimal"
-description: "Create the ClickHouse Cloud service, connect to it, load a small HR dataset and serve it through Minimal. With the output from our run."
+title: "Minimal + ClickHouse Cloud: cloud setup to governed API"
+description: "Connect Minimal to ClickHouse Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
+summary: "Connect Minimal to ClickHouse Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
 date: 2026-12-03
 draft: false
 tags: ["clickhouse", "mcp", "database access", "rest", "audit"]
 series: ["Cloud Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + ClickHouse Cloud: cloud setup to governed API"
+  relative: true
 ---
 
 This is the cloud side of our [ClickHouse quickstart](../minimal-on-clickhouse-cloud/): how we set up ClickHouse Cloud, connected to it and ran Minimal against it. The scripts are in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/clickhouse).
 
 *Disclosure: Littlebit Labs makes Minimal.*
+
+![The cloud setup: scripts on a laptop load ClickHouse Cloud; apps and AI agents reach it through Minimal with a token.](architecture.svg)
 
 1. **Create** a ClickHouse Cloud service (we used a trial service).
 2. **Load** the data over HTTPS, port `8443`, with the quickstart's `load-acme.sh`.

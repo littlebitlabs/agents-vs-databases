@@ -1,11 +1,16 @@
 ---
-title: "Instant governed REST + MCP APIs on CockroachDB"
-description: "Load an HR dataset into CockroachDB with plain psql, kill a node while an ordinary query keeps answering, then serve the tables as REST and MCP APIs with per-table governance. Real commands, real output."
+title: "Minimal + CockroachDB: governed APIs without the keys"
+description: "Minimal serves CockroachDB as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
+summary: "Minimal serves CockroachDB as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
 date: 2026-12-03
 draft: false
 tags: ["cockroachdb", "postgres", "api", "mcp"]
 series: ["Database Quickstarts"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + CockroachDB: governed APIs without the keys"
+  relative: true
 ---
 
 *Disclosure: Littlebit Labs makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
@@ -15,6 +20,10 @@ CockroachDB is a distributed SQL database that speaks the Postgres protocol. It 
 Everything below was run for this post. The output is pasted from the transcripts in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/cockroachdb).
 
 {{< video id="SslErrXX08M" title="Minimal on CockroachDB: full walkthrough" >}}
+
+## How it fits together
+
+![Architecture: apps and AI agents call Minimal with a token; Minimal checks the table lock and permission template before it queries CockroachDB.](architecture.svg)
 
 ## The dataset
 

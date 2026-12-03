@@ -1,11 +1,16 @@
 ---
-title: "Instant governed REST + MCP APIs on TimescaleDB"
-description: "Load a small HR dataset into TimescaleDB as plain Postgres SQL, turn one table into a hypertable, roll it up by month with a continuous aggregate, then serve the tables and the roll-up as REST and MCP APIs with per-table governance. Real commands, real output."
+title: "Minimal + TimescaleDB: governed APIs without the keys"
+description: "Minimal serves TimescaleDB as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
+summary: "Minimal serves TimescaleDB as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
 date: 2026-12-03
 draft: false
 tags: ["timescaledb", "postgres", "api", "mcp"]
 series: ["Database Quickstarts"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + TimescaleDB: governed APIs without the keys"
+  relative: true
 ---
 
 *Disclosure: Littlebit Labs makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
@@ -15,6 +20,10 @@ TimescaleDB is Postgres with time built in. You keep your tables, your SQL and y
 Everything below was run for this post. The output is pasted from the transcripts in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/timescale).
 
 {{< video id="6p9yx_QTuXQ" title="Minimal on TimescaleDB: full walkthrough" >}}
+
+## How it fits together
+
+![Architecture: apps and AI agents call Minimal with a token; Minimal checks the table lock and permission template before it queries TimescaleDB.](architecture.svg)
 
 ## The dataset
 

@@ -1,16 +1,23 @@
 ---
-title: "TiDB Cloud Starter: connect it to Minimal"
-description: "Create the TiDB Cloud Starter service, connect to it, load a small HR dataset and serve it through Minimal. With the output from our run."
+title: "Minimal + TiDB Cloud: cloud setup to governed API"
+description: "Connect Minimal to TiDB Cloud Starter and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
+summary: "Connect Minimal to TiDB Cloud Starter and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
 date: 2026-12-03
 draft: false
 tags: ["tidb", "mysql", "api", "mcp"]
 series: ["Cloud Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + TiDB Cloud: cloud setup to governed API"
+  relative: true
 ---
 
 This is the cloud side of our [TiDB quickstart](../minimal-on-tidb/): how we set up TiDB Cloud Starter, connected to it and ran Minimal against it. The scripts are in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/tidb).
 
 *Disclosure: Littlebit Labs makes Minimal.*
+
+![The cloud setup: scripts on a laptop load TiDB Cloud Starter; apps and AI agents reach it through Minimal with a token.](architecture.svg)
 
 We ran this on a Starter instance (TiDB v8.5.3) in AWS Singapore. Offer details are as we read them in November 2026; check them before you start.
 

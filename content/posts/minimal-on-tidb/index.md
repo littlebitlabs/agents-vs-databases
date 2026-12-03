@@ -1,11 +1,16 @@
 ---
-title: "Instant governed REST + MCP APIs on TiDB"
-description: "Load a small HR dataset into TiDB Cloud Starter with a stock mysql client, run one HTAP query on TiFlash, then serve the same tables as REST and MCP APIs with per-table governance. Real commands, real output."
+title: "Minimal + TiDB: governed APIs without the keys"
+description: "Minimal serves TiDB as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
+summary: "Minimal serves TiDB as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
 date: 2026-12-03
 draft: false
 tags: ["tidb", "mysql", "api", "mcp"]
 series: ["Database Quickstarts"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + TiDB: governed APIs without the keys"
+  relative: true
 ---
 
 *Disclosure: Littlebit Labs makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
@@ -15,6 +20,10 @@ TiDB speaks the MySQL protocol, and it can keep a columnar copy of a table next 
 Everything below was run for this post. The output is pasted from the transcripts in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/tidb).
 
 {{< video id="zAEYiSH-J1U" title="Minimal on TiDB: full walkthrough" >}}
+
+## How it fits together
+
+![Architecture: apps and AI agents call Minimal with a token; Minimal checks the table lock and permission template before it queries TiDB.](architecture.svg)
 
 ## The dataset
 

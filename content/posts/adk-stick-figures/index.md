@@ -15,6 +15,8 @@ Our example is Rosterly, a staffing copilot for a small cafe group.
 
 **The takeaway:** Without Minimal, a human's yes is the last gate. With Minimal, even an approved delete is refused when the table is locked.
 
+{{< video id="EHL7Efy3uCM" title="Demo film: an agent that must ask first" >}}
+
 ## 1. The agent wants the password
 
 ![Panel 1: a stick figure labelled ADK agent holds a key and says it will keep the database password because it is handy, while a worried stick figure labelled Cafe owner asks, even for deleting?](panel-1.svg)

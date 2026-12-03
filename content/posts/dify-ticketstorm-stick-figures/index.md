@@ -13,6 +13,8 @@ This is the short, drawn version of [the full Ticketstorm post](../dify-ticketst
 
 **The takeaway:** Without Minimal, you write and secure the whole backend yourself. With Minimal, one Custom API and role rules sold 100 of 100 seats, none twice, in the recorded run.
 
+{{< video id="NfBB_b23qBI" title="Demo film: 2,000 bots attack a flash-sale backend" >}}
+
 ## 1. Two buyers, one seat
 
 ![Panel 1: two stick figures, Buyer A and Buyer B, both shout that seat 42 is theirs; between them a single chair numbered 42 under a sign reading last seat left.](panel-1.svg)

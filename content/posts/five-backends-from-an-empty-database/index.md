@@ -105,7 +105,7 @@ Watch the food-delivery crash course first — it is the longest and carries the
 - These are tutorials on synthetic data and a local stack, not production case studies. The staged races prove correctness under the staged contention (ten to thirteen rounds, two or three concurrent callers), not performance at scale; no latency claims are made.
 - The race scoreboards shown in the carousel are from the films' own scripted runs — re-run the scripts and the transcripts will differ in detail.
 - The "both patients got the slot" / "two winners" screens that appear in some films are the deliberately naive versions, shown so the fixed one has something to beat; the captions above quote only the fixed versions' results.
-- The films are unpublished (placeholder embeds above) and, as with this whole batch, the narration has not yet had a human listen.
+- As with this whole batch, the narration has not yet had a human listen.
 
 ## Next
 

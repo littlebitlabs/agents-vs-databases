@@ -10,7 +10,7 @@ author: "Littlebit Labs"
 
 Somewhere in your backlog right now is a ticket that says "expose the orders table". It is estimated at one point, because it's just a GET.
 
-The film below is 70 seconds of what actually happens to that ticket. We made it because every developer we talk to has lived it, and because the punchline changed recently: the four-hundredth caller of your hand-written endpoint is no longer a person with a browser. It is an agent, trying filter combinations nobody tested, at machine speed.
+Our 70-second film, not yet published, shows what actually happens to that ticket. We made it because every developer we talk to has lived it, and because the punchline changed recently: the four-hundredth caller of your hand-written endpoint is no longer a person with a browser. It is an agent, trying filter combinations nobody tested, at machine speed.
 
 {{< video id="TODO" title="Adding one endpoint: a brief tragedy" >}}
 
@@ -92,7 +92,7 @@ The film ends with a line we kept on purpose: *"Yes, it's our product. But the t
 
 - The film makes no metric or customer claims. The six stages are its own copy; the 400-calls line is in-film fiction.
 - The storyline-2 frames are motion graphics, not screen recordings — for the real thing running, watch [the ClickHouse film](../minimal-on-clickhouse-cloud/) instead.
-- The film is unpublished (placeholder embed above) and its narration has not yet had a human listen.
+- The film is unpublished and its narration has not yet had a human listen.
 
 ## Next
 

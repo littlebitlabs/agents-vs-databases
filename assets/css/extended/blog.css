@@ -15,9 +15,6 @@
 .carousel-dots button { width: 0.6rem; height: 0.6rem; padding: 0; background: var(--border); }
 .carousel-dots button[aria-current="true"] { background: var(--primary); }
 
-.video-placeholder { display: flex; flex-direction: column; gap: 0.3rem; align-items: center; justify-content: center; text-align: center; aspect-ratio: 16 / 9; margin: 1.5rem 0; padding: 1rem; border: 2px dashed var(--border); border-radius: 12px; background: var(--entry); color: var(--secondary); }
-.video-placeholder strong { color: var(--primary); }
-
 .post-content img { max-width: 100%; height: auto; }
 
 /* Curated home (layouts/home.html) */

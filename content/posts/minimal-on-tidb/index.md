@@ -8,7 +8,7 @@ series: ["Databases"]
 author: "Littlebit Labs"
 ---
 
-*Disclosure: I'm the CTO at Littlebit Labs, which makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
+*Disclosure: Littlebit Labs makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
 
 TiDB speaks the MySQL protocol, and it can keep a columnar copy of a table next to the row store. So one database can take the writes and answer the reports. This post tries both on a small dataset, on a free TiDB Cloud Starter instance. Then it puts a governed API over the same tables: REST and MCP, with a token, a permission template, and a table lock you can flip to watch a `403` appear.
 

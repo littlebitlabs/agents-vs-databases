@@ -4,7 +4,7 @@ description: "Load a small HR dataset into RisingWave with plain psql, keep a ma
 date: 2026-12-03
 draft: false
 tags: ["risingwave", "postgres", "api", "mcp"]
-series: ["Databases"]
+series: ["Database Quickstarts"]
 author: "Littlebit Labs"
 ---
 
@@ -169,16 +169,7 @@ To see why, put `EXPLAIN` in front of the `CREATE MATERIALIZED VIEW`. The plan i
 
 Every operator is a `Stream…` operator. `StreamHashAgg` keeps a sum and two counts per department, so one new punch changes one group.
 
-## The cloud flow: RisingWave Cloud
-
-We ran this on a trial cluster (RisingWave v3.1.1) in AWS Singapore. There is no free tier: as of November 2026 it was a 7-day trial, then pay as you go.
-
-1. **Create** a Basic cluster in the RisingWave Cloud console.
-2. **Create a database user.** The default user signs in with a token that lasts 2 hours; a user you create has a permanent password.
-3. **Copy** the host, port `4566` and user from the project's Connect dialog. TLS is on by default.
-4. **Check** the connection with `psql`, then load the data with `./load-acme.sh`.
-5. **Add** the same host to Minimal: type RisingWave, SSL mode `require`, database `acme`.
-6. **Delete** the project before day 7 if you do not want to pay.
+**On the managed service:** the cloud setup and its output are in [RisingWave on RisingWave Cloud](../cloud-risingwave/).
 
 ## Part 2: the same tables and the view as governed APIs
 

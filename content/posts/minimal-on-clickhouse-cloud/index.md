@@ -4,7 +4,7 @@ description: "Point Minimal at a ClickHouse Cloud service: index 8 tables, assig
 date: 2026-11-23
 draft: false
 tags: ["clickhouse", "mcp", "database access", "rest", "audit"]
-series: ["Databases"]
+series: ["Database Quickstarts"]
 author: "Littlebit Labs"
 ---
 
@@ -45,12 +45,7 @@ A note on sources: everything below comes from one recorded run and its producti
 - **Recording:** a live screen recording of Minimal Studio, with the ClickHouse host blurred or replaced throughout. Two beats (assigning the template, unlocking the table) are sped up 2.15–2.6×; the rest is real time. Recorded 2026-11-22.
 - **End card claim:** "14 databases today, ClickHouse among them."
 
-## The cloud flow
-
-1. **Create** a ClickHouse Cloud service (we used a trial service).
-2. **Load** the data over HTTPS, port `8443`, with the quickstart's `load-acme.sh`.
-3. **Add** the service to Minimal over the native protocol: port `9440` with TLS.
-4. **Delete** the service when you are done.
+**On the managed service:** the cloud setup and its output are in [ClickHouse on ClickHouse Cloud](../cloud-clickhouse/).
 
 ## How it fits together
 

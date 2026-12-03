@@ -1,7 +1,7 @@
 ---
-title: "Minimal + PhoenixAI: APIs for AI agents"
-description: "The access layer between your AI agents and PhoenixAI Cloud. Callers hold a token, never the database password. Cloud setup and output from our run."
-summary: "The access layer between your AI agents and PhoenixAI Cloud. Callers hold a token, never the database password. Cloud setup and output from our run."
+title: "Minimal + PhoenixAI: MCP + REST for AI agents"
+description: "Serve PhoenixAI Cloud to AI agents over MCP and to apps over REST, with a token, never the database password. Cloud setup and the output from our run."
+summary: "Serve PhoenixAI Cloud to AI agents over MCP and to apps over REST, with a token, never the database password. Cloud setup and the output from our run."
 date: 2026-12-03
 draft: false
 tags: ["starrocks", "olap", "api", "mcp"]
@@ -9,7 +9,7 @@ series: ["Cloud Databases"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "Minimal + PhoenixAI: APIs for AI agents"
+  alt: "Minimal + PhoenixAI: MCP + REST for AI agents"
   relative: true
 ---
 

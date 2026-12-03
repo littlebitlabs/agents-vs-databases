@@ -1,7 +1,7 @@
 ---
-title: "Minimal + Tiger Cloud: cloud setup to governed API"
-description: "Connect Minimal to Tiger Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
-summary: "Connect Minimal to Tiger Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
+title: "Minimal + Tiger Cloud: APIs for AI agents"
+description: "The access layer between your AI agents and Tiger Cloud. Callers hold a token, never the database password. Cloud setup and output from our run."
+summary: "The access layer between your AI agents and Tiger Cloud. Callers hold a token, never the database password. Cloud setup and output from our run."
 date: 2026-12-03
 draft: false
 tags: ["timescaledb", "postgres", "api", "mcp"]
@@ -9,7 +9,7 @@ series: ["Cloud Databases"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "Minimal + Tiger Cloud: cloud setup to governed API"
+  alt: "Minimal + Tiger Cloud: APIs for AI agents"
   relative: true
 ---
 

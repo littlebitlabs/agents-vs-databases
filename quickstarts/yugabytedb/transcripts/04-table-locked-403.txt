@@ -1,0 +1,10 @@
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/pg/acme_yb/department?pg=0&ps=3&oy=id.as"
+[{"cost_centre":"CC-1000","created_at":"2021-01-04T00:00:00Z","head_email":"head.engineering@acme.example","id":1,"name":"Engineering"},{"cost_centre":"CC-1007","created_at":"2021-01-04T00:00:00Z","head_email":"head.platform@acme.example","id":2,"name":"Platform"},{"cost_centre":"CC-1014","created_at":"2021-01-04T00:00:00Z","head_email":"head.data@acme.example","id":3,"name":"Data"}]
+
+HTTP 200
+
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/pg/acme_yb/salary?pg=0&ps=3&oy=id.as&fc=id,employee_id,amount,currency"
+{"code":403,"status":"Forbidden","message":"insufficient permissions for this operation on this table, got [admin]"}
+
+HTTP 403
+

@@ -1,0 +1,14 @@
+# Audit log: Minimal Studio > Activity Log, filtered to the ClickHouse path "/ch/acme/" (Organization tab, 100 per page)
+# Typed from the screen (still 18). Newest first. Two callers: the REST token's owner (admin) and the MCP agent (mcp:demo).
+# Times are as the page displays them.
+TOTAL CALLS 6   SUCCESSFUL 3   ERRORS 3   AVG LATENCY 29.3ms
+
+METHOD  STATUS  PATH                                                       USER      LATENCY   TYPE  TIME
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/ch/acme/salary          mcp:demo  193us     auto  07:57:31
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/ch/acme/department      mcp:demo  55.9ms    auto  07:57:27
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/ch/acme/department      admin     59.8ms    auto  07:57:15
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/ch/acme/salary          admin     112us     auto  07:57:15
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/ch/acme/salary          mcp:demo  285us     auto  07:56:41
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/ch/acme/department      mcp:demo  59.6ms    auto  07:56:39
+
+# Note: the first call after ClickHouse Cloud had been idle took 10211.5 ms (service wake-up); it is not in this window.

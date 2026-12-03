@@ -1,0 +1,17 @@
+# MCP beat: the same table governance, through the MCP door
+# Door: http://localhost:3046/minimal/mcp/rpc/v1   (token: type "MCP agent", owner mcp:demo, role admin; not shown)
+# State: MCP read opened on acme_sr.department only; acme_sr.salary read locked table-wide.
+$ ./mcp.sh
+$ tools/list
+115 tools
+
+$ tools/call start_ai_session   -> session started (id sent as X-Session-Id)
+
+$ tools/call auto_read_rows
+  {"type":"ms","schema":"acme_sr","table":"department","page_size":3,"page_number":0,"query":{"oy":"id.as"}}
+[{"cost_centre":"CC-1000","created_at":"2021-01-04T00:00:00Z","head_email":"head.engineering@acme.example","id":1,"name":"Engineering"},{"cost_centre":"CC-1007","created_at":"2021-01-04T00:00:00Z","head_email":"head.platform@acme.example","id":2,"name":"Platform"},{"cost_centre":"CC-1014","created_at":"2021-01-04T00:00:00Z","head_email":"head.data@acme.example","id":3,"name":"Data"}]
+
+$ tools/call auto_read_rows
+  {"type":"ms","schema":"acme_sr","table":"salary","page_size":3,"page_number":0,"query":{"oy":"id.as"}}
+the API answered 403 Forbidden: {"code":403,"status":"Forbidden","message":"insufficient permissions for this operation on this table, got [admin]"}
+

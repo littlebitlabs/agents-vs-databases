@@ -12,7 +12,7 @@ author: "Littlebit Labs"
 
 TiDB speaks the MySQL protocol, and it can keep a columnar copy of a table next to the row store. So one database can take the writes and answer the reports. This post tries both on a small dataset, on a free TiDB Cloud Starter instance. Then it puts a governed API over the same tables: REST and MCP, with a token, a permission template, and a table lock you can flip to watch a `403` appear.
 
-Everything below was run for this post. The output is pasted from the transcripts in the quickstart repo (link coming).
+Everything below was run for this post. The output is pasted from the transcripts in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/tidb).
 
 {{< video id="zAEYiSH-J1U" title="Minimal on TiDB: full walkthrough" >}}
 
@@ -289,6 +289,6 @@ Look at the latency column. One read took 3622.4 ms and another took 54.7 ms. Th
 
 More films: [short cut](https://youtu.be/Rym-4HMcbKE) · [Studio walkthrough](https://youtu.be/RfVbfOeY_QQ) · [under a minute](https://youtube.com/shorts/8Qr4oxkgE_s).
 
-The quickstart (converter, loader, queries, smoke scripts and every transcript quoted above) is not public yet (link coming). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=tidb&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=tidb&utm_medium=blog&utm_campaign=tier3.
+The quickstart (converter, loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/tidb). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=tidb&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=tidb&utm_medium=blog&utm_campaign=tier3.
 
 If you run the quickstart and something does not match this post, tell us: hello@littlebitlabs.com.

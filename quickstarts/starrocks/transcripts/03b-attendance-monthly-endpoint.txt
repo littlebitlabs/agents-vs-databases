@@ -1,0 +1,13 @@
+# The same call Studio's Auto API page makes in still 14: the async materialized view as an endpoint, first 10 rows
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/attendance_monthly?pg=0&ps=10&oy=month.as,department_id.as"    # rows printed one per line
+{"department": "Engineering", "department_id": 1, "hours": "345.50", "month": "2025-08-01T00:00:00Z", "punches": 45}
+{"department": "Platform", "department_id": 2, "hours": "280.05", "month": "2025-08-01T00:00:00Z", "punches": 36}
+{"department": "Data", "department_id": 3, "hours": "783.55", "month": "2025-08-01T00:00:00Z", "punches": 99}
+{"department": "Security", "department_id": 4, "hours": "949.92", "month": "2025-08-01T00:00:00Z", "punches": 117}
+{"department": "Design", "department_id": 5, "hours": "779.85", "month": "2025-08-01T00:00:00Z", "punches": 99}
+{"department": "Product", "department_id": 6, "hours": "503.13", "month": "2025-08-01T00:00:00Z", "punches": 63}
+{"department": "Finance", "department_id": 7, "hours": "502.65", "month": "2025-08-01T00:00:00Z", "punches": 63}
+{"department": "People", "department_id": 8, "hours": "1013.09", "month": "2025-08-01T00:00:00Z", "punches": 126}
+{"department": "Legal", "department_id": 9, "hours": "993.90", "month": "2025-08-01T00:00:00Z", "punches": 126}
+{"department": "Support", "department_id": 10, "hours": "1012.32", "month": "2025-08-01T00:00:00Z", "punches": 126}
+HTTP 200

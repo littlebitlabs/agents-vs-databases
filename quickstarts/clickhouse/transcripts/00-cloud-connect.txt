@@ -1,0 +1,2 @@
+$ curl --user "default:$CLICKHOUSE_PASSWORD" --data-binary 'SELECT version()' https://<service-id>.<region>.aws.clickhouse.cloud:8443
+26.6.1.2455

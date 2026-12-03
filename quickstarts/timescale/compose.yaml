@@ -1,0 +1,10 @@
+# Self-hosted TimescaleDB for the quickstart. The password comes from your environment:
+#   export TSDB_PASSWORD='...'; docker compose up -d
+services:
+  timescaledb:
+    image: timescale/timescaledb:2.32.1-pg17
+    environment:
+      POSTGRES_PASSWORD: ${TSDB_PASSWORD:?set TSDB_PASSWORD}
+      POSTGRES_DB: ${TSDB_DB:-tsdb}
+    ports:
+      - "127.0.0.1:${TSDB_PORT:-5432}:5432"

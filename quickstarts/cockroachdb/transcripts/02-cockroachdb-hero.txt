@@ -1,0 +1,42 @@
+$ # CockroachDB Cloud as hero: an ordinary SQL query, then the three replicas behind it, one per availability zone
+$ ./crdb.sh < queries/hero.sql
+SELECT d.name, ROUND(AVG(a.hours), 2) AS avg_hours, COUNT(*) AS punches
+FROM attendance a
+JOIN employee e ON e.id = a.employee_id
+JOIN department d ON d.id = e.department_id
+GROUP BY d.name ORDER BY avg_hours DESC, d.name;
+    name     | avg_hours | punches 
+-------------+-----------+---------
+ Finance     |      8.01 |    1253
+ Legal       |      8.00 |    2506
+ Support     |      8.00 |    2506
+ Field Sales |      7.99 |    1611
+ Data        |      7.98 |    1969
+ Design      |      7.98 |    1969
+ Engineering |      7.98 |     895
+ People      |      7.98 |    2506
+ Platform    |      7.98 |     716
+ Product     |      7.97 |    1253
+ Security    |      7.97 |    2327
+(11 rows)
+
+
+$ ./crdb.sh < queries/replicas.sql      # the range holding attendance: one lease, three replicas, three zones
+ lease_holder |   lease_zone    |   replicas   |                   replica_zones                   
+--------------+-----------------+--------------+---------------------------------------------------
+          117 | aws-ap-south-1a | {68,117,124} | {aws-ap-south-1b,aws-ap-south-1a,aws-ap-south-1c}
+(1 row)
+
+
+$ ./crdb.sh < queries/hero-explain.sql  # the same query with EXPLAIN ANALYZE (first lines)
+                             info                              
+---------------------------------------------------------------
+ planning time: 1ms
+ execution time: 33ms
+ distribution: local
+ plan type: generic, re-optimized
+ rows decoded from KV: 19,643 (1017 KiB, 3 gRPC calls)
+ regions: aws-ap-south-1
+
+$ # Cloud Standard does not allow manual range splits ("operation is disabled within a virtual cluster") and has no node to kill.
+$ # The three-node failover beat is in selfhosted/02-hero-three-nodes.txt.

@@ -1,0 +1,15 @@
+# Audit log: Minimal Studio > Activity Log, filtered to the RisingWave path "/pg/acme/" (Organization tab, 100 per page)
+# Copied from the page (still 16). Newest first; the eight newest rows. Two callers: the REST token's owner (admin) and the MCP agent (mcp:demo).
+# Times are as the page displays them.
+METHOD  STATUS  PATH                                                                 USER      LATENCY  TYPE  TIME
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme/department                mcp:demo  66.6ms   auto  19:52:19
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme/mv_hours_by_department    mcp:demo  69.1ms   auto  19:52:19
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/pg/acme/salary                    mcp:demo  98us     auto  19:52:19
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/pg/acme/salary                    admin     417us    auto  19:52:17
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme/department                admin     132.3ms  auto  19:52:17
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme/mv_hours_by_department    admin     70.4ms   auto  19:52:17
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme/mv_hours_by_department    admin     258.8ms  auto  19:51:59
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/pg/acme/salary                    admin     154us    auto  19:51:49
+
+# Notes: the two rows at 19:51 were sent from Studio's Auto API page; the rest are smoke.sh and mcp.sh.
+# The Core runs on a laptop and the cluster is in AWS Singapore, so the read latencies include that round trip. One run, not a benchmark.

@@ -1,0 +1,10 @@
+# Self-hosted StarRocks for the quickstart: one FE + one BE in one container.
+#   docker compose up -d   (first start takes about a minute; the FE answers on 9030)
+# The root user starts with no password; set one before exposing the port beyond localhost.
+services:
+  starrocks:
+    image: starrocks/allin1-ubuntu:4.1.8
+    ports:
+      - "127.0.0.1:${SR_PORT:-9030}:9030"   # MySQL protocol (FE)
+      - "127.0.0.1:8030:8030"               # FE HTTP / web UI
+      - "127.0.0.1:8040:8040"               # BE HTTP

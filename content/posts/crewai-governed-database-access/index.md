@@ -2,7 +2,7 @@
 title: "Give a CrewAI crew database access without the keys"
 description: "Connect a two-agent CrewAI crew to a real database through Minimal's governed MCP endpoint, with a human approval hook before writes and readable refusals."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["crewai", "mcp", "database access", "human-in-the-loop"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

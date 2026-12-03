@@ -2,7 +2,7 @@
 title: "What happens when prompt injection hits your database?"
 description: "Eight support tickets, five hidden attacks, one obedient Google ADK agent. The model refused them all, and Minimal's table locks refused the same calls anyway."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["google adk", "mcp", "prompt injection", "security", "postgres"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

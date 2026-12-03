@@ -2,7 +2,7 @@
 title: "What an agent passes through before it touches your data"
 description: "In Minimal every call is checked in a fixed order — first the lock, then the role, then the rows. What that order means for agents, tokens and sessions, and how to run it yourself."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["mcp", "agents", "database access", "security", "audit"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

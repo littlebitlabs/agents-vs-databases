@@ -2,7 +2,7 @@
 title: "A stick-figure guide to self-hosting Minimal"
 description: "The Pitstop install as a six-panel comic: one compose file, an IP bouncer, a secret typed silently, ten datasets, and a tour that prints Done."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["pitstop", "self-hosted", "docker", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

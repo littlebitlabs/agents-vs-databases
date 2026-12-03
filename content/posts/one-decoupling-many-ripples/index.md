@@ -2,7 +2,7 @@
 title: "One decoupling, many ripples"
 description: "When code volume stops tracking schema size, the ripples reach reviews, deploys, incidents and clients. An essay on Minimal's core mechanism."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["minimal", "architecture", "essay"]
 series: ["Ripple Effects"]
 author: "Littlebit Labs"

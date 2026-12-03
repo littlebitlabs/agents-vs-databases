@@ -2,7 +2,7 @@
 title: "A control plane for data access"
 description: "Networking solved this twenty years ago: declare policy centrally, enforce it on the path. Data access in the agent era is still pre-SDN — policy smeared across middleware, ORM callbacks, gateways and prompts."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["architecture", "database access", "agents", "policy"]
 series: ["Why Minimal"]
 author: "Littlebit Labs"

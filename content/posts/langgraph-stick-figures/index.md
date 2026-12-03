@@ -2,7 +2,7 @@
 title: "A stick-figure guide to giving a LangGraph agent a database"
 description: "The LangGraph and Minimal walkthrough as a six-panel stick-figure comic: a token instead of keys, reads, approved writes, and a locked table that says no."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["langgraph", "mcp", "database access", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

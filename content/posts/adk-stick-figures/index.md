@@ -2,7 +2,7 @@
 title: "A stick-figure guide to giving an ADK agent a database"
 description: "The Google ADK and Minimal walkthrough as a seven-panel comic: an agent that asks first, then gets told no by a locked delete, even after the human says yes."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["google adk", "mcp", "database access", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

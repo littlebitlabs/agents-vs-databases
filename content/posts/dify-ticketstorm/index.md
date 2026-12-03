@@ -2,7 +2,7 @@
 title: "2,000 bots, 100 seats: a Dify and Minimal flash sale"
 description: "2,000 simulated buyers hit a Minimal ticket API for 100 seats, then a Dify agent wrote the post-mortem from ClickHouse. What held, and the limits."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["dify", "mcp", "database access", "postgres", "clickhouse"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

@@ -2,7 +2,7 @@
 title: "Let a Dify agent analyse your data without seeing emails"
 description: "Build a Dify analytics chatflow on ClickHouse through Minimal: the agent gets aggregate numbers, while raw reads, emails and deletes are refused."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["dify", "clickhouse", "mcp", "analytics", "database access"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

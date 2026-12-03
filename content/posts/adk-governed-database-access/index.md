@@ -2,7 +2,7 @@
 title: "Give a Google ADK agent database access without the keys"
 description: "Connect a Google ADK agent to a real database through Minimal's governed MCP endpoint: ADK pauses every write for a human, and a locked delete still says no."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["google adk", "mcp", "database access", "human-in-the-loop"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

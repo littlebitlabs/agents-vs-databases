@@ -2,7 +2,7 @@
 title: "Give a LangGraph agent database access without the keys"
 description: "Connect a LangGraph agent to a real database through Minimal's governed MCP endpoint, with human approval before every write and readable refusals."
 date: 2026-11-22
-draft: true
+draft: false
 tags: ["langgraph", "mcp", "database access", "human-in-the-loop"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

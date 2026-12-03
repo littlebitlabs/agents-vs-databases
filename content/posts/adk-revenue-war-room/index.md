@@ -2,7 +2,7 @@
 title: "A multi-agent revenue war room over ClickHouse"
 description: "Three Google ADK agents find why revenue fell 32% in a million ClickHouse events, then log the fix, while Minimal sets what each may read or write."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["google adk", "clickhouse", "mcp", "multi-agent", "database access"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

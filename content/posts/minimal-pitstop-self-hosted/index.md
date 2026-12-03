@@ -2,7 +2,7 @@
 title: "Self-host Minimal from one Docker Compose file"
 description: "Pitstop runs Minimal with sign-in, an API gateway, TLS, a sample dataset and a sample app from one Docker Compose file, with a tour that proves it works."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["pitstop", "self-hosted", "docker", "database access"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

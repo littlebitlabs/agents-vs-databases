@@ -2,7 +2,7 @@
 title: "A stick-figure guide to prompt injection and your database"
 description: "The Injection Gauntlet as an eight-panel comic: a hijacked support agent, the model that said no, and the table locks that held when the model was removed."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["google adk", "mcp", "prompt injection", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

@@ -2,7 +2,7 @@
 title: "The cost of the code you never write"
 description: "Owned code is a perpetuity: read, upgraded and re-audited every year. An essay on what that annuity costs, and what leaves the bill when code goes unwritten."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["minimal", "tco", "essay"]
 series: ["Ripple Effects"]
 author: "Littlebit Labs"

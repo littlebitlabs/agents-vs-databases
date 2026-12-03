@@ -2,7 +2,7 @@
 title: "A stick-figure guide to a 2,000-bot flash sale"
 description: "Seven panels on how one Minimal API sold 100 seats once each, refused every cheat, and let a Dify agent write the post-mortem: no app server, no raw rows."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["dify", "mcp", "database access", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

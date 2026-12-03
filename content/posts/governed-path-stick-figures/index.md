@@ -2,7 +2,7 @@
 title: "A stick-figure guide to the governed path"
 description: "Why people build rogue CSV extracts, and why they stop when the sanctioned path is instant: a seven-panel comic about security that comes from convenience."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["minimal", "security", "governance", "explainer"]
 series: ["Ripple Effects"]
 author: "Littlebit Labs"

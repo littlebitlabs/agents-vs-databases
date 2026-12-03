@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="t" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<title id="t">tickets/claim: the whole claim logic</title>
+<rect width="1440" height="900" fill="#0a0d12"/>
+<rect x="60" y="60" width="1320" height="780" rx="18" fill="#121821" stroke="#232c3a" stroke-width="2"/>
+<circle cx="104" cy="106" r="9" fill="#ff5d5d"/><circle cx="136" cy="106" r="9" fill="#ffb020"/><circle cx="168" cy="106" r="9" fill="#3ddc97"/>
+<text x="720" y="114" text-anchor="middle" font-size="26" fill="#8a97a8">tickets/claim: the whole claim logic</text>
+<line x1="60" y1="150" x2="1380" y2="150" stroke="#232c3a" stroke-width="2"/>
+<text x="110" y="210" font-size="26" fill="#ffb020" xml:space="preserve">WITH c AS (</text>
+<text x="110" y="249" font-size="26" fill="#e8edf4" xml:space="preserve">  UPDATE seats SET status = 'sold'</text>
+<text x="110" y="288" font-size="26" fill="#e8edf4" xml:space="preserve">  WHERE id = (</text>
+<text x="110" y="327" font-size="26" fill="#e8edf4" xml:space="preserve">    SELECT s.id FROM seats s</text>
+<text x="110" y="366" font-size="26" fill="#e8edf4" xml:space="preserve">    JOIN concerts sh ON sh.id = s.show_id</text>
+<text x="110" y="405" font-size="26" fill="#e8edf4" xml:space="preserve">    WHERE s.show_id = ?:show_id AND s.status = 'free'</text>
+<text x="110" y="444" font-size="26" fill="#e8edf4" xml:space="preserve">      AND sh.on_sale</text>
+<text x="110" y="483" font-size="26" fill="#e8edf4" xml:space="preserve">    ORDER BY s.id LIMIT 1</text>
+<text x="110" y="522" font-size="26" fill="#ffb020" xml:space="preserve">    FOR UPDATE SKIP LOCKED)</text>
+<text x="110" y="561" font-size="26" fill="#e8edf4" xml:space="preserve">  AND status = 'free'</text>
+<text x="110" y="600" font-size="26" fill="#e8edf4" xml:space="preserve">  RETURNING id, seat_no, show_id)</text>
+<text x="110" y="639" font-size="26" fill="#ffb020" xml:space="preserve">INSERT INTO orders (show_id, seat_id, buyer, price_cents)</text>
+<text x="110" y="678" font-size="26" fill="#e8edf4" xml:space="preserve">SELECT c.show_id, c.id, ?:buyer, sh.price_cents</text>
+<text x="110" y="717" font-size="26" fill="#e8edf4" xml:space="preserve">FROM c JOIN concerts sh ON sh.id = c.show_id</text>
+<text x="110" y="756" font-size="26" fill="#e8edf4" xml:space="preserve">RETURNING id, seat_id, price_cents</text>
+<text x="110" y="815" font-size="22" fill="#8a97a8">The repo's claim statement with line breaks added. Not a screen recording.</text>
+</svg>

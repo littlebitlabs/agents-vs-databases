@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
+  <title id="t">The ten sample datasets</title>
+  <desc id="d">Ten dataset cards: acme, the default, with 120 people, leave, attendance and pay; crm; helpdesk; events; inventory; expenses; observability; education; clinic, where every person is fabricated; and starter with two small tables. A warning strip says the dataset is chosen before the first start, there is no switcher, and changing it later means docker compose down -v, which wipes the install.</desc>
+
+  <text x="20" y="30" fill="#0f172a" font-weight="700" font-size="16">Ten sample datasets — one is loaded at the first start</text>
+
+  <g>
+    <rect x="20" y="50" width="156" height="88" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+    <rect x="110" y="58" width="58" height="18" rx="9" fill="#4f46e5"/>
+    <text x="139" y="71" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">default</text>
+    <text x="32" y="76" fill="#0f172a" font-weight="700" font-size="14">acme</text>
+    <text x="32" y="100" fill="#334155" font-size="11">120 people, leave,</text>
+    <text x="32" y="116" fill="#334155" font-size="11">attendance, pay, audit</text>
+  </g>
+  <g>
+    <rect x="184" y="50" width="156" height="88" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="196" y="76" fill="#0f172a" font-weight="700" font-size="14">crm</text>
+    <text x="196" y="100" fill="#334155" font-size="11">accounts, contacts,</text>
+    <text x="196" y="116" fill="#334155" font-size="11">leads, pipeline, quotas</text>
+  </g>
+  <g>
+    <rect x="348" y="50" width="156" height="88" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="360" y="76" fill="#0f172a" font-weight="700" font-size="14">helpdesk</text>
+    <text x="360" y="100" fill="#334155" font-size="11">tickets, queues, SLAs,</text>
+    <text x="360" y="116" fill="#334155" font-size="11">a knowledge base</text>
+  </g>
+  <g>
+    <rect x="512" y="50" width="156" height="88" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="524" y="76" fill="#0f172a" font-weight="700" font-size="14">events</text>
+    <text x="524" y="100" fill="#334155" font-size="11">venues, sessions,</text>
+    <text x="524" y="116" fill="#334155" font-size="11">speakers, check-in</text>
+  </g>
+  <g>
+    <rect x="676" y="50" width="156" height="88" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="688" y="76" fill="#0f172a" font-weight="700" font-size="14">inventory</text>
+    <text x="688" y="100" fill="#334155" font-size="11">suppliers, warehouses,</text>
+    <text x="688" y="116" fill="#334155" font-size="11">stock moves, orders</text>
+  </g>
+  <g>
+    <rect x="20" y="152" width="156" height="88" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="32" y="178" fill="#0f172a" font-weight="700" font-size="14">expenses</text>
+    <text x="32" y="202" fill="#334155" font-size="11">cost centres, budgets,</text>
+    <text x="32" y="218" fill="#334155" font-size="11">line items, approvals</text>
+  </g>
+  <g>
+    <rect x="184" y="152" width="156" height="88" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="196" y="178" fill="#0f172a" font-weight="700" font-size="14">observability</text>
+    <text x="196" y="202" fill="#334155" font-size="11">incidents, alerts,</text>
+    <text x="196" y="218" fill="#334155" font-size="11">on-call, postmortems</text>
+  </g>
+  <g>
+    <rect x="348" y="152" width="156" height="88" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="360" y="178" fill="#0f172a" font-weight="700" font-size="14">education</text>
+    <text x="360" y="202" fill="#334155" font-size="11">courses, cohorts,</text>
+    <text x="360" y="218" fill="#334155" font-size="11">enrolments, grades</text>
+  </g>
+  <g>
+    <rect x="512" y="152" width="156" height="88" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="524" y="178" fill="#0f172a" font-weight="700" font-size="14">clinic</text>
+    <text x="524" y="202" fill="#334155" font-size="11">patients, appointments,</text>
+    <text x="524" y="218" fill="#334155" font-size="11">prescriptions</text>
+    <text x="524" y="233" fill="#64748b" font-size="10.5" font-style="italic">every person fabricated</text>
+  </g>
+  <g>
+    <rect x="676" y="152" width="156" height="88" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="688" y="178" fill="#0f172a" font-weight="700" font-size="14">starter</text>
+    <text x="688" y="202" fill="#334155" font-size="11">two small tables:</text>
+    <text x="688" y="218" fill="#334155" font-size="11">tag and note</text>
+  </g>
+
+  <rect x="20" y="262" width="812" height="40" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="426" y="287" text-anchor="middle" fill="#7f1d1d" font-size="13" font-weight="600">Chosen before the first start. No switcher: changing it later means docker compose down -v, which wipes the install.</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="t2 d2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
+  <title id="t2">The license and Relay access loop</title>
+  <desc id="d2">On the left, your machine: relay starts and sends a heartbeat over port 443 to the license portal on the right. The portal holds two downloaded license files and a Relay access list of addresses. If the caller's address is on the list, the license opens and the stack becomes ready. If not, the answer is a 403, relay exits, nothing becomes ready, and the portal's Refused addresses box names the address to add.</desc>
+  <defs>
+    <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- your machine -->
+  <rect x="30" y="70" width="240" height="260" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <text x="150" y="98" text-anchor="middle" fill="#0f172a" font-weight="600">Your machine</text>
+  <rect x="55" y="118" width="190" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="150" y="142" text-anchor="middle" fill="#0f172a" font-weight="700">relay</text>
+  <text x="150" y="162" text-anchor="middle" fill="#334155" font-size="12">heartbeat on every start</text>
+  <rect x="55" y="196" width="190" height="56" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="150" y="220" text-anchor="middle" fill="#334155" font-size="12">minimal + postgres</text>
+  <text x="150" y="240" text-anchor="middle" fill="#334155" font-size="12">waiting on the relay</text>
+  <text x="150" y="292" text-anchor="middle" fill="#475569" font-size="12">outbound: port 443 only,</text>
+  <text x="150" y="310" text-anchor="middle" fill="#475569" font-size="12">to relay.license.littlebitlabs.com</text>
+
+  <!-- portal -->
+  <rect x="580" y="30" width="280" height="340" rx="14" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="720" y="58" text-anchor="middle" fill="#0f172a" font-weight="600">License portal</text>
+  <text x="720" y="76" text-anchor="middle" fill="#475569" font-size="12">license.littlebitlabs.com</text>
+  <text x="720" y="96" text-anchor="middle" fill="#475569" font-size="12">sign in with Google or GitHub</text>
+  <rect x="604" y="112" width="232" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="720" y="131" text-anchor="middle" fill="#0f172a" font-size="12">minimal-license-&lt;slug&gt;.json</text>
+  <rect x="604" y="150" width="232" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="720" y="169" text-anchor="middle" fill="#0f172a" font-size="12">minimal-license-secret-&lt;slug&gt;.json</text>
+  <rect x="604" y="196" width="232" height="74" rx="6" fill="#ffffff" stroke="#b45309"/>
+  <text x="720" y="216" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Relay access</text>
+  <text x="720" y="236" text-anchor="middle" fill="#334155" font-size="12">the addresses allowed to call —</text>
+  <text x="720" y="254" text-anchor="middle" fill="#334155" font-size="12">add your machine's public IP here</text>
+  <rect x="604" y="284" width="232" height="66" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="720" y="306" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Refused addresses</text>
+  <text x="720" y="326" text-anchor="middle" fill="#334155" font-size="12">names the address a refused</text>
+  <text x="720" y="342" text-anchor="middle" fill="#334155" font-size="12">Relay called from</text>
+
+  <!-- heartbeat arrow -->
+  <path d="M270 140 H575" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#m1)"/>
+  <text x="422" y="128" text-anchor="middle" fill="#334155" font-size="12">heartbeat over 443: is this address on the list?</text>
+
+  <!-- outcomes -->
+  <path d="M575 230 H270" stroke="#16a34a" stroke-width="1.8" fill="none" marker-end="url(#m2)"/>
+  <text x="422" y="218" text-anchor="middle" fill="#166534" font-size="12">listed → license opens, stack becomes ready</text>
+  <path d="M575 268 H270" stroke="#dc2626" stroke-width="1.8" fill="none" marker-end="url(#m3)" stroke-dasharray="7 6"/>
+  <text x="422" y="296" text-anchor="middle" fill="#991b1b" font-size="12">not listed → "unexpected status 403",</text>
+  <text x="422" y="314" text-anchor="middle" fill="#991b1b" font-size="12">relay exits, nothing becomes ready</text>
+</svg>

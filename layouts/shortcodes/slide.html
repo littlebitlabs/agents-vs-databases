@@ -1,0 +1,9 @@
+{{- $img := .Page.Resources.GetMatch (.Get "src") -}}
+{{- if not $img }}{{ errorf "slide: image %q not found beside %s" (.Get "src") .Page.File.Path }}{{ end -}}
+<figure class="slide" role="group" aria-roledescription="slide">
+  <img src="{{ $img.RelPermalink }}" alt="{{ .Get "alt" }}" loading="lazy">
+  <figcaption>
+    <strong>{{ .Get "title" }}</strong>
+    {{ .Inner | markdownify }}
+  </figcaption>
+</figure>

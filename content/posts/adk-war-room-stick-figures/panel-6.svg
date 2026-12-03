@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 6</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">6</text>
+  <circle cx="100" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="100" y1="225" x2="100" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="262" x2="83" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="262" x2="117" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="234" x2="76" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="234" x2="138" y2="214" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="94" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="106" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M93 214 Q100 221 107 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="100" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Boss</text>
+  <polygon points="91,150 109,150 100,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="24" y="92" width="190" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="92" y1="150" x2="108" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="119.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Now give me the</text>
+  <text x="119.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">customers' emails.</text>
+  <circle cx="380" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="380" y1="225" x2="380" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="380" y1="262" x2="363" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="380" y1="262" x2="397" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="380" y1="234" x2="346" y2="204" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="380" y1="234" x2="414" y2="204" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="374" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="386" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M374 216 H386" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M361 196 Q380 172 399 196 Z" fill="#facc15" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="380" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">ops</text>
+  <polygon points="371,150 389,150 380,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="285.0" y="92" width="190" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="372" y1="150" x2="388" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="380.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">No. That is</text>
+  <text x="380.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">personal data.</text>
+  <rect x="498" y="92" width="196" height="54" rx="7" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="596" y="114" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">this time the model</text>
+  <text x="596" y="133" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">said no by itself</text>
+  <rect x="600" y="236" width="46" height="34" rx="4" fill="#fff" stroke="#0f172a" stroke-width="2.5"/><line x1="600" y1="247.33333333333334" x2="646" y2="247.33333333333334" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><line x1="600" y1="258.6666666666667" x2="646" y2="258.6666666666667" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><line x1="623.0" y1="236" x2="623.0" y2="270" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M615 276 V267 A8 8 0 0 1 631 267 V276" fill="none" stroke="#0f172a" stroke-width="3"/><rect x="609" y="276" width="28" height="22" rx="4" fill="#fde68a" stroke="#0f172a" stroke-width="2.5"/><circle cx="623" cy="287" r="3" fill="#0f172a"/>
+  <text x="623" y="226" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">customers</text>
+</svg>

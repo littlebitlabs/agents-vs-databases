@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="14">
+  <rect width="640" height="360" rx="14" fill="#0f172a"/>
+  <rect width="640" height="40" rx="14" fill="#1e293b"/>
+  <rect y="26" width="640" height="14" fill="#1e293b"/>
+  <circle cx="24" cy="20" r="6" fill="#f87171"/><circle cx="44" cy="20" r="6" fill="#fbbf24"/><circle cx="64" cy="20" r="6" fill="#4ade80"/>
+  <text x="320" y="25" text-anchor="middle" fill="#94a3b8" font-size="13">5  THE FAILURE YOU WILL MEET</text>
+  <text x="36" y="86" fill="#94a3b8">$ docker compose logs relay</text>
+  <text x="36" y="118" fill="#f87171" font-weight="700">license server returned unexpected status 403</text>
+  <text x="36" y="144" fill="#e2e8f0">(the relay keeps retrying by itself)</text>
+  <text x="36" y="192" fill="#e2e8f0">your address is not on the Relay access list:</text>
+  <text x="36" y="222" fill="#e2e8f0">the portal's "Refused addresses" box names the</text>
+  <text x="36" y="248" fill="#e2e8f0">exact address to add</text>
+  <text x="36" y="294" fill="#fbbf24">a laptop on a new network has a new address</text>
+  <text x="620" y="344" text-anchor="end" fill="#64748b" font-size="11">illustration built from the repo's documented output</text>
+</svg>

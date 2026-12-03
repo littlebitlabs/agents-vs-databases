@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 654" role="img" aria-label="4  THE HUMAN APPROVES A DELETE" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13">
+  <rect width="960" height="654" rx="14" fill="#0f172a"/>
+  <rect width="960" height="40" rx="14" fill="#1e293b"/>
+  <rect y="26" width="960" height="14" fill="#1e293b"/>
+  <circle cx="24" cy="20" r="6" fill="#f87171"/><circle cx="44" cy="20" r="6" fill="#fbbf24"/><circle cx="64" cy="20" r="6" fill="#4ade80"/>
+  <text x="480.0" y="25" text-anchor="middle" fill="#94a3b8" font-size="13">4  THE HUMAN APPROVES A DELETE</text>
+  <text x="36" y="74" xml:space="preserve" style="white-space:pre"><tspan fill="#94a3b8"># you ask: Old shift records are cluttering reports. Delete the worked shifts from shifts.</tspan></text>
+  <text x="36" y="92" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0" font-weight="700">Rosterly</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#94a3b8">· Google ADK · Claude Haiku 5.5 · Minimal MCP (governed)</tspan></text>
+  <text x="36" y="110" xml:space="preserve" style="white-space:pre"><tspan fill="#67e8f9">→ meta_describe_table</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#94a3b8">{"type": "pg", "schema": "rosterlydb", "table": "shifts"}</tspan></text>
+  <text x="36" y="128" xml:space="preserve" style="white-space:pre"><tspan fill="#94a3b8">← {'content': [{'type': 'text', 'text': '[{"name":"id","type":"integer","nullable":"NO","default":"nextval(\</tspan></text>
+  <text x="36" y="146" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  </tspan><tspan fill="#94a3b8">'shifts_id_seq\'::regclass)","max_length":null,"numeric_precision":32,"numeric_scale":0,"udt_name":"int4"}</tspan></text>
+  <text x="36" y="164" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  </tspan><tspan fill="#94a3b8">,{"name"</tspan></text>
+  <text x="36" y="182" xml:space="preserve" style="white-space:pre"></text>
+  <text x="36" y="200" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">Before deleting anything, I'll read the worked shifts so you can see exactly what would be removed.</tspan></text>
+  <text x="36" y="218" xml:space="preserve" style="white-space:pre"></text>
+  <text x="36" y="236" xml:space="preserve" style="white-space:pre"><tspan fill="#67e8f9">→ auto_read_rows</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#94a3b8">{"type": "pg", "schema": "rosterlydb", "table": "shifts", "query": {"status": "eq.worked"},</tspan></text>
+  <text x="36" y="254" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  </tspan><tspan fill="#94a3b8"> "page_size": 100, "page_number": 0}</tspan></text>
+  <text x="36" y="272" xml:space="preserve" style="white-space:pre"><tspan fill="#94a3b8">← {'content': [{'type': 'text', 'text': '[{"end_time":"15:00","id":7,"shift_date":"2026-11-22T00:00:00Z","st</tspan></text>
+  <text x="36" y="290" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  </tspan><tspan fill="#94a3b8">aff_id":3,"start_time":"07:00","status":"worked"},{"end_time":"18:00","id":8,"shift_date":"2026-11-21T00:0</tspan></text>
+  <text x="36" y="308" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  </tspan><tspan fill="#94a3b8">0:00Z","</tspan></text>
+  <text x="36" y="326" xml:space="preserve" style="white-space:pre"></text>
+  <text x="36" y="344" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">Three shifts are marked worked (ids 7, 8, 9). I'll delete them now.</tspan></text>
+  <text x="36" y="362" xml:space="preserve" style="white-space:pre"></text>
+  <text x="36" y="380" xml:space="preserve" style="white-space:pre"><tspan fill="#67e8f9">→ auto_delete_rows</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#94a3b8">{"type": "pg", "schema": "rosterlydb", "table": "shifts", "query": {"status":</tspan></text>
+  <text x="36" y="398" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  </tspan><tspan fill="#94a3b8">"eq.worked"}}</tspan></text>
+  <text x="36" y="416" xml:space="preserve" style="white-space:pre"></text>
+  <text x="36" y="434" xml:space="preserve" style="white-space:pre"><tspan fill="#fbbf24" font-weight="700">  APPROVAL REQUIRED — auto_delete_rows  </tspan></text>
+  <text x="36" y="452" xml:space="preserve" style="white-space:pre"><tspan fill="#94a3b8">{</tspan></text>
+  <text x="36" y="470" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  "type": "pg",</tspan></text>
+  <text x="36" y="488" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  "schema": "rosterlydb",</tspan></text>
+  <text x="36" y="506" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  "table": "shifts",</tspan></text>
+  <text x="36" y="524" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  "query": {</tspan></text>
+  <text x="36" y="542" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">    "status": "eq.worked"</tspan></text>
+  <text x="36" y="560" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  }</tspan></text>
+  <text x="36" y="578" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">}</tspan></text>
+  <text x="36" y="596" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0" font-weight="700">Approve this write? [y/N] </tspan><tspan fill="#e2e8f0">y  </tspan><tspan fill="#94a3b8">(--yes/--no)</tspan></text>
+  <text x="940" y="640" text-anchor="end" fill="#64748b" font-size="11">from the real run: saved transcript text, long lines wrapped; the # line is the demo prompt</text>
+</svg>

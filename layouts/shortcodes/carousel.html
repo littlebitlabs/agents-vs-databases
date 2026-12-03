@@ -1,0 +1,8 @@
+<div class="carousel" role="region" aria-roledescription="carousel" aria-label="{{ .Get "label" | default "Slides" }}" tabindex="0" style="--ratio: {{ .Get "ratio" | default "16 / 9" }}">
+  <div class="carousel-track">{{ .Inner }}</div>
+  <div class="carousel-nav">
+    <button type="button" class="carousel-prev" aria-label="Previous slide">&#8249;</button>
+    <span class="carousel-dots"></span>
+    <button type="button" class="carousel-next" aria-label="Next slide">&#8250;</button>
+  </div>
+</div>

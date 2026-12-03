@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 800" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="2000" height="800" fill="#FAF9F6"/>
+
+<text x="1000" y="100" text-anchor="middle" fill="#2B2B2B" font-size="76" font-weight="200" letter-spacing="26">AGENT &#183; GATE &#183; DATA</text>
+<text x="1000" y="152" text-anchor="middle" fill="#6E6A64" font-size="21" letter-spacing="8">THE GOVERNED EDITION OF DATABASE ACCESS</text>
+
+<!-- outer frame with label gap -->
+<path d="M690 228 H68 a8 8 0 0 0 -8 8 V592 a8 8 0 0 0 8 8 H1932 a8 8 0 0 0 8 -8 V236 a8 8 0 0 0 -8 -8 H1310" stroke="#2B2B2B" stroke-width="2" fill="none"/>
+<text x="1000" y="235" text-anchor="middle" fill="#2B2B2B" font-size="19" letter-spacing="6">THE MINIMAL GATE AROUND EVERY CALL</text>
+
+<!-- corner annotations -->
+<text x="95" y="276" fill="#6E6A64" font-size="14" letter-spacing="3">TOKEN &#183; SESSION</text>
+<text x="1905" y="276" text-anchor="end" fill="#6E6A64" font-size="14" letter-spacing="3">PERMISSIONS &#183; AUDIT</text>
+<text x="95" y="572" fill="#6E6A64" font-size="14" letter-spacing="3">LOCKS &#183; ROLES</text>
+<text x="1905" y="572" text-anchor="end" fill="#6E6A64" font-size="14" letter-spacing="3">403 &#183; TRACES</text>
+
+<rect x="95" y="350" width="220" height="100" rx="14" fill="#FAF9F6" stroke="#2B2B2B" stroke-width="1.6"/>
+<text x="205.0" y="394.0" text-anchor="middle" fill="#2B2B2B" font-size="23" letter-spacing="4" font-weight="400">AGENT</text>
+<text x="205.0" y="422.0" text-anchor="middle" fill="#6E6A64" font-size="13" letter-spacing="0.4">any framework &#183; MCP or REST</text>
+<path d="M315 400 H448" stroke="#2B2B2B" stroke-width="1.6" fill="none"/><path d="M448 395 L460 400 L448 405 Z" fill="#2B2B2B"/>
+<rect x="460" y="350" width="210" height="100" rx="14" fill="#FAF9F6" stroke="#2B2B2B" stroke-width="1.6"/>
+<text x="565.0" y="394.0" text-anchor="middle" fill="#2B2B2B" font-size="23" letter-spacing="4" font-weight="400">CALL</text>
+<text x="565.0" y="422.0" text-anchor="middle" fill="#6E6A64" font-size="13.5" letter-spacing="1">table &#183; verb &#183; filter</text>
+<path d="M670 400 H735 M735 299 V501 M735 299 H788 M735 400 H788 M735 501 H788" stroke="#2B2B2B" stroke-width="1.6" fill="none"/>
+<path d="M788 294 L800 299 L788 304 Z" fill="#2B2B2B"/><path d="M788 395 L800 400 L788 405 Z" fill="#2B2B2B"/><path d="M788 496 L800 501 L788 506 Z" fill="#2B2B2B"/>
+
+<rect x="800" y="258" width="400" height="82" rx="14" fill="#FAF9F6" stroke="#2B2B2B" stroke-width="1.6"/><g stroke="#2B2B2B" stroke-width="1.8" fill="none" transform="translate(828,286)"><circle cx="7" cy="7" r="5.5"/><path d="M11.5 11.5 L22 22 M17 17 l4 -4 M19.5 19.5 l4 -4"/></g><text x="872" y="296" fill="#2B2B2B" font-size="21" letter-spacing="3.5">WHO IS CALLING</text><text x="872" y="320" fill="#6E6A64" font-size="13.5" letter-spacing="1">a token and a session &#183; never the password</text><g stroke="#2B2B2B" stroke-width="1.7" fill="none" transform="translate(1152,288)"><circle cx="11" cy="11" r="10"/><path d="M6.5 11.5 l3 3 l6 -7"/></g>
+<rect x="800" y="359" width="400" height="82" rx="14" fill="#FAF9F6" stroke="#2B2B2B" stroke-width="1.6"/><g stroke="#2B2B2B" stroke-width="1.8" fill="none" transform="translate(828,387)"><rect x="2" y="10" width="20" height="14" rx="3"/><path d="M6.5 10 V7 a5.5 5.5 0 0 1 11 0 V10"/></g><text x="872" y="397" fill="#2B2B2B" font-size="21" letter-spacing="3.5">WHAT MAY IT DO</text><text x="872" y="421" fill="#6E6A64" font-size="13.5" letter-spacing="1">per-table &#183; per-verb &#183; set by you</text><g stroke="#2B2B2B" stroke-width="1.7" fill="none" transform="translate(1152,389)"><circle cx="11" cy="11" r="10"/><path d="M6.5 11.5 l3 3 l6 -7"/></g>
+<rect x="800" y="460" width="400" height="82" rx="14" fill="#FAF9F6" stroke="#2B2B2B" stroke-width="1.6"/><g stroke="#2B2B2B" stroke-width="1.8" fill="none" transform="translate(828,488)"><rect x="2" y="2" width="20" height="22" rx="3"/><path d="M6.5 8 H17.5 M6.5 13 H17.5 M6.5 18 H13"/></g><text x="872" y="498" fill="#2B2B2B" font-size="21" letter-spacing="3.5">WHAT HAPPENED</text><text x="872" y="522" fill="#6E6A64" font-size="13.5" letter-spacing="1">an audit row &#183; every call &#183; kept</text><g stroke="#2B2B2B" stroke-width="1.7" fill="none" transform="translate(1152,490)"><circle cx="11" cy="11" r="10"/><path d="M6.5 11.5 l3 3 l6 -7"/></g>
+
+<path d="M1200 299 H1265 M1265 299 V501 M1265 400 H1328" stroke="#2B2B2B" stroke-width="1.6" fill="none"/>
+<path d="M1265 501 H1200" stroke="#2B2B2B" stroke-width="1.6" fill="none"/>
+<path d="M1328 395 L1340 400 L1328 405 Z" fill="#2B2B2B"/>
+
+<rect x="1340" y="350" width="220" height="100" rx="14" fill="#FAF9F6" stroke="#2B2B2B" stroke-width="1.6"/>
+<text x="1450.0" y="394.0" text-anchor="middle" fill="#2B2B2B" font-size="23" letter-spacing="4" font-weight="400">DATABASE</text>
+<text x="1450.0" y="422.0" text-anchor="middle" fill="#6E6A64" font-size="13" letter-spacing="0.4">your tables &#183; 15 engines</text>
+<path d="M1560 400 H1688" stroke="#2B2B2B" stroke-width="1.6" fill="none"/><path d="M1688 395 L1700 400 L1688 405 Z" fill="#2B2B2B"/>
+<rect x="1700" y="350" width="205" height="100" rx="14" fill="#FAF9F6" stroke="#2B2B2B" stroke-width="1.6"/>
+<text x="1802.5" y="394.0" text-anchor="middle" fill="#2B2B2B" font-size="23" letter-spacing="4" font-weight="400">ANSWER</text>
+<text x="1802.5" y="422.0" text-anchor="middle" fill="#6E6A64" font-size="13.5" letter-spacing="1">rows &#183; or a refusal</text>
+
+<!-- dashed refusal path -->
+<path d="M1000 542 V556 M1000 556 H1704 M1704 556 V496" stroke="#2B2B2B" stroke-width="1.6" stroke-dasharray="7 6" fill="none"/>
+<path d="M1699 500 L1704 488 L1709 500 Z" fill="#2B2B2B"/>
+<rect x="1090" y="544" width="528" height="24" fill="#FAF9F6"/>
+<text x="1354" y="561" text-anchor="middle" fill="#6E6A64" font-size="14" letter-spacing="3">LOCKED &#8594; 403 &#8594; A REASON THE AGENT CAN READ</text>
+
+<!-- footer legend -->
+<path d="M60 648 H1940 M60 756 H1940" stroke="#2B2B2B" stroke-width="1.6"/>
+<path d="M690 668 V736 M1310 668 V736" stroke="#2B2B2B" stroke-width="1.6"/>
+<g stroke="#2B2B2B" stroke-width="1.8" fill="none" transform="translate(160,688)"><circle cx="7" cy="7" r="5.5"/><path d="M11.5 11.5 L22 22 M17 17 l4 -4 M19.5 19.5 l4 -4"/></g><text x="215" y="712" fill="#2B2B2B" font-size="21" letter-spacing="4">TOKEN</text>
+<text x="330" y="711" fill="#6E6A64" font-size="14.5" letter-spacing="2.5">THE IDENTITY IT CARRIES</text>
+<g stroke="#2B2B2B" stroke-width="1.8" fill="none" transform="translate(772,686)"><rect x="2" y="10" width="20" height="14" rx="3"/><path d="M6.5 10 V7 a5.5 5.5 0 0 1 11 0 V10"/></g><text x="830" y="712" fill="#2B2B2B" font-size="21" letter-spacing="4">RULES</text>
+<text x="945" y="711" fill="#6E6A64" font-size="14.5" letter-spacing="2.5">THE LINE IT CANNOT CROSS</text>
+<g stroke="#2B2B2B" stroke-width="1.8" fill="none" transform="translate(1392,686)"><rect x="2" y="2" width="20" height="22" rx="3"/><path d="M6.5 8 H17.5 M6.5 13 H17.5 M6.5 18 H13"/></g><text x="1450" y="712" fill="#2B2B2B" font-size="21" letter-spacing="4">AUDIT</text>
+<text x="1562" y="711" fill="#6E6A64" font-size="14.5" letter-spacing="2.5">THE RECORD IT LEAVES</text>
+</svg>

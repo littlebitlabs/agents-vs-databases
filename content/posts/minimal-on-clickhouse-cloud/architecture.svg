@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
+  <title id="t">Architecture: an app and an AI client reach ClickHouse Cloud through Minimal</title>
+  <desc id="d">An app calls Minimal over REST and an AI client calls it over MCP. Inside Minimal every call passes three checks in order: table lock, role template, rows. Allowed calls reach ClickHouse Cloud over the native protocol on port 9440 with TLS. Every call, allowed or refused, lands in the audit log.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+  </defs>
+
+  <!-- Callers -->
+  <rect x="20" y="60" width="200" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="120" y="95" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="600">Your app</text>
+  <text x="120" y="118" text-anchor="middle" fill="#334155" font-size="12">REST (Auto API)</text>
+
+  <rect x="20" y="250" width="200" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="120" y="285" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="600">AI client</text>
+  <text x="120" y="308" text-anchor="middle" fill="#334155" font-size="12">MCP (115 tools)</text>
+
+  <!-- Minimal -->
+  <rect x="330" y="40" width="330" height="330" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="495" y="72" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700">Minimal</text>
+  <text x="495" y="92" text-anchor="middle" fill="#334155" font-size="12">the same checks on every channel</text>
+
+  <rect x="355" y="110" width="280" height="30" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="495" y="130" text-anchor="middle" fill="#0f172a" font-size="13">1. Table lock — salary locked? 403</text>
+  <rect x="355" y="150" width="280" height="30" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="495" y="170" text-anchor="middle" fill="#0f172a" font-size="13">2. Role — one template, 8 tables</text>
+  <rect x="355" y="190" width="280" height="30" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="495" y="210" text-anchor="middle" fill="#0f172a" font-size="13">3. Rows — which rows are theirs</text>
+
+  <rect x="355" y="250" width="280" height="56" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+  <text x="495" y="273" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="600">Audit log</text>
+  <text x="495" y="293" text-anchor="middle" fill="#334155" font-size="12">every call, refused ones too</text>
+
+  <text x="495" y="345" text-anchor="middle" fill="#334155" font-size="12">lock → role → rows, in that order, then the query runs</text>
+
+  <!-- ClickHouse -->
+  <rect x="760" y="130" width="200" height="140" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="860" y="165" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="600">ClickHouse Cloud</text>
+  <text x="860" y="190" text-anchor="middle" fill="#334155" font-size="12">8 HR tables</text>
+  <text x="860" y="208" text-anchor="middle" fill="#334155" font-size="12">19,511 attendance rows</text>
+  <text x="860" y="232" text-anchor="middle" fill="#334155" font-size="12">native protocol, 9440, TLS</text>
+
+  <!-- Arrows -->
+  <path d="M220 105 H330" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="275" y="97" text-anchor="middle" fill="#0f172a" font-size="11">GET /attendance → 200</text>
+  <path d="M220 295 H330" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="275" y="287" text-anchor="middle" fill="#0f172a" font-size="11">read salary → 403</text>
+  <path d="M660 200 H760" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="710" y="192" text-anchor="middle" fill="#0f172a" font-size="11">allowed calls only</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 7</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">7</text>
+  <circle cx="90" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="90" y1="225" x2="90" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="262" x2="73" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="262" x2="107" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="234" x2="66" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="234" x2="114" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="84" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="96" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M84 216 H96" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="170" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="170" y1="225" x2="170" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="170" y1="262" x2="153" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="170" y1="262" x2="187" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="170" y1="234" x2="146" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="170" y1="234" x2="194" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="164" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="176" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M164 216 H176" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="250" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="250" y1="225" x2="250" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="250" y1="262" x2="233" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="250" y1="262" x2="267" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="250" y1="234" x2="226" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="250" y1="234" x2="274" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="244" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="256" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M243 218 Q250 211 257 218" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="250" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">the queue</text>
+  <polygon points="241,150 259,150 250,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="170.0" y="92" width="160" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="242" y1="150" x2="258" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="250.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Still waiting</text>
+  <text x="250.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">on approval...</text>
+  <line x1="310" y1="250" x2="380" y2="250" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 6"/><polygon points="380,250 371,244 371,256" fill="#0f172a"/>
+  <circle cx="470" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="470" y1="225" x2="470" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="470" y1="262" x2="453" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="470" y1="262" x2="487" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="470" y1="234" x2="430" y2="218" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="470" y1="234" x2="494" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="464" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="476" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M463 218 Q470 211 477 218" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="470" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Approver</text>
+  <rect x="500" y="160" width="34" height="44" rx="4" fill="#fff" stroke="#0f172a" stroke-width="2.5"/><rect x="510" y="156" width="14" height="8" rx="2" fill="#0f172a"/><line x1="507" y1="176" x2="527" y2="176" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><line x1="507" y1="185" x2="527" y2="185" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><line x1="507" y1="194" x2="520" y2="194" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+  <rect x="560" y="220" width="150" height="44" rx="7" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/><text x="635.0" y="246.68" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a"></text>
+  <text x="635" y="238" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">slow queue =</text>
+  <text x="635" y="256" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">backlog is back</text>
+</svg>

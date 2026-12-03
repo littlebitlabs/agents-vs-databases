@@ -1,0 +1,154 @@
+/* Front-page landing (layouts/home.html). Brand values from littlebitlabs.com:
+   ink #1D1D1F, secondary #636367, green #0F6B57, mint tints #E7F0EE / #47E1BF. */
+
+.home-landing {
+  --hl-ink: #1d1d1f;
+  --hl-muted: #636367;
+  --hl-green: #0f6b57;
+  --hl-green-dark: #0b5444;
+  --hl-mint: #e7f0ee;
+  --hl-mint-bright: #47e1bf;
+}
+[data-theme="dark"] .home-landing {
+  --hl-ink: #e6e6e6;
+  --hl-muted: #9b9b9f;
+  --hl-green: #169a7d;
+  --hl-green-dark: #0f6b57;
+  --hl-mint: rgba(71, 225, 191, 0.08);
+}
+
+/* Widen the PaperMod column for the landing page only. */
+.main:has(.home-landing) { max-width: calc(1080px + var(--gap) * 2); }
+
+/* ---------- Hero ---------- */
+.hl-hero { padding: 40px 0 8px; text-align: center; }
+.hl-eyebrow {
+  margin: 0 0 18px; font-size: 13px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--hl-green);
+}
+.hl-headline {
+  margin: 0 auto 18px; max-width: 760px;
+  font-size: clamp(34px, 6vw, 56px); line-height: 1.08;
+  letter-spacing: -0.02em; color: var(--hl-ink);
+}
+.hl-sub {
+  margin: 0 auto 26px; max-width: 640px;
+  font-size: 17px; line-height: 1.6; color: var(--hl-muted);
+}
+.hl-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hl-btn {
+  display: inline-block; padding: 12px 22px; border-radius: 10px;
+  font-size: 16px; font-weight: 600; line-height: 1.2;
+}
+.hl-btn-primary { background: var(--hl-green); color: #fff; }
+.hl-btn-primary:hover { background: var(--hl-green-dark); color: #fff; }
+.hl-btn-secondary {
+  border: 1.5px solid var(--hl-green); color: var(--hl-green);
+}
+.hl-btn-secondary:hover { background: var(--hl-mint); }
+.hl-stats {
+  margin: 26px 0 0; padding: 0; list-style: none;
+  display: flex; gap: 10px 28px; justify-content: center; flex-wrap: wrap;
+  font-size: 14px; color: var(--hl-muted);
+}
+.hl-stats strong { color: var(--hl-ink); font-size: 16px; margin-right: 5px; }
+.hl-hero-visual { margin: 36px auto 0; max-width: 860px; }
+.hl-hero-visual img {
+  width: 100%; height: auto; border-radius: 14px;
+  border: 1px solid var(--border); background: #fff;
+}
+
+/* ---------- Engines strip ---------- */
+.hl-engines { margin: 44px 0 0; padding: 26px 0; border-top: 1px solid var(--border); }
+.hl-strip-title {
+  margin: 0 0 18px; text-align: center; font-size: 15px; font-weight: 600;
+  letter-spacing: 0.04em; color: var(--hl-muted);
+}
+.hl-engine-row {
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+}
+.hl-engine {
+  display: flex; align-items: center; gap: 7px; padding: 7px 13px;
+  border: 1px solid var(--border); border-radius: 999px;
+  font-size: 13.5px; color: var(--hl-ink); background: var(--entry);
+}
+.hl-engine img { width: 18px; height: 18px; object-fit: contain; }
+
+/* ---------- Generic section ---------- */
+.hl-section { margin-top: 52px; }
+.hl-section-title {
+  margin: 0 0 6px; font-size: 26px; letter-spacing: -0.01em; color: var(--hl-ink);
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.hl-all-link { font-size: 14px; font-weight: 400; color: var(--hl-muted); white-space: nowrap; }
+.hl-all-link:hover { color: var(--hl-green); }
+.hl-section-sub { margin: 0 0 20px; max-width: 640px; font-size: 15.5px; line-height: 1.55; color: var(--hl-muted); }
+
+/* ---------- Framework cards ---------- */
+.hl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.hl-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 18px;
+  background: var(--entry); border: 1px solid var(--border); border-radius: 12px;
+  transition: border-color 0.15s;
+}
+.hl-card:hover { border-color: var(--hl-green); }
+.hl-card-icon { width: 30px; height: 30px; object-fit: contain; margin-bottom: 8px; }
+.hl-card-name { font-weight: 600; color: var(--hl-ink); }
+.hl-card-meta { font-size: 13px; color: var(--hl-muted); }
+
+/* ---------- Essays ---------- */
+.hl-essays { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.hl-essay {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px;
+  background: var(--hl-mint); border: 1px solid transparent; border-radius: 12px;
+  transition: border-color 0.15s;
+}
+.hl-essay:hover { border-color: var(--hl-green); }
+.hl-essay-title { font-weight: 600; line-height: 1.35; color: var(--hl-ink); }
+.hl-essay-desc { font-size: 14px; line-height: 1.5; color: var(--hl-muted); }
+
+/* ---------- Comics band ---------- */
+.hl-comics {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 22px 24px; border: 1px solid var(--border); border-radius: 14px;
+  background: var(--entry); transition: border-color 0.15s;
+}
+.hl-comics:hover { border-color: var(--hl-green); }
+.hl-comics .hl-section-title { margin-bottom: 4px; font-size: 22px; }
+.hl-comics .hl-section-sub { margin-bottom: 0; }
+.hl-comics-arrow { font-size: 26px; color: var(--hl-green); flex-shrink: 0; }
+
+/* ---------- Takeaway band ---------- */
+.hl-takeaway { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 52px; }
+.hl-take { padding: 24px; border-radius: 14px; }
+.hl-take h3 { margin: 0 0 8px; font-size: 17px; }
+.hl-take p { margin: 0; font-size: 15px; line-height: 1.6; }
+.hl-take code { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace; font-size: 0.95em; }
+.hl-take-without { background: var(--entry); border: 1px solid var(--border); color: var(--hl-muted); }
+.hl-take-without h3 { color: var(--hl-ink); }
+.hl-take-with { background: var(--hl-green); color: rgba(255, 255, 255, 0.88); }
+.hl-take-with h3 { color: #fff; }
+.hl-take-with code { color: var(--hl-mint-bright); background: rgba(255, 255, 255, 0.12); padding: 1px 5px; border-radius: 5px; }
+
+/* ---------- Latest posts: keep PaperMod entries inside the wide column ---------- */
+.hl-latest { max-width: 760px; }
+
+/* ---------- Brand footer ---------- */
+.hl-brand-footer { margin: 64px 0 24px; display: flex; justify-content: center; }
+.hl-brand-footer a {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 15px; font-weight: 500; color: var(--hl-muted);
+}
+.hl-brand-footer a:hover { color: var(--hl-green); }
+.hl-brand-footer img { width: 36px; height: 36px; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .hl-hero { padding-top: 20px; }
+  .hl-sub { font-size: 16px; }
+  .hl-ctas .hl-btn { width: 100%; text-align: center; }
+  .hl-takeaway { grid-template-columns: 1fr; }
+  .hl-comics { flex-direction: row; }
+  .hl-section { margin-top: 40px; }
+}

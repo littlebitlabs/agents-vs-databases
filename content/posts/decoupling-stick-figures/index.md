@@ -2,7 +2,7 @@
 title: "One decoupling, many ripples: the stick-figure version"
 description: "The decoupling essay as a seven-panel comic: the handler factory, the one engine, the shrunken PR, the 3 a.m. pager and the one-basket caveat."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["minimal", "architecture", "explainer"]
 series: ["Ripple Effects"]
 author: "Littlebit Labs"

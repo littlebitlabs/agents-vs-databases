@@ -2,7 +2,7 @@
 title: "A stick-figure guide to running Minimal yourself"
 description: "The minimal-setup quick start as a seven-panel comic: two license files, a bouncer that checks your IP, five commands, three containers, and one pong."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["minimal", "docker", "mcp", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

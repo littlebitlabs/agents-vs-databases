@@ -2,7 +2,7 @@
 title: "A stick-figure guide to Dify analytics without the emails"
 description: "An eight-panel comic: a Dify agent answers 'why is revenue sliding?' from a ClickHouse table while Minimal keeps raw rows, emails and deletes out of reach."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["dify", "clickhouse", "mcp", "analytics", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

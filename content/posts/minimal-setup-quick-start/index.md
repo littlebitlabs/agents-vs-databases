@@ -2,7 +2,7 @@
 title: "Run Minimal yourself: three containers, five commands"
 description: "Run Minimal with the public minimal-setup repo: three containers, five commands, about ten minutes — then hand an AI agent 115 governed tools over your data."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["minimal", "docker", "mcp", "setup"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

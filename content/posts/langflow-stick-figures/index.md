@@ -2,7 +2,7 @@
 title: "A stick-figure guide to giving a Langflow flow a database"
 description: "The Langflow and Minimal walkthrough as a seven-panel comic: the SSRF guard, a hand-made session id, an array that became a dict, and a 110-line fix."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["langflow", "mcp", "database access", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

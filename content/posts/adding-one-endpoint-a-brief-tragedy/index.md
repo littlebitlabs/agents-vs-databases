@@ -2,7 +2,7 @@
 title: "Adding one endpoint: a brief tragedy"
 description: "It's just a GET. Then the role check, the row filter, the audit log, the tests you promised — and an agent calling it 400 times with a filter nobody tested. There is another storyline."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["minimal", "rest", "database access", "api design"]
 series: ["Why Minimal"]
 author: "Littlebit Labs"

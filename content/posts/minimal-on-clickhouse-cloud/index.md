@@ -2,7 +2,7 @@
 title: "Lock a ClickHouse table, watch the 403"
 description: "Point Minimal at a ClickHouse Cloud service: index 8 tables, assign one permission template, call them over REST, lock one and get a 403 — then let an AI client in over MCP under the same rules."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["clickhouse", "mcp", "database access", "rest", "audit"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

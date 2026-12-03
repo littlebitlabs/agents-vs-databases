@@ -2,7 +2,7 @@
 title: "The cost of unwritten code, in stick figures"
 description: "The carrying-cost essay as a seven-panel comic: the meter on every line of code, the line that costs nothing, and the approval queue that must stay fast."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["minimal", "tco", "explainer"]
 series: ["Ripple Effects"]
 author: "Littlebit Labs"

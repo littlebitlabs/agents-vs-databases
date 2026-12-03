@@ -2,7 +2,7 @@
 title: "Give a Langflow flow database access without the keys"
 description: "Connect Langflow to a real database through Minimal's governed MCP endpoint: the built-in MCP node, its two gaps, and a 110-line component that fixes both."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["langflow", "mcp", "database access", "custom component"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

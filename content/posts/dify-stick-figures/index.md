@@ -2,7 +2,7 @@
 title: "A stick-figure guide to giving a Dify workflow a database"
 description: "The Dify and Minimal walkthrough as an eight-panel stick-figure comic: the Docker bouncer, two headers, a refusal that looks like success, and the fix."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["dify", "mcp", "database access", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

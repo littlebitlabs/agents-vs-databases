@@ -2,7 +2,7 @@
 title: "A stick-figure guide to an AI revenue war room"
 description: "The ADK and ClickHouse war room as an eight-panel stick-figure comic: a revenue drop, three agents with different powers, an approval, and a locked table."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["google adk", "clickhouse", "mcp", "multi-agent", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

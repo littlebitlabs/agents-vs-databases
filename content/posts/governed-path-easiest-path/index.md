@@ -2,7 +2,7 @@
 title: "When the governed path becomes the easiest path"
 description: "Why security and governance improve when sanctioned data access is instant: less code to attack, one credential model, and an audit trail that writes itself."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["minimal", "security", "governance", "essay"]
 series: ["Ripple Effects"]
 author: "Littlebit Labs"

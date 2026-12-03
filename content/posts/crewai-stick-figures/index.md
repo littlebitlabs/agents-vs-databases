@@ -2,7 +2,7 @@
 title: "A stick-figure guide to giving a CrewAI crew a database"
 description: "The CrewAI and Minimal walkthrough as a seven-panel comic: one token, seven tools, a write that waits for a yes, and a reviewer who checks for real."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["crewai", "mcp", "database access", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

@@ -2,7 +2,7 @@
 title: "Five backends from an empty database"
 description: "A clinic, a helpdesk, a ride-hailing app, a multi-vendor store and an apartment society — the same crash course run five times, each with a concurrency moment your backend has to get right exactly once."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["minimal", "tutorial", "sql", "mcp", "database access"]
 series: ["Build on Minimal"]
 author: "Littlebit Labs"

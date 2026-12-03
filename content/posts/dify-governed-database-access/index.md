@@ -2,7 +2,7 @@
 title: "Give a Dify workflow database access without the keys"
 description: "Connect Dify to a real database through Minimal's governed MCP server, then watch a chatflow build a role-checked backend on it. Tested on Dify 1.20.0."
 date: 2026-11-23
-draft: true
+draft: false
 tags: ["dify", "mcp", "database access", "self-hosted"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"

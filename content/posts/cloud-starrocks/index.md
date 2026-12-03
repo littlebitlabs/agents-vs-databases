@@ -1,5 +1,5 @@
 ---
-title: "Minimal + PhoenixAI: MCP + REST for AI agents"
+title: "StarRocks on PhoenixAI Cloud (ex-CelerData): governed APIs for AI agents"
 description: "Serve PhoenixAI Cloud to AI agents over MCP and to apps over REST, with a token, never the database password. Cloud setup and the output from our run."
 summary: "Serve PhoenixAI Cloud to AI agents over MCP and to apps over REST, with a token, never the database password. Cloud setup and the output from our run."
 date: 2026-12-03
@@ -9,7 +9,7 @@ series: ["Cloud Databases"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "Minimal + PhoenixAI: MCP + REST for AI agents"
+  alt: "StarRocks on PhoenixAI Cloud (ex-CelerData): governed APIs for AI agents"
   relative: true
 ---
 

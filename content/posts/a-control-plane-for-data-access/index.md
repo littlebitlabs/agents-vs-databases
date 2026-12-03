@@ -1,6 +1,6 @@
 ---
 title: "A control plane for data access"
-description: "Networking solved this twenty years ago: declare policy centrally, enforce it on the path. Data access in the agent era is still pre-SDN — policy smeared across middleware, ORM callbacks, gateways and prompts."
+description: "AI agents need database access; raw credentials and ad-hoc SQL are how it goes wrong. A control plane gives every agent scoped, audited, revocable access."
 date: 2026-11-23
 draft: false
 tags: ["architecture", "database access", "agents", "policy"]

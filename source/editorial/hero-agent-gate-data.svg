@@ -21,8 +21,8 @@
 <path d="M744 455 L732 460 L744 465 Z" fill="#2B2B2B"/>
 <path d="M795 444 h16 l8 8 v9 l-8 8 h-16 l-8 -8 v-9 z" fill="#FAF9F6" stroke="#2B2B2B" stroke-width="1.6"/>
 <text x="803" y="461" text-anchor="middle" fill="#2B2B2B" font-size="10.5" font-weight="600">403</text>
-<text x="802" y="492" text-anchor="middle" fill="#6E6A64" font-size="10.5" letter-spacing="1">LOCKED: REFUSED,</text>
-<text x="802" y="506" text-anchor="middle" fill="#6E6A64" font-size="10.5" letter-spacing="1">READABLE BY THE AGENT</text>
+<text x="815" y="492" text-anchor="middle" fill="#6E6A64" font-size="10.5" letter-spacing="0.5">LOCKED: REFUSED,</text>
+<text x="815" y="506" text-anchor="middle" fill="#6E6A64" font-size="10.5" letter-spacing="0.5">READABLE BY THE AGENT</text>
 
 <text x="1007" y="112" text-anchor="middle" fill="#2B2B2B" font-size="17" letter-spacing="5">YOUR DATABASES</text>
 <rect x="870" y="136" width="274" height="40" rx="10" fill="#FAF9F6" stroke="#2B2B2B" stroke-width="1.4"/>

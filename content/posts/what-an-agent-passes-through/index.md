@@ -93,7 +93,7 @@ The film ends with the setup guide, and it is genuinely the whole thing: Docker 
 - The film is an explainer, not a recorded test run: it illustrates the documented check order with motion graphics (two cards are marked "illustrative example" on screen) rather than capturing live responses. The series' framework posts are where the same claims are exercised against real stacks, limits listed.
 - One nuance from the live captures elsewhere in this library: audit rows are written for calls from *known* callers; a call with no identity or a malformed token is rejected before it gets a row. "Every call leaves a row" has that boundary.
 - "Fifteen databases" is the film's claim; the ClickHouse films from the same batch say "14 databases today" on their end cards. The honest reading: the count moves, check the site.
-- The film is unpublished (placeholder embed above) and its narration has not yet had a human listen.
+- The film is unpublished and its narration has not yet had a human listen.
 
 ## Next
 

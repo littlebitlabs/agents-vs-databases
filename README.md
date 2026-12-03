@@ -23,7 +23,7 @@ hugo server -D             # -D shows drafts; open http://localhost:1313/agents-
 2. `hugo new posts/<framework>-<outcome>/index.md`, paste the guide in, then add an intro, the "what we did not test" section and the video.
 3. Title under 60 characters, framework plus outcome. Description under 160. Tags: framework name, `mcp`, topic.
 4. Building blocks (see the LangGraph post for live examples):
-   - **Video:** `{{< video id="VIDEO_ID" title="..." >}}`. Loads from the privacy-enhanced YouTube domain. While `id="TODO"` it shows a visible placeholder, so a post can't ship a broken player by accident.
+   - **Video:** `{{< video id="VIDEO_ID" title="..." >}}`. Loads from the privacy-enhanced YouTube domain. While `id="TODO"` nothing is shown, so a post can't ship a broken player by accident.
    - **Image or diagram:** put the file in the post's folder and use `![alt text](file.svg)`. Always write alt text.
    - **Cover image:** `cover.image` in front matter, 1200x630 PNG. It shows at the top of the post and is the social-share image.
    - **Carousel:** `{{< carousel label="..." ratio="1380 / 862" >}}` (`ratio` is optional, default `16 / 9`; set it to the images' width / height) around several `{{< slide src="file.png" title="..." alt="..." >}}caption text{{< /slide >}}`. It swipes, has arrows, dots and keyboard support, and works as a plain scrolling strip without JavaScript.
@@ -98,6 +98,6 @@ Per-post `<title>` and meta description, canonical link, `sitemap.xml`, `robots.
 ## Open questions before anything goes public
 - **Minimal build in the Dify recordings:** the Studio screens show `v0.191.0` in their footer. That may be Studio's own version (Studio is released separately), but nothing in the sources confirms it. The Insights and Ticketstorm posts say the runtime build was not recorded.
 - ~~**Pitstop version:** the demo stack ran 0.4.0, while the public minimal-pitstop README pins 0.3.6.~~ Resolved 2026-11-23: the public README now pins 0.4.0, matching the demo.
-- **Videos:** every post has `{{< video id="TODO" >}}` until the films are public.
+- **Videos:** a post with `{{< video id="TODO" >}}` shows nothing there until the ID is filled in.
 - **Example repos:** the posts say "example repo (link coming)" until the scripts move to a public repo.
 - **Fake sender and names:** the Gauntlet's ticket card shows a synthetic sender label (`billing@partner`); rename it if you prefer.

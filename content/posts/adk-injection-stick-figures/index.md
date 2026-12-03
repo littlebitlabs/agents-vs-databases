@@ -13,6 +13,8 @@ This is the short, drawn version of [the full Injection Gauntlet post](../adk-in
 
 **The takeaway:** Without Minimal, only the model's judgement stops a hostile instruction. With Minimal, a locked table refuses the call whatever the model decided.
 
+{{< video id="Rb2CgJwQ-CI" title="Demo film: the Injection Gauntlet" >}}
+
 ## 1. A pile of tickets
 
 ![Panel 1: a stick figure labelled Agent says it has 8 tickets to triage; a stack of support tickets sits between it and a database.](panel-1.svg)

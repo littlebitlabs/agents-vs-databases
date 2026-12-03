@@ -1,7 +1,7 @@
 ---
-title: "Minimal + YugabyteDB: governed APIs without the keys"
-description: "Minimal serves YugabyteDB as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
-summary: "Minimal serves YugabyteDB as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
+title: "Minimal + YugabyteDB: governed APIs for AI agents"
+description: "The access layer between your AI agents and YugabyteDB. Agents and apps get a token, not the database password. Lock a table and the call answers 403."
+summary: "The access layer between your AI agents and YugabyteDB. Agents and apps get a token, not the database password. Lock a table and the call answers 403."
 date: 2026-12-03
 draft: false
 tags: ["yugabytedb", "postgres", "api", "mcp"]
@@ -9,7 +9,7 @@ series: ["Database Quickstarts"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "Minimal + YugabyteDB: governed APIs without the keys"
+  alt: "Minimal + YugabyteDB: governed APIs for AI agents"
   relative: true
 ---
 

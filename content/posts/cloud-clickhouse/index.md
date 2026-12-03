@@ -1,7 +1,7 @@
 ---
-title: "Minimal + ClickHouse Cloud: cloud setup to governed API"
-description: "Connect Minimal to ClickHouse Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
-summary: "Connect Minimal to ClickHouse Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
+title: "Minimal + ClickHouse Cloud: APIs for AI agents"
+description: "The access layer between your AI agents and ClickHouse Cloud. Callers hold a token, never the database password. Cloud setup and output from our run."
+summary: "The access layer between your AI agents and ClickHouse Cloud. Callers hold a token, never the database password. Cloud setup and output from our run."
 date: 2026-12-03
 draft: false
 tags: ["clickhouse", "mcp", "database access", "rest", "audit"]
@@ -9,7 +9,7 @@ series: ["Cloud Databases"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "Minimal + ClickHouse Cloud: cloud setup to governed API"
+  alt: "Minimal + ClickHouse Cloud: APIs for AI agents"
   relative: true
 ---
 

@@ -12,7 +12,7 @@ author: "Littlebit Labs"
 
 TimescaleDB is Postgres with time built in. You keep your tables, your SQL and your `psql`. You name one column as the time column, and the table becomes a hypertable: many small tables, one per span of time, behind one name. This post tries that on a small dataset, on a free Tiger Cloud service (PostgreSQL 18.7, TimescaleDB 2.32.1). Then it puts a governed API over the same tables, on a laptop's Minimal Core: REST and MCP, with a token, a permission template, and a table lock you can flip to watch a `403` appear. The monthly roll-up becomes an endpoint too.
 
-Everything below was run for this post. The output is pasted from the transcripts in the quickstart repo (link coming).
+Everything below was run for this post. The output is pasted from the transcripts in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/timescale).
 
 {{< video id="6p9yx_QTuXQ" title="Minimal on TimescaleDB: full walkthrough" >}}
 
@@ -300,6 +300,6 @@ Add a column to `holiday` in TimescaleDB and call the same endpoint: the column 
 
 More films: [short cut](https://youtu.be/e8rpcQjnRZI) · [Studio walkthrough](https://youtu.be/sJJen-ONDnM) · [under a minute](https://youtube.com/shorts/NHBF8jGXUDU).
 
-The quickstart (loader, queries, smoke scripts and every transcript quoted above) is not public yet (link coming). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=timescale&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=timescale&utm_medium=blog&utm_campaign=tier3.
+The quickstart (loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/timescale). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=timescale&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=timescale&utm_medium=blog&utm_campaign=tier3.
 
 If you run the quickstart and something does not match this post, tell us: hello@littlebitlabs.com.

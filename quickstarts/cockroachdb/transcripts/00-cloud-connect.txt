@@ -1,0 +1,11 @@
+$ psql "host=<cluster>-<n>.<id>.aws-ap-south-1.cockroachlabs.cloud port=26257 user=<user> dbname=defaultdb sslmode=verify-full sslrootcert=system" -c "SELECT version()" -c "SHOW REGIONS FROM CLUSTER"   # password from $PGPASSWORD
+                                       version                                        
+--------------------------------------------------------------------------------------
+ CockroachDB CCL v26.2.11 (x86_64-pc-linux-gnu, built 2026/11/03 21:03:02, go1.25.13)
+(1 row)
+
+     region     |                       zones                       
+----------------+---------------------------------------------------
+ aws-ap-south-1 | {aws-ap-south-1a,aws-ap-south-1b,aws-ap-south-1c}
+(1 row)
+

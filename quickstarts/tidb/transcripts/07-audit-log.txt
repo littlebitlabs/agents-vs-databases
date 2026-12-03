@@ -1,0 +1,13 @@
+# Audit log: Minimal Studio > Activity Log, filtered to the TiDB path "/ms/acme/" (Organization tab)
+# Copied from the page text (still 16). Newest first. Two callers: the REST token's owner (admin) and the MCP agent (mcp:demo).
+# Times are as the page displays them.
+TOTAL CALLS 4   SUCCESSFUL 2   ERRORS 2   AVG LATENCY 919.4ms
+
+METHOD  STATUS  PATH                                                       USER      LATENCY   TYPE  TIME
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/ms/acme/salary          mcp:demo  178us     auto  18:18:57
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/ms/acme/department      mcp:demo  3622.4ms  auto  18:18:57
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/ms/acme/salary          admin     212us     auto  18:05:25
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/ms/acme/department      admin     54.7ms    auto  18:05:09
+
+# Note: the 3622.4 ms read was the first call after the Core's connection to TiDB Cloud had been idle
+# (Starter closes idle connections after 340 s); the warm read took 54.7 ms. The page shows the latest 25 calls.

@@ -1,0 +1,6 @@
+$ mysql --host gateway01.ap-southeast-1.prod.aws.tidbcloud.com --port 4000 --user "<prefix>.root" --ssl-mode=VERIFY_IDENTITY --ssl-ca=/etc/ssl/cert.pem -e "SELECT VERSION()"   # password from $MYSQL_PWD
++-------------------------------+
+| VERSION()                     |
++-------------------------------+
+| 8.0.11-TiDB-v8.5.3-serverless |
++-------------------------------+

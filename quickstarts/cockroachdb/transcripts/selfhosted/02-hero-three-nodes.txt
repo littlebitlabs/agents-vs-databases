@@ -1,0 +1,92 @@
+$ # CockroachDB as hero: an ordinary SQL query, then the ranges behind it, then one node killed mid-flight
+$ ./crdb.sh < queries/hero.sql
+SELECT d.name, ROUND(AVG(a.hours), 2) AS avg_hours, COUNT(*) AS punches
+FROM attendance a
+JOIN employee e ON e.id = a.employee_id
+JOIN department d ON d.id = e.department_id
+GROUP BY d.name ORDER BY avg_hours DESC, d.name;
+    name     | avg_hours | punches 
+-------------+-----------+---------
+ Finance     |      8.01 |    1253
+ Legal       |      8.00 |    2506
+ Support     |      8.00 |    2506
+ Field Sales |      7.99 |    1611
+ Data        |      7.98 |    1969
+ Design      |      7.98 |    1969
+ Engineering |      7.98 |     895
+ People      |      7.98 |    2506
+ Platform    |      7.98 |     716
+ Product     |      7.97 |    1253
+ Security    |      7.97 |    2327
+(11 rows)
+
+
+$ ./crdb.sh < queries/ranges.sql         # attendance: 3 ranges, each lease on a different node, 3 replicas each
+          start_key          |   end_key    | lease_holder | lease_holder_locality | replicas 
+-----------------------------+--------------+--------------+-----------------------+----------
+ <before:/Table/126/1/13008> | …/1/6504     |            2 | region=local,zone=az2 | {1,2,3}
+ …/1/6504                    | …/1/13008    |            3 | region=local,zone=az3 | {1,2,3}
+ …/1/13008                   | <after:/Max> |            1 | region=local,zone=az1 | {1,2,3}
+(3 rows)
+
+      range       | rows 
+------------------+------
+ 1: id < 6504     | 6503
+ 2: 6504 to 13007 | 6504
+ 3: id >= 13008   | 6504
+(3 rows)
+
+
+$ ./crdb.sh < queries/leases.sql
+  id   | lease_holder | lease_holder_locality | replicas 
+-------+--------------+-----------------------+----------
+     1 |            2 | region=local,zone=az2 | {1,2,3}
+  6504 |            3 | region=local,zone=az3 | {1,2,3}
+ 13008 |            1 | region=local,zone=az1 | {1,2,3}
+(3 rows)
+
+
+$ docker compose kill roach3                 # no warning, no clean shutdown
+ Container crdb-quickstart-roach3-1 Killing 
+ Container crdb-quickstart-roach3-1 Killed 
+
+$ time ./crdb.sh < queries/hero.sql
+    name     | avg_hours | punches 
+-------------+-----------+---------
+ Finance     |      8.01 |    1253
+ Legal       |      8.00 |    2506
+ Support     |      8.00 |    2506
+ Field Sales |      7.99 |    1611
+ Data        |      7.98 |    1969
+ Design      |      7.98 |    1969
+ Engineering |      7.98 |     895
+ People      |      7.98 |    2506
+ Platform    |      7.98 |     716
+ Product     |      7.97 |    1253
+ Security    |      7.97 |    2327
+(11 rows)
+
+
+real	0m5.951s
+user	0m0.011s
+sys	0m0.014s
+
+$ ./crdb.sh < queries/leases.sql
+  id   | lease_holder | lease_holder_locality | replicas 
+-------+--------------+-----------------------+----------
+     1 |            2 | region=local,zone=az2 | {1,2,3}
+  6504 |            1 | region=local,zone=az1 | {1,2,3}
+ 13008 |            1 | region=local,zone=az1 | {1,2,3}
+(3 rows)
+
+
+$ status                                    # node 3 is no longer live
+id  address       is_live
+1   roach1:26357  true
+2   roach2:26357  true
+3   roach3:26357  false
+
+$ docker compose start roach3
+ Container crdb-quickstart-roach3-1 Starting 
+ Container crdb-quickstart-roach3-1 Started 
+

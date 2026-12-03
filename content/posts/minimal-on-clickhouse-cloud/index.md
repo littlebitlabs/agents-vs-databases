@@ -113,4 +113,6 @@ One number to be careful with: the Studio cut quotes 67 ms for the attendance ca
 
 ## Next
 
+Loader and smoke-test scripts for ClickHouse: [quickstart](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/clickhouse).
+
 The same flow works across the other databases Minimal connects to (14 today, by the film's end card). For what an agent passes through on every one of those calls — the order of the checks — see [What an agent passes through before it touches your data](../what-an-agent-passes-through/). To run Minimal yourself: [three containers, five commands](../minimal-setup-quick-start/).

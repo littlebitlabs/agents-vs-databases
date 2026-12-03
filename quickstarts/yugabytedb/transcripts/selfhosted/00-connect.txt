@@ -1,0 +1,15 @@
+$ docker compose up -d --wait    # three YugabyteDB nodes, replication factor 3, YSQL on 127.0.0.1:5433
+$ ./ysql.sh -c "SELECT version()"
+              version              
+-----------------------------------
+ PostgreSQL 15.12-YB-2026.1.3.1-b0
+(1 row)
+
+$ ./ysql.sh < queries/nodes.sql
+ host | cloud | region | zone | node_type 
+------+-------+--------+------+-----------
+ yb1  | local | dc1    | az1  | primary
+ yb2  | local | dc1    | az2  | primary
+ yb3  | local | dc1    | az3  | primary
+(3 rows)
+

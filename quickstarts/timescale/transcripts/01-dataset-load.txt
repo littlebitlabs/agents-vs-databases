@@ -1,0 +1,22 @@
+$ ./load-acme.sh    # Acme HR dataset -> Tiger Cloud service (TLS)
+00-reset.sql                    OK
+01-acme.sql                     OK
+02-hypertable.sql               OK
+03-continuous-aggregate.sql     OK
+                  postgres                   | timescaledb 
+---------------------------------------------+-------------
+ PostgreSQL 18.7 (Ubuntu 18.7-1.pgdg22.04+5) | 2.32.1
+(1 row)
+
+     table     | rows  
+---------------+-------
+ attendance    | 19511
+ audit_note    |   400
+ department    |    12
+ employee      |   120
+ hike          |   311
+ holiday       |   144
+ leave_request |  1515
+ salary        |   431
+(8 rows)
+

@@ -1,0 +1,13 @@
+$ docker compose up -d
+$ docker compose exec roach1 ./cockroach init --insecure --host=roach1:26357   # once, after the first start
+$ psql "host=127.0.0.1 port=26257 user=root dbname=defaultdb sslmode=disable" -c "SELECT version()"
+                                          version                                          
+-------------------------------------------------------------------------------------------
+ CockroachDB CCL v26.4.1 (aarch64-unknown-linux-gnu, built 2026/11/12 19:17:38, go1.26.10)
+(1 row)
+
+$ docker compose exec roach1 ./cockroach node status --insecure --host=roach1:26257 --format=csv | awk -F, '{print $1","$2","$NF}' | column -s, -t
+id  address       is_live
+1   roach1:26357  true
+2   roach2:26357  true
+3   roach3:26357  true

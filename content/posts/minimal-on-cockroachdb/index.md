@@ -12,7 +12,7 @@ author: "Littlebit Labs"
 
 CockroachDB is a distributed SQL database that speaks the Postgres protocol. It spreads every table across replicated ranges, so a query keeps answering while a node dies under it. This post tries exactly that on a small dataset — on a CockroachDB Cloud cluster and on a three-node container cluster on one laptop. Then it puts a governed API over the same tables: REST and MCP, with a token, a permission template, and a table lock you can flip to watch a `403` appear.
 
-Everything below was run for this post. The output is pasted from the transcripts in the quickstart repo (link coming).
+Everything below was run for this post. The output is pasted from the transcripts in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/cockroachdb).
 
 {{< video id="SslErrXX08M" title="Minimal on CockroachDB: full walkthrough" >}}
 
@@ -249,6 +249,6 @@ GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_crdb/department    mc
 
 More films: [short cut](https://youtu.be/0f_8xpTgn7g) · [Studio walkthrough](https://youtu.be/knmTuqoMkb4) · [under a minute](https://youtube.com/shorts/Np4MDgs9qv0).
 
-The quickstart (converter, loader, queries, failover script and every transcript quoted above) is not public yet (link coming). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=cockroachdb&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=cockroachdb&utm_medium=blog&utm_campaign=tier3.
+The quickstart (converter, loader, queries, failover script and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/cockroachdb). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=cockroachdb&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=cockroachdb&utm_medium=blog&utm_campaign=tier3.
 
 If you run the quickstart and something does not match this post, tell us: hello@littlebitlabs.com.

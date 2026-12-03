@@ -183,6 +183,17 @@ GROUP BY 1;
 
 It reads like a view. Keep its name in mind: `attendance_monthly` comes back in part 2.
 
+## The cloud flow: Tiger Cloud
+
+We ran this on a Tiger Cloud service (PostgreSQL 18.7, TimescaleDB 2.32.1). Tiger Data's docs listed free services in `us-east-1` in November 2026.
+
+1. **Create** a service in the Tiger Cloud console.
+2. **Save the config file.** The password is shown once, in that download.
+3. **Note** the host `<service>.<project>.tsdb.cloud.timescale.com`, the port (it differs per service), user `tsdbadmin` and database `tsdb`.
+4. **Connect** with `psql` and `sslmode=require`, then load the data with `./load-acme.sh`.
+5. **Add** the same host and port to Minimal: type TimescaleDB, SSL mode `require`, database `tsdb`.
+6. **Delete** the service when you are done.
+
 ## Part 2: the same tables as governed APIs
 
 The data is in TimescaleDB and the people who need it are one step away. This is where Minimal comes in. Minimal is a governed data-access runtime: it connects to a database and serves REST and MCP APIs over its tables and views at runtime, with permission templates, table governance, scoped access tokens and an audit log. It supports 14 databases today, TimescaleDB among them.

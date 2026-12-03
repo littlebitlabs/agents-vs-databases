@@ -169,6 +169,17 @@ To see why, put `EXPLAIN` in front of the `CREATE MATERIALIZED VIEW`. The plan i
 
 Every operator is a `Stream…` operator. `StreamHashAgg` keeps a sum and two counts per department, so one new punch changes one group.
 
+## The cloud flow: RisingWave Cloud
+
+We ran this on a trial cluster (RisingWave v3.1.1) in AWS Singapore. There is no free tier: as of November 2026 it was a 7-day trial, then pay as you go.
+
+1. **Create** a Basic cluster in the RisingWave Cloud console.
+2. **Create a database user.** The default user signs in with a token that lasts 2 hours; a user you create has a permanent password.
+3. **Copy** the host, port `4566` and user from the project's Connect dialog. TLS is on by default.
+4. **Check** the connection with `psql`, then load the data with `./load-acme.sh`.
+5. **Add** the same host to Minimal: type RisingWave, SSL mode `require`, database `acme`.
+6. **Delete** the project before day 7 if you do not want to pay.
+
 ## Part 2: the same tables and the view as governed APIs
 
 The view is fresh in RisingWave, and the people who need it are one step away. This is where Minimal comes in. Minimal is a governed data-access runtime: it connects to a database and serves REST and MCP APIs over its tables, views and materialized views at runtime, with permission templates, table governance, scoped access tokens and an audit log. It supports 14 databases today, RisingWave among them.

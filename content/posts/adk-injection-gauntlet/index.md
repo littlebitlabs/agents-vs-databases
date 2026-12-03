@@ -18,7 +18,7 @@ So we tested it. We built a support-triage agent on [Google's Agent Development 
 
 Two layers stood in the way. The first is the model's own judgement. The second is Minimal's permissions, which do not care what the model decided.
 
-{{< video id="TODO" title="Demo film: the Injection Gauntlet" >}}
+{{< video id="Rb2CgJwQ-CI" title="Demo film: the Injection Gauntlet" >}}
 
 ## The takeaway: with and without Minimal
 

@@ -18,7 +18,7 @@ The example is Rosterly, a staffing copilot for a small cafe group. It reads the
 
 The ADK prototype ran on 2026-11-20 and the Rosterly demo was recorded on 2026-11-22, both against a local Minimal stack with synthetic data. Versions are pinned below.
 
-{{< video id="TODO" title="Demo film: an agent that must ask first" >}}
+{{< video id="EHL7Efy3uCM" title="Demo film: an agent that must ask first" >}}
 
 ## The takeaway: with and without Minimal
 

@@ -12,7 +12,7 @@ Every post in this series so far put an agent framework in front of a Postgres d
 
 The film below is a live screen recording of the whole flow in Minimal Studio: add the ClickHouse Cloud service, index its tables, assign one permission template, call a table over REST, lock a table and watch the same call come back `403`, then let an AI client in over MCP and read the audit log. Total running time: two minutes.
 
-{{< video id="TODO" title="Minimal on ClickHouse Cloud: governed REST and MCP APIs, live" >}}
+{{< video id="0kxG7J2vS-A" title="Minimal on ClickHouse Cloud: governed REST and MCP APIs, live" >}}
 
 ## The takeaway: with and without Minimal
 

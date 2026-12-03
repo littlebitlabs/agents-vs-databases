@@ -162,6 +162,17 @@ And the plan:
 
 The query names `attendance`, `employee` and `department`. The plan scans `attendance_monthly`. StarRocks saw that the view already holds the join and the monthly group-by, rewrote the query to read it, and even moved the date filter onto the view's `month` column. Nobody had to change the dashboard's SQL. Keep the name in mind: `attendance_monthly` comes back in part 2.
 
+## The cloud flow: PhoenixAI Cloud
+
+PhoenixAI Cloud (formerly CelerData) runs StarRocks inside your own cloud account. We used AWS Mumbai and engine `4.1.8-ee`. The trial was 30 days with no card in November 2026, but AWS still bills you for the machines.
+
+1. **Create** a cluster in the console: AWS, a region, "Try free cluster size", then quick deployment by CloudFormation.
+2. **Run the stack** in your AWS account and set the `admin` password when it asks.
+3. **Connect** with the `mysql` client on port `9030`. Our endpoint was a public IP, so we used TLS mode `require`.
+4. **Load** the data with `./load-acme.sh`.
+5. **Add** the same endpoint to Minimal: type StarRocks, SSL mode `require`, database `acme_sr`.
+6. **Clean up both sides:** release the cluster, then delete the CloudFormation stack. Until then AWS keeps billing.
+
 ## Part 2: the same tables as governed APIs
 
 The data is in StarRocks and the people who need it are one step away. This is where Minimal comes in. Minimal is a governed data-access runtime: it connects to a database and serves REST and MCP APIs over its tables and views at runtime, with permission templates, table governance, scoped access tokens and an audit log. It supports 14 databases today, StarRocks among them.

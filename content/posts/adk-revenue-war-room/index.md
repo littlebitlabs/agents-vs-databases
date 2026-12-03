@@ -20,7 +20,7 @@ Revenue fell by about a third on one day. One agent can dig through the data. Bu
 
 The data is synthetic, with one planted fault. Tested on 2026-11-22 against ClickHouse Cloud and a local Minimal. The post is honest about what the run did and did not show, because the most interesting beat (the refusals) needed a small workaround.
 
-{{< video id="TODO" title="Demo film: three agents find why revenue fell" >}}
+{{< video id="mBROpy7SBPw" title="Demo film: three agents find why revenue fell" >}}
 
 ## The takeaway: with and without Minimal
 

@@ -1,9 +1,5 @@
+{{- /* Shows nothing until id is a real YouTube video ID. */ -}}
 {{- $id := .Get "id" | default "TODO" -}}
-{{- if eq $id "TODO" -}}
-<div class="video-placeholder" role="note">
-  <strong>{{ .Get "title" | default "Demo film" }}</strong>
-  <span>The video embed appears here once the film is public. Set <code>id</code> to the YouTube video ID.</span>
-</div>
-{{- else -}}
+{{- if ne $id "TODO" -}}
 {{ template "_internal/shortcodes/youtube.html" . }}
 {{- end -}}

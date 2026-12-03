@@ -1,7 +1,7 @@
 ---
-title: "Minimal + ClickHouse Cloud: APIs for AI agents"
-description: "The access layer between your AI agents and ClickHouse Cloud. Callers hold a token, never the database password. Cloud setup and output from our run."
-summary: "The access layer between your AI agents and ClickHouse Cloud. Callers hold a token, never the database password. Cloud setup and output from our run."
+title: "Minimal + ClickHouse Cloud: MCP + REST for AI agents"
+description: "Serve ClickHouse Cloud to AI agents over MCP and to apps over REST, with a token, never the database password. Cloud setup and the output from our run."
+summary: "Serve ClickHouse Cloud to AI agents over MCP and to apps over REST, with a token, never the database password. Cloud setup and the output from our run."
 date: 2026-12-03
 draft: false
 tags: ["clickhouse", "mcp", "database access", "rest", "audit"]
@@ -9,7 +9,7 @@ series: ["Cloud Databases"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "Minimal + ClickHouse Cloud: APIs for AI agents"
+  alt: "Minimal + ClickHouse Cloud: MCP + REST for AI agents"
   relative: true
 ---
 

@@ -170,6 +170,18 @@ All three table scans, both joins and the aggregation read `mpp[tiflash]`. Only 
 
 The `READ_FROM_STORAGE` hint names table aliases (`a`, `e`, `d`). To match them, TiDB needs a current database. If you run the query with fully qualified table names but without `USE acme;` first, TiDB warns and reads the row store instead. You still get the right answer, so it is easy to miss. Keep the `USE acme;` line, and check the plan for `mpp[tiflash]`.
 
+## The cloud flow: TiDB Cloud Starter
+
+We ran this on a Starter instance (TiDB v8.5.3) in AWS Singapore. Offer details are as we read them in November 2026; check them before you start.
+
+1. **Create** a Starter instance in the TiDB Cloud console. It is free up to 5 GiB of row storage, 5 GiB of columnar storage and 50 million request units a month.
+2. **Collect** the connection details: host `gateway01.<region>.prod.aws.tidbcloud.com`, port `4000`, user `<prefix>.root` and your password. TLS is mandatory.
+3. **Check** the connection with the stock `mysql` client, then load the data with `./load-acme.sh`.
+4. **Add** the same host to Minimal: type TiDB, SSL mode `require`, database `acme`.
+5. **Delete** the instance when you are done.
+
+Worth knowing: on AWS public endpoints an idle connection is closed after 340 seconds.
+
 ## Part 2: the same tables as governed APIs
 
 The data is in TiDB and the people who need it are one step away. This is where Minimal comes in. Minimal is a governed data-access runtime: it connects to a database and serves REST and MCP APIs over its tables at runtime, with permission templates, table governance, scoped access tokens and an audit log. It supports 14 databases today, TiDB among them.

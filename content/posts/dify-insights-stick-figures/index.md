@@ -13,6 +13,8 @@ This is the short, drawn version of [the full Dify analytics walkthrough](../dif
 
 **The takeaway:** Without Minimal, the agent could read raw rows, emails included. With Minimal, raw reads are locked and the agent can only call seven read-only queries.
 
+{{< video id="Ru__whPK1nE" title="Demo film: ask your product data why revenue is sliding" >}}
+
 ## 1. A question and a million events
 
 ![Panel 1: a stick figure labelled You asks why revenue is sliding; a stick figure labelled Dify agent says it will look at the data; a ClickHouse database stands to the right with a card reading 1,000,000 events.](panel-1.svg)

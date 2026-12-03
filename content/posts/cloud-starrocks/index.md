@@ -1,16 +1,23 @@
 ---
-title: "StarRocks on PhoenixAI Cloud"
-description: "Create the PhoenixAI Cloud service, connect to it, load a small HR dataset and serve it through Minimal. With the output from our run."
+title: "Minimal + PhoenixAI: cloud setup to governed API"
+description: "Connect Minimal to PhoenixAI Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
+summary: "Connect Minimal to PhoenixAI Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
 date: 2026-12-03
 draft: false
 tags: ["starrocks", "olap", "api", "mcp"]
 series: ["Cloud Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + PhoenixAI: cloud setup to governed API"
+  relative: true
 ---
 
 This is the cloud side of our [StarRocks quickstart](../minimal-on-starrocks/): how we set up PhoenixAI Cloud, connected to it and ran Minimal against it. The scripts are in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/starrocks).
 
 *Disclosure: Littlebit Labs makes Minimal.*
+
+![The cloud setup: scripts on a laptop load PhoenixAI Cloud; apps and AI agents reach it through Minimal with a token.](architecture.svg)
 
 PhoenixAI Cloud (formerly CelerData) runs StarRocks inside your own cloud account. We used AWS Mumbai and engine `4.1.8-ee`. The trial was 30 days with no card in November 2026, but AWS still bills you for the machines.
 

@@ -1,16 +1,23 @@
 ---
-title: "TimescaleDB on Tiger Cloud"
-description: "Create the Tiger Cloud service, connect to it, load a small HR dataset and serve it through Minimal. With the output from our run."
+title: "Minimal + Tiger Cloud: cloud setup to governed API"
+description: "Connect Minimal to Tiger Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
+summary: "Connect Minimal to Tiger Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
 date: 2026-12-03
 draft: false
 tags: ["timescaledb", "postgres", "api", "mcp"]
 series: ["Cloud Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + Tiger Cloud: cloud setup to governed API"
+  relative: true
 ---
 
 This is the cloud side of our [TimescaleDB quickstart](../minimal-on-timescale/): how we set up Tiger Cloud, connected to it and ran Minimal against it. The scripts are in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/timescale).
 
 *Disclosure: Littlebit Labs makes Minimal.*
+
+![The cloud setup: scripts on a laptop load Tiger Cloud; apps and AI agents reach it through Minimal with a token.](architecture.svg)
 
 We ran this on a Tiger Cloud service (PostgreSQL 18.7, TimescaleDB 2.32.1). Tiger Data's docs listed free services in `us-east-1` in November 2026.
 

@@ -1,5 +1,5 @@
 ---
-title: "Minimal + TimescaleDB: governed MCP + REST for AI agents"
+title: "TimescaleDB REST API and MCP server, governed for AI agents"
 description: "Serve TimescaleDB to AI agents over MCP and to apps over REST — with a token, never the database password. Lock a table and the call answers 403."
 summary: "Serve TimescaleDB to AI agents over MCP and to apps over REST — with a token, never the database password. Lock a table and the call answers 403."
 date: 2026-12-03
@@ -9,7 +9,7 @@ series: ["Database Quickstarts"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "Minimal + TimescaleDB: governed MCP + REST for AI agents"
+  alt: "TimescaleDB REST API and MCP server, governed for AI agents"
   relative: true
 ---
 

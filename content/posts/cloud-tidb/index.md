@@ -1,5 +1,5 @@
 ---
-title: "Minimal + TiDB Cloud: MCP + REST for AI agents"
+title: "TiDB Cloud Serverless: connect AI agents the governed way"
 description: "Serve TiDB Cloud Starter to AI agents over MCP and to apps over REST, with a token, never the database password. Cloud setup and the output from our run."
 summary: "Serve TiDB Cloud Starter to AI agents over MCP and to apps over REST, with a token, never the database password. Cloud setup and the output from our run."
 date: 2026-12-03
@@ -9,7 +9,7 @@ series: ["Cloud Databases"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "Minimal + TiDB Cloud: MCP + REST for AI agents"
+  alt: "TiDB Cloud Serverless: connect AI agents the governed way"
   relative: true
 ---
 

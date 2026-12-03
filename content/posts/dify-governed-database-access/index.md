@@ -16,7 +16,7 @@ cover:
 
 Tested on 2026-11-20 with Dify Community Edition 1.20.0 against a local Minimal stack. Versions are pinned, and the failure cases are covered because Dify shows some of them in surprising ways.
 
-{{< video id="TODO" title="Demo film: describe an app, get a governed backend" >}}
+{{< video id="Ae6SVb6ey_s" title="Demo film: describe an app, get a governed backend" >}}
 
 ## The takeaway: with and without Minimal
 

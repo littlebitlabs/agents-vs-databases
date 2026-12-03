@@ -20,7 +20,7 @@ This walkthrough builds **Forkful Insights**, a [Dify](https://dify.ai) chatflow
 - The data is synthetic: 1,000,000 events, with a problem planted in it for the agent to find.
 - Dify setup and its gotchas are in [the first Dify post](../dify-governed-database-access/). This one starts after that.
 
-{{< video id="TODO" title="Demo film: ask your product data why revenue is sliding" >}}
+{{< video id="Ru__whPK1nE" title="Demo film: ask your product data why revenue is sliding" >}}
 
 ## The takeaway: with and without Minimal
 

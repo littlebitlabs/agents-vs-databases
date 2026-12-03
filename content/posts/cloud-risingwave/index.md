@@ -1,5 +1,5 @@
 ---
-title: "Minimal + RisingWave Cloud: MCP + REST for AI agents"
+title: "RisingWave Cloud: stream data to AI agents over governed APIs"
 description: "Serve RisingWave Cloud to AI agents over MCP and to apps over REST, with a token, never the database password. Cloud setup and the output from our run."
 summary: "Serve RisingWave Cloud to AI agents over MCP and to apps over REST, with a token, never the database password. Cloud setup and the output from our run."
 date: 2026-12-03
@@ -9,7 +9,7 @@ series: ["Cloud Databases"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "Minimal + RisingWave Cloud: MCP + REST for AI agents"
+  alt: "RisingWave Cloud: stream data to AI agents over governed APIs"
   relative: true
 ---
 

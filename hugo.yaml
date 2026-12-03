@@ -1,7 +1,7 @@
 # Site config. baseURL is overridden in CI by the Pages-provided URL.
 # Change baseURL here when the custom domain goes live.
 baseURL: https://littlebitlabs.github.io/agents-vs-databases/
-languageCode: en-us
+languageCode: en-US
 title: Agents vs Databases
 theme: PaperMod
 
@@ -12,7 +12,13 @@ pagination:
   pagerSize: 10
 
 outputs:
-  home: [HTML, RSS, JSON]
+  home: [HTML, RSS, JSON, llms]
+
+outputFormats:
+  llms:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
 
 taxonomies:
   tag: tags
@@ -26,8 +32,22 @@ markup:
 
 params:
   env: production
-  description: AI agents meet real databases. Hands-on notes from Littlebit Labs.
+  homeTitle: Agents vs Databases — governed database APIs for AI agents | Littlebit Labs
+  description: >-
+    How AI agents get safe, audited access to real databases: REST APIs, MCP
+    servers and governed access over Postgres, MySQL, ClickHouse, TiDB,
+    CockroachDB and 10 more. Hands-on notes from Littlebit Labs.
   author: Littlebit Labs
+  schema:
+    publisherType: Organization
+    publisherName: Littlebit Labs
+    publisherURL: https://littlebitlabs.com
+    publisherLogo: https://littlebitlabs.com/assets/images/og.png
+    sameAs:
+      - https://github.com/littlebitlabs
+      - https://youtube.com/@LittlebitLabs
+      - https://x.com/LittlebitLabs
+      - https://linkedin.com/company/littlebitlabs
   defaultTheme: auto
   label:
     text: Agents vs Databases

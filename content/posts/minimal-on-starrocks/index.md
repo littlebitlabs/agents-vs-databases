@@ -12,7 +12,7 @@ author: "Littlebit Labs"
 
 StarRocks is an analytical database that speaks the MySQL protocol. You connect with the `mysql` client you already have, you write SQL you already know, and the engine underneath is columnar and vectorised. This post loads a small dataset into StarRocks on PhoenixAI Cloud (the managed StarRocks service formerly called CelerData Cloud; StarRocks 4.1.8-ee), asks it one analytical question, and shows a feature that is easy to miss: an asynchronous materialized view that the optimizer reads in place of your base tables, without you changing the query. Then it puts a governed API over the same tables: REST and MCP, with a token, a permission template, and a table lock you can flip to watch a `403` appear. The roll-up becomes an endpoint too.
 
-Everything below was run for this post. The output is pasted from the transcripts in the quickstart repo (link coming).
+Everything below was run for this post. The output is pasted from the transcripts in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/starrocks).
 
 {{< video id="SHFVgqq9MwE" title="Minimal on StarRocks: full walkthrough" >}}
 
@@ -295,6 +295,6 @@ StarRocks applied the column change in the same second (`SHOW ALTER TABLE COLUMN
 
 More films: [short cut](https://youtu.be/ssL7TCNQfSU) · [Studio walkthrough](https://youtu.be/cWxaFVRchKE) · [under a minute](https://youtube.com/shorts/rjfjpBjtpZ8).
 
-The quickstart (loader, queries, smoke scripts and every transcript quoted above) is not public yet (link coming). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=starrocks&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=starrocks&utm_medium=blog&utm_campaign=tier3.
+The quickstart (loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/starrocks). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=starrocks&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=starrocks&utm_medium=blog&utm_campaign=tier3.
 
 If you run the quickstart and something does not match this post, tell us: hello@littlebitlabs.com.

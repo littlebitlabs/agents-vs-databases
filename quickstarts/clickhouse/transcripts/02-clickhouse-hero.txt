@@ -1,0 +1,15 @@
+$ # ClickHouse as hero: average presence hours per department, one aggregation over 19,511 attendance rows
+$ SELECT d.name, round(avg(a.hours),2) AS avg_hours, count() AS punches FROM acme.attendance a JOIN acme.employee e ON e.id=a.employee_id JOIN acme.department d ON d.id=e.department_id GROUP BY d.name ORDER BY avg_hours DESC
+    ┌─name────────┬─avg_hours─┬─punches─┐
+ 1. │ Finance     │      8.01 │    1253 │
+ 2. │ Support     │         8 │    2506 │
+ 3. │ Legal       │         8 │    2506 │
+ 4. │ Field Sales │      7.99 │    1611 │
+ 5. │ People      │      7.98 │    2506 │
+ 6. │ Design      │      7.98 │    1969 │
+ 7. │ Data        │      7.98 │    1969 │
+ 8. │ Platform    │      7.98 │     716 │
+ 9. │ Engineering │      7.98 │     895 │
+10. │ Product     │      7.97 │    1253 │
+11. │ Security    │      7.97 │    2327 │
+    └─────────────┴───────────┴─────────┘

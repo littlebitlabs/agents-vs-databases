@@ -1,0 +1,37 @@
+$ ./load-acme.sh    # Acme HR dataset -> YugabyteDB Aeon Sandbox (TLS), database acme_yb
+create database acme_yb         OK
+00-schema.sql                   OK
+01-insert-department.sql        OK
+02-insert-employee.sql          OK
+03-insert-salary.sql            OK
+04-insert-hike.sql              OK
+05-insert-holiday.sql           OK
+06-insert-leave_request.sql     OK
+07-insert-attendance.sql        OK
+08-insert-audit_note.sql        OK
+09-sequences.sql                OK
+     table     | rows  
+---------------+-------
+ attendance    | 19511
+ audit_note    |   400
+ department    |    12
+ employee      |   120
+ hike          |   311
+ holiday       |   144
+ leave_request |  1515
+ salary        |   431
+(8 rows)
+
+$ ./ysql.sh < queries/layout.sql
+     table     | tablets | hash_keys | colocated 
+---------------+---------+-----------+-----------
+ attendance    |       3 |         1 | f
+ audit_note    |       1 |         0 | t
+ department    |       1 |         0 | t
+ employee      |       1 |         0 | t
+ hike          |       1 |         0 | t
+ holiday       |       1 |         0 | t
+ leave_request |       1 |         0 | t
+ salary        |       1 |         0 | t
+(8 rows)
+

@@ -1,0 +1,30 @@
+# Runtime schema change: add a column in StarRocks, call the same endpoint again. No re-index, no restart.
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/holiday?pg=0&ps=1&oy=id.as"
+[{"id":1,"name":"New Year","observed":"2021-01-01T00:00:00Z","region":"UK"}]
+HTTP 200
+
+$ ./sr.sh <<< 'ALTER TABLE acme_sr.holiday ADD COLUMN is_optional BOOLEAN NOT NULL DEFAULT "false";'
+$ ./sr.sh <<< "SHOW ALTER TABLE COLUMN FROM acme_sr WHERE TableName = 'holiday' ORDER BY CreateTime DESC LIMIT 1;"    # the change has finished
++-------+-----------+---------------------+---------------------+-----------+---------+---------------+---------------+---------------+----------+------+----------+---------+-------------------+
+| JobId | TableName | CreateTime          | FinishTime          | IndexName | IndexId | OriginIndexId | SchemaVersion | TransactionId | State    | Msg  | Progress | Timeout | Warehouse         |
++-------+-----------+---------------------+---------------------+-----------+---------+---------------+---------------+---------------+----------+------+----------+---------+-------------------+
+| 10507 | holiday   | 2026-11-30 22:41:02 | 2026-11-30 22:41:02 | holiday   | 10260   | 10260         | 1:0           | 108           | FINISHED |      | NULL     | 1       | default_warehouse |
++-------+-----------+---------------------+---------------------+-----------+---------+---------------+---------------+---------------+----------+------+----------+---------+-------------------+
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/holiday?pg=0&ps=1&oy=id.as"
+[{"id":1,"is_optional":0,"name":"New Year","observed":"2021-01-01T00:00:00Z","region":"UK"}]
+HTTP 200
+
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/holiday?pg=0&ps=1&oy=id.as"
+[{"id":1,"is_optional":0,"name":"New Year","observed":"2021-01-01T00:00:00Z","region":"UK"}]
+HTTP 200
+
+$ ./sr.sh <<< "ALTER TABLE acme_sr.holiday DROP COLUMN is_optional;"   # put the table back
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/holiday?pg=0&ps=1&oy=id.as"
+[{"id":1,"name":"New Year","observed":"2021-01-01T00:00:00Z","region":"UK"}]
+HTTP 200
+
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/holiday?pg=0&ps=1&oy=id.as"
+[{"id":1,"name":"New Year","observed":"2021-01-01T00:00:00Z","region":"UK"}]
+HTTP 200
+
+# The first call after each ALTER TABLE answered 200 with the new shape.

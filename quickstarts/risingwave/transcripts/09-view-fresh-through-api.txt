@@ -1,0 +1,17 @@
+# The materialized view as an API: one new row in RisingWave, and the same endpoint returns the new number. No refresh, no re-index.
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/pg/acme/mv_hours_by_department?pg=0&ps=1&name=eq.Platform"
+[{"avg_hours":7.98,"name":"Platform","punches":716}]
+HTTP 200
+
+$ ./rw.sh <<< "INSERT INTO attendance (id, employee_id, on_date, hours, source) SELECT 19512, MIN(e.id), DATE '2026-11-30', 12.00, 'badge' FROM employee e JOIN department d ON d.id = e.department_id WHERE d.name = 'Platform'; FLUSH;"
+
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/pg/acme/mv_hours_by_department?pg=0&ps=1&name=eq.Platform"
+[{"avg_hours":7.99,"name":"Platform","punches":717}]
+HTTP 200
+
+$ ./rw.sh <<< "DELETE FROM attendance WHERE id = 19512; FLUSH;"   # put the table back
+
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/pg/acme/mv_hours_by_department?pg=0&ps=1&name=eq.Platform"
+[{"avg_hours":7.98,"name":"Platform","punches":716}]
+HTTP 200
+

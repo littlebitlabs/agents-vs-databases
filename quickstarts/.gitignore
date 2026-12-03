@@ -1,0 +1,4 @@
+headers*.txt
+.env*
+.DS_Store
+__pycache__/

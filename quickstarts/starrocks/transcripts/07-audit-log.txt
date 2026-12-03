@@ -1,0 +1,18 @@
+# Audit log: Minimal Studio > Activity Log, filtered to the StarRocks path "/ms/acme_sr/" (Organization tab)
+# Copied from the page text (still 16). Newest first. Two callers: the REST token's owner (admin) and the MCP agent (mcp:demo).
+# The 22:40:05 rows are one run of ./smoke.sh locked and ./mcp.sh; the earlier rows are Studio's own Auto API page.
+# Times are as the page displays them (IST). The page keeps the latest 25 calls in the organization.
+TOTAL CALLS 8   SUCCESSFUL 5   ERRORS 3   AVG LATENCY 29.7ms
+
+METHOD  STATUS  PATH                                                               USER      LATENCY  TYPE  TIME
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/attendance_monthly   admin     42.1ms   auto  22:40:05
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/salary               admin     125us    auto  22:40:05
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/department           mcp:demo  39.9ms   auto  22:40:05
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/salary               mcp:demo  63us     auto  22:40:05
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/department           admin     44.4ms   auto  22:40:05
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/salary               admin     569us    auto  22:39:53
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/attendance_monthly   admin     42.7ms   auto  22:39:41
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/attendance_monthly   admin     67.4ms   auto  22:39:29
+
+# Note: a refusal is decided by the Core before StarRocks is asked (63-569 us); reads that reach the cluster in
+# AWS ap-south-1 from a laptop Core took 39.9-67.4 ms. One run, not a benchmark.

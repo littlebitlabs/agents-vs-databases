@@ -1,0 +1,13 @@
+$ ./load-acme.sh    # Acme HR dataset -> ClickHouse Cloud
+... 17 statements, all OK
+$ SELECT table, sum(rows) FROM system.parts WHERE database='acme' AND active GROUP BY table
+   ┌─table─────────┬──rows─┐
+1. │ attendance    │ 19511 │
+2. │ audit_note    │   400 │
+3. │ department    │    12 │
+4. │ employee      │   120 │
+5. │ hike          │   311 │
+6. │ holiday       │   144 │
+7. │ leave_request │  1515 │
+8. │ salary        │   431 │
+   └───────────────┴───────┘

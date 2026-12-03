@@ -1,0 +1,17 @@
+# Runtime schema change: add a column in TiDB, call the same endpoint again. No re-index, no restart.
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/ms/acme/holiday?pg=0&ps=1&oy=id.as"
+[{"id":1,"name":"New Year","observed":"2021-01-01T00:00:00Z","region":"UK"}]
+HTTP 200
+
+$ ./tidb.sh <<< "ALTER TABLE acme.holiday ADD COLUMN is_optional BOOLEAN NOT NULL DEFAULT FALSE;"
+
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/ms/acme/holiday?pg=0&ps=1&oy=id.as"
+[{"id":1,"is_optional":0,"name":"New Year","observed":"2021-01-01T00:00:00Z","region":"UK"}]
+HTTP 200
+
+$ ./tidb.sh <<< "ALTER TABLE acme.holiday DROP COLUMN is_optional;"   # put the table back
+
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/ms/acme/holiday?pg=0&ps=1&oy=id.as"
+[{"id":1,"name":"New Year","observed":"2021-01-01T00:00:00Z","region":"UK"}]
+HTTP 200
+

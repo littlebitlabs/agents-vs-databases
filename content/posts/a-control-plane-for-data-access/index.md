@@ -10,7 +10,7 @@ author: "Littlebit Labs"
 
 Before software-defined networking, the rules of a network lived inside its boxes. Every switch carried its own config, hand-maintained, drifting from its neighbours — policy lived everywhere, and nowhere. The fix was not better box-by-box discipline. It was a separation: a **control plane** where policy is declared once, and a **data plane** that enforces it on every packet's path.
 
-Database access today looks like the network before that separation — and agents are making the drift expensive. The film below makes that argument in 84 seconds; this post makes it with more room to push back.
+Database access today looks like the network before that separation — and agents are making the drift expensive. Our 84-second film, not yet published, makes that argument; this post makes it with more room to push back.
 
 {{< video id="TODO" title="Declare once. Enforce on the path." >}}
 
@@ -84,7 +84,7 @@ Analogies earn trust by admitting their edges. SDN centralizes *forwarding* deci
 
 - The film is an argument, not a demo: no metrics, no customers, nobody named (the "insight behind Nicira" tag appears on screen only, crediting the idea, not claiming the people).
 - The six stages of policy drift it compresses are better experienced as the story in [the endpoint tragedy](../adding-one-endpoint-a-brief-tragedy/); the enforcement mechanism it gestures at is spelled out in [the check order post](../what-an-agent-passes-through/).
-- The film is unpublished (placeholder embed above) and its narration has not yet had a human listen.
+- The film is unpublished and its narration has not yet had a human listen.
 
 ## Next
 

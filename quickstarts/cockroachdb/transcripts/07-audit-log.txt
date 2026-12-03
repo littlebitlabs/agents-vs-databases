@@ -1,0 +1,11 @@
+# Audit log: Minimal Studio > Activity Log, Organization tab, 100 per page, filter Type: Auto (still 16).
+# The four rows are one run of `./smoke.sh locked` and `./mcp.sh`, newest first. Two callers: the REST token's owner (admin) and the MCP agent (mcp:demo).
+# Times are as the page displays them.
+METHOD  STATUS  PATH                                                          USER      LATENCY  TYPE  TIME
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_crdb/salary        admin     290us    auto  21:46:03
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_crdb/salary        mcp:demo  78us     auto  21:46:03
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_crdb/department    admin     69.2ms   auto  21:46:03
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_crdb/department    mcp:demo  29.3ms   auto  21:46:03
+
+# Notes: the refusals are decided in the Core and never reach CockroachDB (microseconds); the reads go from a laptop to
+# CockroachDB Cloud in AWS Mumbai and back. One run, not a benchmark.

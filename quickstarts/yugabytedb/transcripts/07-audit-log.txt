@@ -1,0 +1,15 @@
+# Audit log: Minimal Studio > Activity Log, filtered to the YugabyteDB path "/pg/acme_yb/" (Organization tab)
+# Copied from the page (still 16). Newest first. Two callers: the REST token's owner (admin) and the MCP agent (mcp:demo).
+# Times are as the page displays them.
+TOTAL CALLS 4   SUCCESSFUL 2   ERRORS 2   AVG LATENCY 195.6ms
+
+METHOD  STATUS  PATH                                                          USER      LATENCY  TYPE  TIME
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_yb/salary          mcp:demo  2.1ms    auto  20:17:31
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_yb/department      mcp:demo  257.3ms  auto  20:17:31
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_yb/salary          admin     10.3ms   auto  20:17:31
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_yb/department      admin     512.8ms  auto  20:17:31
+
+# Note: the page filters the latest 25 calls in the organization. The four above are a second run of
+# ./smoke.sh locked and ./mcp.sh, made so both callers sit together; the first run is transcripts 04 and 05.
+# The Core runs on a laptop and the Sandbox is in AWS us-east-1: a read that reaches the database took
+# 257.3 ms and 512.8 ms here; a refused call never leaves the Core (2.1 ms, 10.3 ms).

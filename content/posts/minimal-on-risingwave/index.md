@@ -12,7 +12,7 @@ author: "Littlebit Labs"
 
 RisingWave is a streaming database that speaks the Postgres protocol. You write a materialized view once, and RisingWave keeps its result up to date as rows arrive. There is no refresh job to schedule. This post tries that on a small dataset, on a RisingWave Cloud trial cluster and on the single-node container. Then it puts a governed API over the same tables and the view: REST and MCP, with a token, a permission template, and a table lock you can flip to watch a `403` appear.
 
-Everything below was run for this post. The output is pasted from the transcripts in the quickstart repo (link coming).
+Everything below was run for this post. The output is pasted from the transcripts in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/risingwave).
 
 {{< video id="iKBwisyY8XM" title="Minimal on RisingWave: full walkthrough" >}}
 
@@ -325,6 +325,6 @@ GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme/mv_hours_by_departmen
 
 More films: [short cut](https://youtu.be/Hc21YWpSOFU) · [Studio walkthrough](https://youtu.be/sI_RzmogC_E) · [under a minute](https://youtube.com/shorts/A3jWKJinjhw).
 
-The quickstart (converter, loader, queries, smoke scripts and every transcript quoted above) is not public yet (link coming). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=risingwave&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=risingwave&utm_medium=blog&utm_campaign=tier3.
+The quickstart (converter, loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/risingwave). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=risingwave&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=risingwave&utm_medium=blog&utm_campaign=tier3.
 
 If you run the quickstart and something does not match this post, tell us: hello@littlebitlabs.com.

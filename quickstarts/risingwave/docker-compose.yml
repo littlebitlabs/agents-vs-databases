@@ -1,0 +1,8 @@
+# Self-hosted RisingWave for the quickstart: one node, pinned version, data kept in the container.
+# psql -h 127.0.0.1 -p 4566 -U root -d dev   (no password)
+services:
+  risingwave:
+    image: risingwavelabs/risingwave:v3.1.2
+    command: single_node
+    ports:
+      - "127.0.0.1:4566:4566"

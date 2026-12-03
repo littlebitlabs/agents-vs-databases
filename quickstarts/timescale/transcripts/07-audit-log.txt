@@ -1,0 +1,17 @@
+# Audit log: Minimal Studio > Activity Log, filtered to the TimescaleDB path "/pg/tsdb/" (Organization tab)
+# Copied from the page text (still 16). Newest first. Two callers: the REST token's owner (admin) and the MCP agent (mcp:demo).
+# Times are as the page displays them. The 21:09:55 rows are a first mcp.sh run; the 21:09:59 rows are
+# smoke.sh locked and mcp.sh run back to back (the page orders calls inside the same second as the Core returns them).
+TOTAL CALLS 7   SUCCESSFUL 4   ERRORS 3   AVG LATENCY 547.7ms
+
+METHOD  STATUS  PATH                                                             USER      LATENCY   TYPE  TIME
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/pg/tsdb/salary                mcp:demo  99us      auto  21:09:59
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/tsdb/attendance_monthly    admin     502ms     auto  21:09:59
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/tsdb/department            admin     755.1ms   auto  21:09:59
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/tsdb/department            mcp:demo  251.7ms   auto  21:09:59
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/pg/tsdb/salary                admin     87us      auto  21:09:59
+GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/tsdb/department            mcp:demo  2324.9ms  auto  21:09:55
+GET     403     /minimal/api/rest/auto/v1/acme/hrd/pg/tsdb/salary                mcp:demo  264us     auto  21:09:55
+
+# Note: the Core runs on this laptop; the Tiger Cloud service is in AWS us-east-1, so every read crosses that distance.
+# The 2324.9 ms read was the first MCP call of the session. A 403 is decided before the database is asked (87-264 us).

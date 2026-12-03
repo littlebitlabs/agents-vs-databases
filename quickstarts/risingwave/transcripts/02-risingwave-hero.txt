@@ -1,0 +1,64 @@
+$ # RisingWave as hero: a materialized view over 19,511 attendance rows that stays fresh with no refresh
+$ ./rw.sh < queries/hero-mv.sql
+-- RisingWave as hero: a materialized view over 19,511 attendance rows.
+-- RisingWave keeps it up to date as rows arrive. There is no REFRESH command to run.
+CREATE MATERIALIZED VIEW IF NOT EXISTS mv_hours_by_department AS
+SELECT d.name, ROUND(AVG(a.hours), 2) AS avg_hours, COUNT(*) AS punches
+FROM attendance a
+JOIN employee e ON e.id = a.employee_id
+JOIN department d ON d.id = e.department_id
+GROUP BY d.name;
+$ ./rw.sh < queries/hero.sql
+SELECT * FROM mv_hours_by_department ORDER BY avg_hours DESC, name;
+    name     | avg_hours | punches 
+-------------+-----------+---------
+ Finance     |      8.01 |    1253
+ Legal       |      8.00 |    2506
+ Support     |      8.00 |    2506
+ Field Sales |      7.99 |    1611
+ Data        |      7.98 |    1969
+ Design      |      7.98 |    1969
+ Engineering |      7.98 |     895
+ People      |      7.98 |    2506
+ Platform    |      7.98 |     716
+ Product     |      7.97 |    1253
+ Security    |      7.97 |    2327
+(11 rows)
+
+$ ./rw.sh < queries/hero-fresh.sql      # one INSERT, FLUSH, read again; then DELETE to put the table back
+-- before
+   name   | avg_hours | punches 
+----------+-----------+---------
+ Platform |      7.98 |     716
+(1 row)
+
+-- after one INSERT
+   name   | avg_hours | punches 
+----------+-----------+---------
+ Platform |      7.99 |     717
+(1 row)
+
+-- after the DELETE that puts the table back
+   name   | avg_hours | punches 
+----------+-----------+---------
+ Platform |      7.98 |     716
+(1 row)
+
+$ ./rw.sh < queries/hero-explain.sql    # the plan is a streaming job
+                                                                                               QUERY PLAN                                                                                                
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ StreamMaterialize { columns: [name, avg_hours, punches], stream_key: [name], pk_columns: [name], pk_conflict: NoCheck }
+ └─StreamProject { exprs: [department.name, RoundDigit(Case((count(attendance.hours) = 0:Int32), null:Decimal, (sum(attendance.hours) / count(attendance.hours)::Decimal)), 2:Int32) as $expr1, count] }
+   └─StreamHashAgg { group_key: [department.name], aggs: [sum(attendance.hours), count(attendance.hours), count] }
+     └─StreamExchange { dist: HashShard(department.name) }
+       └─StreamHashJoin { type: Inner, predicate: employee.department_id = department.id }
+         ├─StreamExchange { dist: HashShard(employee.department_id) }
+         │ └─StreamHashJoin { type: Inner, predicate: attendance.employee_id = employee.id }
+         │   ├─StreamExchange { dist: HashShard(attendance.employee_id) }
+         │   │ └─StreamTableScan { table: attendance, columns: [employee_id, hours, id] }
+         │   └─StreamExchange { dist: HashShard(employee.id) }
+         │     └─StreamTableScan { table: employee, columns: [id, department_id] }
+         └─StreamExchange { dist: HashShard(department.id) }
+           └─StreamTableScan { table: department, columns: [id, name] }
+(13 rows)
+

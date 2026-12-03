@@ -1,0 +1,16 @@
+$ ./smoke.sh open    # read-only token (type User, role admin) in headers.txt; acme_hr_read on all 9 objects
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/department?pg=0&ps=3&oy=id.as"
+[{"cost_centre":"CC-1000","created_at":"2021-01-04T00:00:00Z","head_email":"head.engineering@acme.example","id":1,"name":"Engineering"},{"cost_centre":"CC-1007","created_at":"2021-01-04T00:00:00Z","head_email":"head.platform@acme.example","id":2,"name":"Platform"},{"cost_centre":"CC-1014","created_at":"2021-01-04T00:00:00Z","head_email":"head.data@acme.example","id":3,"name":"Data"}]
+
+HTTP 200
+
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/attendance_monthly?pg=0&ps=3&oy=month.as,department_id.as"
+[{"department":"Engineering","department_id":1,"hours":"345.50","month":"2025-08-01T00:00:00Z","punches":45},{"department":"Platform","department_id":2,"hours":"280.05","month":"2025-08-01T00:00:00Z","punches":36},{"department":"Data","department_id":3,"hours":"783.55","month":"2025-08-01T00:00:00Z","punches":99}]
+
+HTTP 200
+
+$ curl -H "LB-Access-Token: $TOKEN" "http://localhost:3045/minimal/api/rest/auto/v1/acme/hrd/ms/acme_sr/salary?pg=0&ps=3&oy=id.as&fc=id,employee_id,amount,currency"
+[{"amount":"121762.00","currency":"GBP","employee_id":1,"id":1},{"amount":"129920.05","currency":"GBP","employee_id":1,"id":2},{"amount":"139066.43","currency":"GBP","employee_id":1,"id":3}]
+
+HTTP 200
+

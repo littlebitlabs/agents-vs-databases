@@ -1,0 +1,6 @@
+$ psql "host=<tenant>-<cluster>.<region>.risingwave.cloud port=4566 user=<user> dbname=dev sslmode=require" -c "SELECT version()"   # password from $PGPASSWORD
+                                    version                                     
+--------------------------------------------------------------------------------
+ PostgreSQL 13.14.0-RisingWave-3.1.1 (04db7efd159bfe2941cd0aeaf1a42288d49a70ff)
+(1 row)
+

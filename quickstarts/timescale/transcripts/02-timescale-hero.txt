@@ -1,0 +1,69 @@
+$ # TimescaleDB as hero: attendance is a hypertable; roll 19,511 rows up by month with time_bucket, then keep the roll-up as a continuous aggregate
+$ ./tsdb.sh < queries/chunks.sql
+SELECT chunk_name, range_start::date AS range_start, range_end::date AS range_end
+FROM timescaledb_information.chunks
+WHERE hypertable_name = 'attendance'
+ORDER BY range_start;
+    chunk_name    | range_start | range_end  
+------------------+-------------+------------
+ _hyper_1_1_chunk | 2025-08-10  | 2025-09-09
+ _hyper_1_2_chunk | 2025-09-09  | 2025-10-09
+ _hyper_1_3_chunk | 2025-10-09  | 2025-11-08
+ _hyper_1_4_chunk | 2025-11-08  | 2025-12-08
+ _hyper_1_5_chunk | 2025-12-08  | 2026-01-07
+ _hyper_1_6_chunk | 2026-01-07  | 2026-02-06
+ _hyper_1_7_chunk | 2026-02-06  | 2026-03-08
+ _hyper_1_8_chunk | 2026-03-08  | 2026-04-07
+ _hyper_1_9_chunk | 2026-04-07  | 2026-05-07
+(9 rows)
+
+$ ./tsdb.sh < queries/hero.sql
+SELECT time_bucket('1 month', on_date) AS month,
+       COUNT(*)                         AS punches,
+       ROUND(AVG(hours), 2)             AS avg_hours
+FROM attendance
+GROUP BY 1 ORDER BY 1;
+   month    | punches | avg_hours 
+------------+---------+-----------
+ 2025-08-01 |     981 |      7.96
+ 2025-09-01 |    2398 |      8.00
+ 2025-10-01 |    2507 |      7.99
+ 2025-11-01 |    2180 |      7.98
+ 2025-12-01 |    2507 |      7.98
+ 2026-01-01 |    2398 |      7.97
+ 2026-02-01 |    2180 |      8.00
+ 2026-03-01 |    2398 |      7.98
+ 2026-04-01 |    1962 |      8.01
+(9 rows)
+
+$ ./tsdb.sh < queries/hero-explain.sql
+EXPLAIN (COSTS OFF)
+SELECT COUNT(*) FROM attendance WHERE on_date >= DATE '2026-03-01' AND on_date < DATE '2026-04-01';
+                                              QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ Finalize Aggregate
+   ->  Append
+         ->  Partial Aggregate
+               ->  Index Only Scan using _hyper_1_7_chunk_attendance_on_date_idx on _hyper_1_7_chunk
+                     Index Cond: ((on_date >= '2026-03-01'::date) AND (on_date < '2026-04-01'::date))
+         ->  Partial Aggregate
+               ->  Index Only Scan using _hyper_1_8_chunk_attendance_on_date_idx on _hyper_1_8_chunk
+                     Index Cond: ((on_date >= '2026-03-01'::date) AND (on_date < '2026-04-01'::date))
+ Allocated Memory: allocated_by_plan=4129kB base_allocation=2060kB base_allocation_increase=2044kB
+(9 rows)
+
+$ ./tsdb.sh < queries/cagg.sql
+SELECT month, punches, avg_hours, total_hours FROM attendance_monthly ORDER BY month;
+   month    | punches | avg_hours | total_hours 
+------------+---------+-----------+-------------
+ 2025-08-01 |     981 |      7.96 |     7811.49
+ 2025-09-01 |    2398 |      8.00 |    19182.55
+ 2025-10-01 |    2507 |      7.99 |    20020.25
+ 2025-11-01 |    2180 |      7.98 |    17386.19
+ 2025-12-01 |    2507 |      7.98 |    20009.98
+ 2026-01-01 |    2398 |      7.97 |    19120.27
+ 2026-02-01 |    2180 |      8.00 |    17432.07
+ 2026-03-01 |    2398 |      7.98 |    19125.27
+ 2026-04-01 |    1962 |      8.01 |    15717.91
+(9 rows)
+

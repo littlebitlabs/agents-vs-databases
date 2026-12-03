@@ -1,0 +1,44 @@
+$ # StarRocks as hero: an async materialized view rolls 19,511 attendance rows up to department x month,
+$ # and the optimizer answers a query on the base tables from it (query rewrite)
+$ ./sr.sh < queries/mv-status.sql     # created by sql/09-attendance-monthly.sql: REFRESH ASYNC
++--------------------+--------------+-----------+
+| TABLE_NAME         | REFRESH_TYPE | IS_ACTIVE |
++--------------------+--------------+-----------+
+| attendance_monthly | ASYNC        | true      |
++--------------------+--------------+-----------+
++---------+-------------+--------+
+| mv_rows | departments | months |
++---------+-------------+--------+
+|      99 |          11 |      9 |
++---------+-------------+--------+
+$ ./sr.sh < queries/hero.sql          # hours per department per month, written against attendance/employee/department
+SELECT d.name AS department, date_trunc('month', a.on_date) AS month,
+       COUNT(*) AS punches, SUM(a.hours) AS hours
+FROM attendance a
+JOIN employee e ON e.id = a.employee_id
+JOIN department d ON d.id = e.department_id
+WHERE a.on_date >= '2026-01-01'
+GROUP BY d.name, date_trunc('month', a.on_date)
+ORDER BY month, department
+LIMIT 12;
++-------------+------------+---------+---------+
+| department  | month      | punches | hours   |
++-------------+------------+---------+---------+
+| Data        | 2026-01-01 |     242 | 1933.26 |
+| Design      | 2026-01-01 |     242 | 1934.58 |
+| Engineering | 2026-01-01 |     110 |  878.57 |
+| Field Sales | 2026-01-01 |     198 | 1585.42 |
+| Finance     | 2026-01-01 |     154 | 1221.81 |
+| Legal       | 2026-01-01 |     308 | 2458.57 |
+| People      | 2026-01-01 |     308 | 2461.97 |
+| Platform    | 2026-01-01 |      88 |  695.45 |
+| Product     | 2026-01-01 |     154 | 1222.54 |
+| Security    | 2026-01-01 |     286 | 2260.59 |
+| Support     | 2026-01-01 |     308 | 2467.51 |
+| Data        | 2026-02-01 |     220 | 1765.06 |
++-------------+------------+---------+---------+
+$ ./sr.sh < queries/hero-explain.sql | grep -E 'TABLE:|PREDICATES|rollup|MaterializedView'    # what the plan scans
+|      TABLE: attendance_monthly                                                  |
+|      PREDICATES: 26: month >= '2026-01-01'                                      |
+|      rollup: attendance_monthly                                                 |
+|      MaterializedView: true                                                     |

@@ -1,0 +1,24 @@
+# Three-node CockroachDB cluster on one machine (replication factor 3), SQL on 127.0.0.1:26257.
+# Start:  docker compose up -d
+#         docker compose exec roach1 ./cockroach init --insecure --host=roach1:26357   (once)
+# Insecure mode (no TLS, no password) is for a laptop only. DB Console: http://127.0.0.1:8080
+x-node: &node
+  image: cockroachdb/cockroach:v26.4.1
+  restart: unless-stopped
+
+services:
+  roach1:
+    <<: *node
+    hostname: roach1
+    command: start --insecure --join=roach1:26357,roach2:26357,roach3:26357 --listen-addr=:26357 --sql-addr=:26257 --http-addr=:8080 --advertise-addr=roach1:26357 --locality=region=local,zone=az1 --cache=128MiB --max-sql-memory=128MiB
+    ports:
+      - "127.0.0.1:26257:26257"
+      - "127.0.0.1:8080:8080"
+  roach2:
+    <<: *node
+    hostname: roach2
+    command: start --insecure --join=roach1:26357,roach2:26357,roach3:26357 --listen-addr=:26357 --sql-addr=:26257 --http-addr=:8080 --advertise-addr=roach2:26357 --locality=region=local,zone=az2 --cache=128MiB --max-sql-memory=128MiB
+  roach3:
+    <<: *node
+    hostname: roach3
+    command: start --insecure --join=roach1:26357,roach2:26357,roach3:26357 --listen-addr=:26357 --sql-addr=:26257 --http-addr=:8080 --advertise-addr=roach3:26357 --locality=region=local,zone=az3 --cache=128MiB --max-sql-memory=128MiB

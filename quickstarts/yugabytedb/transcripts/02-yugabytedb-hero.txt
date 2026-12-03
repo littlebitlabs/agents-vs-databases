@@ -1,0 +1,63 @@
+$ # YugabyteDB Aeon Sandbox (one node): an ordinary SQL query, then the storage reads and tablets behind it
+$ ./ysql.sh < queries/hero.sql
+SELECT d.name, ROUND(AVG(a.hours), 2) AS avg_hours, COUNT(*) AS punches
+FROM attendance a
+JOIN employee e ON e.id = a.employee_id
+JOIN department d ON d.id = e.department_id
+GROUP BY d.name ORDER BY avg_hours DESC, d.name;
+    name     | avg_hours | punches 
+-------------+-----------+---------
+ Finance     |      8.01 |    1253
+ Legal       |      8.00 |    2506
+ Support     |      8.00 |    2506
+ Field Sales |      7.99 |    1611
+ Data        |      7.98 |    1969
+ Design      |      7.98 |    1969
+ Engineering |      7.98 |     895
+ People      |      7.98 |    2506
+ Platform    |      7.98 |     716
+ Product     |      7.97 |    1253
+ Security    |      7.97 |    2327
+(11 rows)
+
+$ ./ysql.sh < queries/hero-explain.sql     # the same query with EXPLAIN (ANALYZE, DIST): reads sent to the storage layer
+                                                 QUERY PLAN                                                 
+------------------------------------------------------------------------------------------------------------
+ Sort (actual rows=11 loops=1)
+   Sort Key: (round(avg(a.hours), 2)) DESC, d.name
+   Sort Method: quicksort  Memory: 25kB
+   ->  HashAggregate (actual rows=11 loops=1)
+         Group Key: d.name
+         Batches: 1  Memory Usage: 40kB
+         ->  Hash Join (actual rows=19511 loops=1)
+               Hash Cond: (a.employee_id = e.id)
+               ->  Seq Scan on attendance a (actual rows=19511 loops=1)
+                     Storage Table Read Requests: 14
+                     Storage Table Read Ops: 21
+                     Storage Table Rows Scanned: 19511
+               ->  Hash (actual rows=120 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 14kB
+                     ->  Merge Join (actual rows=120 loops=1)
+                           Merge Cond: (e.department_id = d.id)
+                           ->  Sort (actual rows=120 loops=1)
+                                 Sort Key: e.department_id
+                                 Sort Method: quicksort  Memory: 30kB
+                                 ->  Index Scan using employee_pkey on employee e (actual rows=120 loops=1)
+                                       Storage Table Read Requests: 1
+                                       Storage Table Read Ops: 1
+                                       Storage Table Rows Scanned: 120
+                           ->  Index Scan using department_pkey on department d (actual rows=11 loops=1)
+                                 Storage Table Read Requests: 1
+                                 Storage Table Read Ops: 1
+                                 Storage Table Rows Scanned: 12
+(27 rows)
+
+$ ./ysql.sh < queries/tablets.sql          # attendance: 3 tablets, one replica each, all on the single Sandbox node
+ hash_from | hash_to |     leader      | replicas | rows 
+-----------+---------+-----------------+----------+------
+         0 |   21845 | <node-ip>  :5433 |        1 | 6636
+     21845 |   43690 | <node-ip>  :5433 |        1 | 6466
+     43690 |   65536 | <node-ip>  :5433 |        1 | 6409
+(3 rows)
+
+$ # The three-node version of this beat (leaders on three nodes, one node stopped) is in selfhosted/02-hero-three-nodes.txt

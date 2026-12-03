@@ -1,0 +1,23 @@
+$ docker compose up -d    # timescale/timescaledb:2.32.1-pg17 on 127.0.0.1 (self-hosted run)
+$ ./load-acme.sh
+00-reset.sql                    OK
+01-acme.sql                     OK
+02-hypertable.sql               OK
+03-continuous-aggregate.sql     OK
+     postgres     | timescaledb 
+------------------+-------------
+ PostgreSQL 17.12 | 2.32.1
+(1 row)
+
+     table     | rows  
+---------------+-------
+ attendance    | 19511
+ audit_note    |   400
+ department    |    12
+ employee      |   120
+ hike          |   311
+ holiday       |   144
+ leave_request |  1515
+ salary        |   431
+(8 rows)
+

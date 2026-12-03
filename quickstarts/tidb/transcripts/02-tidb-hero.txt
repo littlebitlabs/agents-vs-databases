@@ -1,0 +1,52 @@
+$ # TiDB as hero (HTAP): add a columnar replica next to the row store, then aggregate 19,511 attendance rows from it
+$ ./tidb.sh < queries/tiflash.sql          # ALTER TABLE acme.{attendance,employee,department} SET TIFLASH REPLICA 1
+$ ./tidb.sh < queries/tiflash-status.sql   # TiDB Cloud Starter keeps 2 replicas
++------------+---------------+-----------+----------+
+| TABLE_NAME | REPLICA_COUNT | AVAILABLE | PROGRESS |
++------------+---------------+-----------+----------+
+| attendance |             2 |         1 |        1 |
+| department |             2 |         1 |        1 |
+| employee   |             2 |         1 |        1 |
++------------+---------------+-----------+----------+
+$ ./tidb.sh < queries/hero.sql
+SELECT /*+ READ_FROM_STORAGE(TIFLASH[a, e, d]) */ d.name, ROUND(AVG(a.hours), 2) AS avg_hours, COUNT(*) AS punches
+FROM acme.attendance a
+JOIN acme.employee e ON e.id = a.employee_id
+JOIN acme.department d ON d.id = e.department_id
+GROUP BY d.name ORDER BY avg_hours DESC, d.name;
++-------------+-----------+---------+
+| name        | avg_hours | punches |
++-------------+-----------+---------+
+| Finance     |      8.01 |    1253 |
+| Legal       |      8.00 |    2506 |
+| Support     |      8.00 |    2506 |
+| Field Sales |      7.99 |    1611 |
+| Data        |      7.98 |    1969 |
+| Design      |      7.98 |    1969 |
+| Engineering |      7.98 |     895 |
+| People      |      7.98 |    2506 |
+| Platform    |      7.98 |     716 |
+| Product     |      7.97 |    1253 |
+| Security    |      7.97 |    2327 |
++-------------+-----------+---------+
+$ ./tidb.sh < queries/hero-explain.sql     # where it ran: plan operator, task, table
+ Sort_13                                       root          
+ └─TableReader_82                          root          
+   └─ExchangeSender_81                     mpp[tiflash]  
+     └─Projection_16                       mpp[tiflash]  
+       └─Projection_77                     mpp[tiflash]  
+         └─HashAgg_78                      mpp[tiflash]  
+           └─ExchangeReceiver_80           mpp[tiflash]  
+             └─ExchangeSender_79           mpp[tiflash]  
+               └─HashAgg_75                mpp[tiflash]  
+                 └─Projection_64           mpp[tiflash]  
+                   └─HashJoin_63           mpp[tiflash]  
+                     ├─ExchangeReceiver_35(Build) mpp[tiflash]  
+                     │ └─ExchangeSender_34 mpp[tiflash]  
+                     │   └─TableFullScan_33 mpp[tiflash]  table:d
+                     └─Projection_32(Probe) mpp[tiflash]  
+                       └─HashJoin_27       mpp[tiflash]  
+                         ├─ExchangeReceiver_30(Build) mpp[tiflash]  
+                         │ └─ExchangeSender_29 mpp[tiflash]  
+                         │   └─TableFullScan_28 mpp[tiflash]  table:a
+                         └─TableFullScan_31(Probe) mpp[tiflash]  table:e

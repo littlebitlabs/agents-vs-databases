@@ -1,0 +1,23 @@
+$ ./load-acme.sh    # Acme HR dataset -> StarRocks 4.1.8-ee on PhoenixAI Cloud (TLS)
+00-schema.sql                   OK
+01-insert-department.sql        OK
+02-insert-employee.sql          OK
+03-insert-salary.sql            OK
+04-insert-hike.sql              OK
+05-insert-holiday.sql           OK
+06-insert-leave_request.sql     OK
+07-insert-attendance.sql        OK
+08-insert-audit_note.sql        OK
+09-attendance-monthly.sql       OK
++---------------+-------+
+| table         | rows  |
++---------------+-------+
+| attendance    | 19511 |
+| audit_note    |   400 |
+| department    |    12 |
+| employee      |   120 |
+| hike          |   311 |
+| holiday       |   144 |
+| leave_request |  1515 |
+| salary        |   431 |
++---------------+-------+

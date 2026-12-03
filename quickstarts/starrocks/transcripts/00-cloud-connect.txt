@@ -1,0 +1,7 @@
+$ ./sr.sh < queries/version.sql    # PhoenixAI Cloud (formerly CelerData), ap-south-1, user admin, TLS (SR_TLS=require), password from $MYSQL_PWD
+# host: the cluster's public endpoint, port 9030 (not shown)
++------------------+----------------+
+| starrocks        | mysql_protocol |
++------------------+----------------+
+| 4.1.8-ee-2438aa5 | 8.0.33         |
++------------------+----------------+

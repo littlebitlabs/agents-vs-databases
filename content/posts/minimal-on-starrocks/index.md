@@ -1,11 +1,16 @@
 ---
-title: "Instant governed REST + MCP APIs on StarRocks"
-description: "Load a small HR dataset into StarRocks, roll attendance up with an asynchronous materialized view that the optimizer reads for you, then serve the tables and the roll-up as REST and MCP APIs with per-table governance. Real commands, real output."
+title: "Minimal + StarRocks: governed APIs without the keys"
+description: "Minimal serves StarRocks as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
+summary: "Minimal serves StarRocks as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
 date: 2026-12-03
 draft: false
 tags: ["starrocks", "olap", "api", "mcp"]
 series: ["Database Quickstarts"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + StarRocks: governed APIs without the keys"
+  relative: true
 ---
 
 *Disclosure: Littlebit Labs makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
@@ -15,6 +20,10 @@ StarRocks is an analytical database that speaks the MySQL protocol. You connect 
 Everything below was run for this post. The output is pasted from the transcripts in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/starrocks).
 
 {{< video id="SHFVgqq9MwE" title="Minimal on StarRocks: full walkthrough" >}}
+
+## How it fits together
+
+![Architecture: apps and AI agents call Minimal with a token; Minimal checks the table lock and permission template before it queries StarRocks.](architecture.svg)
 
 ## The dataset
 

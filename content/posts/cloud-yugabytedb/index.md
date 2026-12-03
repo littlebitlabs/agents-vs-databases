@@ -1,16 +1,23 @@
 ---
-title: "YugabyteDB Aeon: connect it to Minimal"
-description: "Create the YugabyteDB Aeon service, connect to it, load a small HR dataset and serve it through Minimal. With the output from our run."
+title: "Minimal + YugabyteDB Aeon: cloud setup to governed API"
+description: "Connect Minimal to YugabyteDB Aeon and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
+summary: "Connect Minimal to YugabyteDB Aeon and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
 date: 2026-12-03
 draft: false
 tags: ["yugabytedb", "postgres", "api", "mcp"]
 series: ["Cloud Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + YugabyteDB Aeon: cloud setup to governed API"
+  relative: true
 ---
 
 This is the cloud side of our [YugabyteDB quickstart](../minimal-on-yugabytedb/): how we set up YugabyteDB Aeon, connected to it and ran Minimal against it. The scripts are in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/yugabytedb).
 
 *Disclosure: Littlebit Labs makes Minimal.*
+
+![The cloud setup: scripts on a laptop load YugabyteDB Aeon; apps and AI agents reach it through Minimal with a token.](architecture.svg)
 
 We ran this on a free Sandbox (one node, AWS us-east-1, `2026.1.3.1`). The console offered it with no card, one per organisation, in November 2026.
 

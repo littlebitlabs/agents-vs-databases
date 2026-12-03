@@ -1,11 +1,16 @@
 ---
-title: "Instant governed REST + MCP APIs on RisingWave"
-description: "Load a small HR dataset into RisingWave with plain psql, keep a materialized view fresh over it with no refresh job, then serve the tables and the view as REST and MCP APIs with per-table governance. Real commands, real output."
+title: "Minimal + RisingWave: governed APIs without the keys"
+description: "Minimal serves RisingWave as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
+summary: "Minimal serves RisingWave as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
 date: 2026-12-03
 draft: false
 tags: ["risingwave", "postgres", "api", "mcp"]
 series: ["Database Quickstarts"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + RisingWave: governed APIs without the keys"
+  relative: true
 ---
 
 *Disclosure: Littlebit Labs makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
@@ -15,6 +20,10 @@ RisingWave is a streaming database that speaks the Postgres protocol. You write 
 Everything below was run for this post. The output is pasted from the transcripts in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/risingwave).
 
 {{< video id="iKBwisyY8XM" title="Minimal on RisingWave: full walkthrough" >}}
+
+## How it fits together
+
+![Architecture: apps and AI agents call Minimal with a token; Minimal checks the table lock and permission template before it queries RisingWave.](architecture.svg)
 
 ## The dataset
 

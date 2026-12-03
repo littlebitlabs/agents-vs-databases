@@ -1,16 +1,23 @@
 ---
-title: "RisingWave Cloud: connect it to Minimal"
-description: "Create the RisingWave Cloud service, connect to it, load a small HR dataset and serve it through Minimal. With the output from our run."
+title: "Minimal + RisingWave Cloud: cloud setup to governed API"
+description: "Connect Minimal to RisingWave Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
+summary: "Connect Minimal to RisingWave Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
 date: 2026-12-03
 draft: false
 tags: ["risingwave", "postgres", "api", "mcp"]
 series: ["Cloud Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + RisingWave Cloud: cloud setup to governed API"
+  relative: true
 ---
 
 This is the cloud side of our [RisingWave quickstart](../minimal-on-risingwave/): how we set up RisingWave Cloud, connected to it and ran Minimal against it. The scripts are in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/risingwave).
 
 *Disclosure: Littlebit Labs makes Minimal.*
+
+![The cloud setup: scripts on a laptop load RisingWave Cloud; apps and AI agents reach it through Minimal with a token.](architecture.svg)
 
 We ran this on a trial cluster (RisingWave v3.1.1) in AWS Singapore. There is no free tier: as of November 2026 it was a 7-day trial, then pay as you go.
 

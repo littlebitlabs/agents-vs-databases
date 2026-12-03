@@ -1,16 +1,23 @@
 ---
-title: "CockroachDB Cloud: connect it to Minimal"
-description: "Create the CockroachDB Cloud service, connect to it, load a small HR dataset and serve it through Minimal. With the output from our run."
+title: "Minimal + CockroachDB Cloud: cloud setup to governed API"
+description: "Connect Minimal to CockroachDB Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
+summary: "Connect Minimal to CockroachDB Cloud and serve it as governed REST and MCP APIs. Callers hold a token, never the database password. With output from our run."
 date: 2026-12-03
 draft: false
 tags: ["cockroachdb", "postgres", "api", "mcp"]
 series: ["Cloud Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + CockroachDB Cloud: cloud setup to governed API"
+  relative: true
 ---
 
 This is the cloud side of our [CockroachDB quickstart](../minimal-on-cockroachdb/): how we set up CockroachDB Cloud, connected to it and ran Minimal against it. The scripts are in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/cockroachdb).
 
 *Disclosure: Littlebit Labs makes Minimal.*
+
+![The cloud setup: scripts on a laptop load CockroachDB Cloud; apps and AI agents reach it through Minimal with a token.](architecture.svg)
 
 We ran this on a Standard cluster (v26.2.11) in AWS Mumbai, three replicas in three zones. New organisations got a 30-day trial with $400 of credit in November 2026.
 

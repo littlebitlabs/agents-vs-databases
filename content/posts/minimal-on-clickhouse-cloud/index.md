@@ -1,11 +1,16 @@
 ---
-title: "Lock a ClickHouse table, watch the 403"
-description: "Point Minimal at a ClickHouse Cloud service: index 8 tables, assign one permission template, call them over REST, lock one and get a 403 — then let an AI client in over MCP under the same rules."
+title: "Minimal + ClickHouse: governed APIs without the keys"
+description: "Minimal serves ClickHouse as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
+summary: "Minimal serves ClickHouse as REST and MCP APIs. Apps and AI agents get a token, not the database password. Lock a table and the call answers 403."
 date: 2026-11-23
 draft: false
 tags: ["clickhouse", "mcp", "database access", "rest", "audit"]
 series: ["Database Quickstarts"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Minimal + ClickHouse: governed APIs without the keys"
+  relative: true
 ---
 
 Every post in this series so far put an agent framework in front of a Postgres database. This one changes the database instead. ClickHouse Cloud is where a lot of event and analytics data already lives, and it is exactly the kind of data people now want agents to read — and exactly the kind they should not hand an admin connection to.

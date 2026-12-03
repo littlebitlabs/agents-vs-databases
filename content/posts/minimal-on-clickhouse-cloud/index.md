@@ -1,7 +1,7 @@
 ---
-title: "Minimal + ClickHouse: governed APIs for AI agents"
-description: "The access layer between your AI agents and ClickHouse. Agents and apps get a token, not the database password. Lock a table and the call answers 403."
-summary: "The access layer between your AI agents and ClickHouse. Agents and apps get a token, not the database password. Lock a table and the call answers 403."
+title: "Minimal + ClickHouse: governed MCP + REST for AI agents"
+description: "Serve ClickHouse to AI agents over MCP and to apps over REST — with a token, never the database password. Lock a table and the call answers 403."
+summary: "Serve ClickHouse to AI agents over MCP and to apps over REST — with a token, never the database password. Lock a table and the call answers 403."
 date: 2026-11-23
 draft: false
 tags: ["clickhouse", "mcp", "database access", "rest", "audit"]
@@ -9,7 +9,7 @@ series: ["Database Quickstarts"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "Minimal + ClickHouse: governed APIs for AI agents"
+  alt: "Minimal + ClickHouse: governed MCP + REST for AI agents"
   relative: true
 ---
 

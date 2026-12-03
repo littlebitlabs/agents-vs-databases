@@ -8,7 +8,7 @@ series: ["Databases"]
 author: "Littlebit Labs"
 ---
 
-*Disclosure: I'm the CTO at Littlebit Labs, which makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
+*Disclosure: Littlebit Labs makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
 
 TimescaleDB is Postgres with time built in. You keep your tables, your SQL and your `psql`. You name one column as the time column, and the table becomes a hypertable: many small tables, one per span of time, behind one name. This post tries that on a small dataset, on a free Tiger Cloud service (PostgreSQL 18.7, TimescaleDB 2.32.1). Then it puts a governed API over the same tables, on a laptop's Minimal Core: REST and MCP, with a token, a permission template, and a table lock you can flip to watch a `403` appear. The monthly roll-up becomes an endpoint too.
 
@@ -287,7 +287,7 @@ GET     403     /minimal/api/rest/auto/v1/acme/hrd/pg/tsdb/salary               
 
 ### Change the schema, keep the endpoint
 
-Add a column to `holiday` in TimescaleDB and call the same endpoint: the column is there, with no re-index and no restart. One honest note from transcript 08: the first call right after the `ALTER TABLE` answered `HTTP 417` ("cached plan must not change result type"), and the next one returned the new shape. Retry once after a schema change.
+Add a column to `holiday` in TimescaleDB and call the same endpoint: the column is there, with no re-index and no restart.
 
 ## Four things to build with it
 

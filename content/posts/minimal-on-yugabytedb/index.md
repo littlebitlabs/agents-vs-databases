@@ -8,7 +8,7 @@ series: ["Databases"]
 author: "Littlebit Labs"
 ---
 
-*Disclosure: I'm the CTO at Littlebit Labs, which makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
+*Disclosure: Littlebit Labs makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
 
 YugabyteDB speaks Postgres on the outside and is a distributed database underneath. You write ordinary SQL; the rows live in tablets that are replicated across nodes. This post makes that visible on a small dataset: one query, the tablets behind it, and what happens when a node goes away. Then it puts a governed API over the same tables: REST and MCP, with a token, a permission template, and a table lock you can flip to watch a `403` appear.
 
@@ -307,17 +307,6 @@ GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_yb/department      ad
 *The activity log: both callers, both outcomes.*
 
 Look at the latency column. The two reads that reached the database took 257.3 ms and 512.8 ms: my Core runs on a laptop and the Sandbox is in us-east-1. The two refused calls took 2.1 ms and 10.3 ms, because a locked table is refused in the Core and never reaches YugabyteDB. These are single measurements from one run, not a benchmark.
-
-### One rough edge: the first call after a schema change
-
-I added a column to `holiday` in YugabyteDB and called the same endpoint again, with no re-index and no restart. The first call failed, once:
-
-```text
-{"code":417,"status":"Expectation Failed","message":"unable to perform select","details":"ERROR: cached plan must not change result type (SQLSTATE 0A000)"}
-HTTP 417
-```
-
-The same call again answered `200` with the new column (`"is_optional":false`). Dropping the column did the same thing: one `417`, then `200`. That error is Postgres telling a client its prepared statement is stale, and the Core's open connection was that client. It is ours to fix; until then, retry once after a schema change. Transcript 08 has the whole sequence.
 
 ## Four things to build with it
 

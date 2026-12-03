@@ -8,7 +8,7 @@ series: ["Databases"]
 author: "Littlebit Labs"
 ---
 
-*Disclosure: I'm the CTO at Littlebit Labs, which makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
+*Disclosure: Littlebit Labs makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
 
 RisingWave is a streaming database that speaks the Postgres protocol. You write a materialized view once, and RisingWave keeps its result up to date as rows arrive. There is no refresh job to schedule. This post tries that on a small dataset, on a RisingWave Cloud trial cluster and on the single-node container. Then it puts a governed API over the same tables and the view: REST and MCP, with a token, a permission template, and a table lock you can flip to watch a `403` appear.
 
@@ -184,7 +184,7 @@ Why `require`: RisingWave Cloud finds your cluster from the host name during the
 
 ### Index the tables and the view
 
-**Table Indexing**, then **Index all tables**. Each of the 8 tables starts locked, serving reads only. The scan did not pick up the materialized view. To add it, choose `acme (postgres)`, type `mv_hours_by_department` and index it by name. Studio lists it as a `MATERIALIZED_VIEW`, and from here on it is governed like a table.
+**Table Indexing**, then **Index all tables**. Each of the 8 tables starts locked, serving reads only. To add the materialized view, choose `acme (postgres)`, type `mv_hours_by_department` and index it by name. Studio lists it as a `MATERIALIZED_VIEW`, and from here on it is governed like a table.
 
 ![Minimal Studio, Table Governance: eight acme tables and the materialized view mv_hours_by_department, each marked "fresh from indexing, serving reads only".](07-studio-table-governance-fresh.jpg)
 *Fresh from indexing: every table and the view serve reads only. Create, update and delete are locked, and so are MCP and machine-to-machine access.*
@@ -313,24 +313,6 @@ GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme/mv_hours_by_departmen
 
 ![Minimal Studio, Activity Log filtered to /pg/acme/: calls from admin and from mcp:demo, 200 on department and the view, 403 on salary.](16-studio-activity-log-both-users.jpg)
 *The activity log: both callers, both outcomes.*
-
-### One gotcha: after ALTER TABLE, call twice
-
-I added a column to `holiday` in RisingWave and called its endpoint straight away:
-
-```text
-$ ./rw.sh <<< "ALTER TABLE holiday ADD COLUMN is_optional BOOLEAN DEFAULT FALSE;"
-
-$ curl ... "/holiday?pg=0&ps=1&oy=id.as"
-{"code":417,"status":"Expectation Failed","message":"unable to perform select","details":"ERROR: Failed to execute the statement\n\nCaused by these errors (recent errors listed first):\n  1: Scheduler error\n  2: Streaming vnode mapping not found for fragment 25\n (SQLSTATE XX000)"}
-HTTP 417
-
-$ curl ... "/holiday?pg=0&ps=1&oy=id.as"
-[{"id":1,"is_optional":false,"name":"New Year","observed":"2021-01-01T00:00:00Z","region":"UK"}]
-HTTP 200
-```
-
-The first call after the change failed once with an error from RisingWave. The second returned the new column, with no re-index and no restart. Dropping the column behaved the same way. My reading is that RisingWave rebuilds the table's streaming job on `ALTER TABLE` and an open connection still points at the old one; I have not confirmed that with the RisingWave team. If your client retries once, you will not notice.
 
 ## Four things to build with it
 

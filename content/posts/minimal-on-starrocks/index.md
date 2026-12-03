@@ -8,7 +8,7 @@ series: ["Databases"]
 author: "Littlebit Labs"
 ---
 
-*Disclosure: I'm the CTO at Littlebit Labs, which makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
+*Disclosure: Littlebit Labs makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
 
 StarRocks is an analytical database that speaks the MySQL protocol. You connect with the `mysql` client you already have, you write SQL you already know, and the engine underneath is columnar and vectorised. This post loads a small dataset into StarRocks on PhoenixAI Cloud (the managed StarRocks service formerly called CelerData Cloud; StarRocks 4.1.8-ee), asks it one analytical question, and shows a feature that is easy to miss: an asynchronous materialized view that the optimizer reads in place of your base tables, without you changing the query. Then it puts a governed API over the same tables: REST and MCP, with a token, a permission template, and a table lock you can flip to watch a `403` appear. The roll-up becomes an endpoint too.
 
@@ -175,7 +175,7 @@ In Minimal Studio, add the database to a project. **Type** is StarRocks (Studio 
 
 ### Index the tables, and the roll-up
 
-Adding the database already indexed the 8 tables. The materialized view was not picked up, so in **Table Indexing**, step 2, type the names (the 8 tables and `attendance_monthly`) and click **Index tables**: the tables are refreshed and `attendance_monthly` is created as a `VIEW`. Each one starts locked, serving reads only. Nothing from StarRocks' own schemas (`information_schema`, `_statistics_`, `sys`) was indexed; a read token asking for them gets `412`, "no table, view, or materialized view named ...".
+Adding the database already indexed the 8 tables. To add the materialized view, in **Table Indexing**, step 2, type the names (the 8 tables and `attendance_monthly`) and click **Index tables**: the tables are refreshed and `attendance_monthly` is created as a `VIEW`. Each one starts locked, serving reads only. Nothing from StarRocks' own schemas (`information_schema`, `_statistics_`, `sys`) was indexed; a read token asking for them gets `412`, "no table, view, or materialized view named ...".
 
 ![Minimal Studio, Table Indexing: eight tables refreshed and attendance_monthly created as a VIEW.](06-studio-table-indexing-result.jpg)
 *`attendance_monthly` is indexed as a `VIEW`.*

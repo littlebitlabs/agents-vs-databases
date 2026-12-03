@@ -8,7 +8,7 @@ series: ["Databases"]
 author: "Littlebit Labs"
 ---
 
-*Disclosure: I'm the CTO at Littlebit Labs, which makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
+*Disclosure: Littlebit Labs makes Minimal. The quickstart in this post is Apache-2.0. Minimal itself is a commercial, closed-source product.*
 
 CockroachDB is a distributed SQL database that speaks the Postgres protocol. It spreads every table across replicated ranges, so a query keeps answering while a node dies under it. This post tries exactly that on a small dataset — on a CockroachDB Cloud cluster and on a three-node container cluster on one laptop. Then it puts a governed API over the same tables: REST and MCP, with a token, a permission template, and a table lock you can flip to watch a `403` appear.
 
@@ -237,10 +237,6 @@ GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_crdb/department    mc
 `admin` is the REST token's owner, `mcp:demo` the MCP agent. The refusals took microseconds because the Core decides them without touching the database; the reads include the trip from my laptop to the cluster in Mumbai. One run, not a benchmark.
 
 ![Minimal Studio, Activity Log filtered to Auto API calls: 200 on department and 403 on salary for admin and mcp:demo.](16-studio-activity-log-both-users.jpg)
-
-### One thing to know
-
-**After `ALTER TABLE`, call twice.** I added a column to `holiday` and called its endpoint: the first call answered `417` ("cached plan must not change result type"), because the Core's open connection still held a prepared statement for the old row shape. The next call returned the new column with no re-index and no restart (transcript 08).
 
 ## Four things to build with it
 

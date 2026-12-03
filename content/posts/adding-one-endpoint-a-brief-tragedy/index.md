@@ -1,6 +1,6 @@
 ---
 title: "Adding one endpoint: a brief tragedy"
-description: "It's just a GET. Then the role check, the row filter, the audit log, the tests you promised — and an agent calling it 400 times with a filter nobody tested. There is another storyline."
+description: "The true cost of \"just add one endpoint\": branch, handler, review, deploy — times 100 tables. What that week looks like, and the five-second version."
 date: 2026-11-23
 draft: false
 tags: ["minimal", "rest", "database access", "api design"]

@@ -1,5 +1,5 @@
 ---
-title: "Minimal + ClickHouse Cloud: MCP + REST for AI agents"
+title: "ClickHouse Cloud: give AI agents governed API access"
 description: "Serve ClickHouse Cloud to AI agents over MCP and to apps over REST, with a token, never the database password. Cloud setup and the output from our run."
 summary: "Serve ClickHouse Cloud to AI agents over MCP and to apps over REST, with a token, never the database password. Cloud setup and the output from our run."
 date: 2026-12-03
@@ -9,7 +9,7 @@ series: ["Cloud Databases"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "Minimal + ClickHouse Cloud: MCP + REST for AI agents"
+  alt: "ClickHouse Cloud: give AI agents governed API access"
   relative: true
 ---
 

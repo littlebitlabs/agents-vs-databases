@@ -13,6 +13,8 @@ This is the short, drawn version of [the full war-room walkthrough](../adk-reven
 
 **The takeaway:** Without Minimal, any agent with the credential could read customers or rewrite history. With Minimal, each agent gets only what its locks allow: aggregates to read, inserts to write, nothing on customer records.
 
+{{< video id="mBROpy7SBPw" title="Demo film: three agents find why revenue fell" >}}
+
 ## 1. Revenue fell
 
 ![Panel 1: a worried stick figure labelled Boss says revenue fell by a third; a chart shows a flat red line dropping on Nov 18 from $374K a day to $254K a day.](panel-1.svg)

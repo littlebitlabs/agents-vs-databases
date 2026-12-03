@@ -13,6 +13,8 @@ This is the short, drawn version of [the full Dify walkthrough](../dify-governed
 
 **The takeaway:** Without Minimal, the password sits in the app and a bad delete runs. With Minimal, the app holds a token, a locked table answers 403, and one check in the workflow catches it.
 
+{{< video id="Ae6SVb6ey_s" title="Demo film: describe an app, get a governed backend" >}}
+
 ## 1. Dify wants the password
 
 ![Panel 1: a stick figure labelled Dify workflow holds a card reading DB password and says it will just paste it in, while a worried stick figure looks on.](panel-1.svg)

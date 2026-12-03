@@ -1,0 +1,174 @@
+{{- define "main" }}
+
+{{- /* Product-grade landing page (bytebase.com structure, littlebitlabs.com style).
+       Hero → engines strip → walkthroughs → essays → comics → takeaway → latest → brand footer.
+       Every curated link is guarded with `with`, so the page degrades gracefully
+       when drafts are excluded and a tag/series/post page does not exist. */}}
+
+<div class="home-landing">
+
+  {{- /* ---------- Hero ---------- */}}
+  <section class="hl-hero">
+    <p class="hl-eyebrow">Agents vs Databases &middot; field notes from Littlebit Labs</p>
+    <h1 class="hl-headline">Agents get your database.<br>They never get the keys.</h1>
+    <p class="hl-sub">Minimal is the governed runtime between the agent and the database:
+      REST and MCP over fifteen engines, per-table and per-verb permissions enforced by the
+      runtime, and an audit row for every call. This blog shows it working &mdash; hands-on,
+      reproducible walkthroughs with the terminal output.</p>
+    <div class="hl-ctas">
+      {{- with site.GetPage "posts/langgraph-governed-database-access" }}
+      <a class="hl-btn hl-btn-primary" href="{{ .RelPermalink }}">Start with LangGraph</a>
+      {{- end }}
+      {{- with site.GetPage "posts/minimal-setup-quick-start" }}
+      <a class="hl-btn hl-btn-secondary" href="{{ .RelPermalink }}">Run Minimal in 10 minutes</a>
+      {{- end }}
+    </div>
+    <ul class="hl-stats">
+      <li><strong>90%</strong> fewer AI tokens on your API layer</li>
+      <li><strong>115</strong> MCP tools</li>
+      <li><strong>15</strong> database engines</li>
+    </ul>
+    <figure class="hl-hero-visual">
+      <img src="{{ "images/minimal-in-the-middle.png" | relURL }}"
+           alt="Diagram: an AI agent on the left, Minimal in the middle enforcing permissions, the database on the right"
+           width="1400" height="735" loading="eager">
+    </figure>
+  </section>
+
+  {{- /* ---------- Engines strip ---------- */}}
+  <section class="hl-engines">
+    <h2 class="hl-strip-title">One governed runtime. Fifteen engines.</h2>
+    <ul class="hl-engine-row">
+      {{- range $e := slice
+          (dict "name" "PostgreSQL" "icon" "postgresql.svg")
+          (dict "name" "MySQL" "icon" "mysql.svg")
+          (dict "name" "MariaDB" "icon" "mariadb.svg")
+          (dict "name" "ClickHouse" "icon" "clickhouse.svg")
+          (dict "name" "Aurora MySQL" "icon" "")
+          (dict "name" "Percona" "icon" "")
+          (dict "name" "TimescaleDB" "icon" "timescale.svg")
+          (dict "name" "Vitess" "icon" "vitess.svg")
+          (dict "name" "TiDB" "icon" "tidb.svg")
+          (dict "name" "CockroachDB" "icon" "cockroachlabs.svg")
+          (dict "name" "Citus" "icon" "")
+          (dict "name" "YugabyteDB" "icon" "")
+          (dict "name" "SingleStore" "icon" "singlestore.svg")
+          (dict "name" "StarRocks" "icon" "")
+          (dict "name" "RisingWave" "icon" "") }}
+      <li class="hl-engine">
+        {{- with $e.icon }}<img src="{{ printf "logos/%s" . | relURL }}" alt="" loading="lazy">{{ end -}}
+        <span>{{ $e.name }}</span>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+
+  {{- /* ---------- Walkthroughs: framework cards ---------- */}}
+  {{- $frameworks := slice }}
+  {{- range $fw := slice
+      (dict "name" "LangGraph" "tag" "langgraph" "icon" "langgraph.svg")
+      (dict "name" "Dify" "tag" "dify" "icon" "dify.svg")
+      (dict "name" "Google ADK" "tag" "google-adk" "icon" "google-adk-96.png")
+      (dict "name" "CrewAI" "tag" "crewai" "icon" "crewai.svg")
+      (dict "name" "Langflow" "tag" "langflow" "icon" "langflow.svg") }}
+  {{- with site.GetPage (printf "tags/%s" $fw.tag) }}
+  {{- $frameworks = $frameworks | append (merge $fw (dict "page" .)) }}
+  {{- end }}
+  {{- end }}
+  {{- with $frameworks }}
+  <section class="hl-section">
+    <h2 class="hl-section-title">The walkthroughs</h2>
+    <p class="hl-section-sub">The same governed loop, in your framework: the agent plans,
+      Minimal enforces, a locked table answers 403.</p>
+    <div class="hl-cards">
+      {{- range . }}
+      <a class="hl-card" href="{{ .page.RelPermalink }}">
+        <img class="hl-card-icon" src="{{ printf "logos/%s" .icon | relURL }}" alt="" loading="lazy">
+        <span class="hl-card-name">{{ .name }}</span>
+        <span class="hl-card-meta">{{ len .page.Pages }} post{{ if ne (len .page.Pages) 1 }}s{{ end }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- /* ---------- Essays: Ripple Effects ---------- */}}
+  {{- with site.GetPage "series/ripple-effects" }}
+  {{- $essays := slice }}
+  {{- range .Pages }}{{ if not (in .Params.tags "explainer") }}{{ $essays = $essays | append . }}{{ end }}{{ end }}
+  {{- with $essays }}
+  <section class="hl-section">
+    <h2 class="hl-section-title">The essays <a class="hl-all-link" href="{{ (site.GetPage "series/ripple-effects").RelPermalink }}">all of Ripple Effects &raquo;</a></h2>
+    <p class="hl-section-sub">Ripple Effects: what changes downstream when the rules move
+      out of your handlers and into the runtime.</p>
+    <div class="hl-essays">
+      {{- range first 3 . }}
+      <a class="hl-essay" href="{{ .RelPermalink }}">
+        <span class="hl-essay-title">{{ .Title }}</span>
+        <span class="hl-essay-desc">{{ .Description | default (.Summary | plainify | htmlUnescape) | truncate 120 }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+  {{- end }}
+
+  {{- /* ---------- Comics ---------- */}}
+  {{- with site.GetPage "tags/explainer" }}
+  <section class="hl-section">
+    <a class="hl-comics" href="{{ .RelPermalink }}">
+      <div>
+        <h2 class="hl-section-title">The stick-figure comics</h2>
+        <p class="hl-section-sub">Every story on this blog, drawn. {{ len .Pages }} comic{{ if ne (len .Pages) 1 }}s{{ end }} and counting.</p>
+      </div>
+      <span class="hl-comics-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </section>
+  {{- end }}
+
+  {{- /* ---------- Takeaway band ---------- */}}
+  <section class="hl-takeaway">
+    <div class="hl-take hl-take-without">
+      <h3>Without Minimal</h3>
+      <p>The prompt is the only guard. Whatever the agent decides to send, the database executes
+        &mdash; with the credentials you handed over.</p>
+    </div>
+    <div class="hl-take hl-take-with">
+      <h3>With Minimal</h3>
+      <p>A locked table answers <code>403</code>. The permission lives in the runtime, not in the
+        prompt, and every call leaves an audit row.</p>
+    </div>
+  </section>
+
+  {{- /* ---------- Latest posts ---------- */}}
+  {{- with first 6 (where site.RegularPages "Section" "posts") }}
+  <section class="hl-section hl-latest">
+    <h2 class="hl-section-title">Latest posts <a class="hl-all-link" href="{{ "posts/" | relURL }}">all posts &raquo;</a></h2>
+    {{- range . }}
+    <article class="post-entry">
+      <header class="entry-header">
+        <h2 class="entry-hint-parent">{{ .Title }}</h2>
+      </header>
+      <div class="entry-content">
+        <p>{{ .Summary | plainify | htmlUnescape | truncate 160 }}</p>
+      </div>
+      <footer class="entry-footer">
+        {{- partial "post_meta.html" . -}}
+      </footer>
+      <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+    </article>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- /* ---------- Brand footer: triskelion + littlebitlabs.com only ---------- */}}
+  <footer class="hl-brand-footer">
+    <a href="https://littlebitlabs.com">
+      <img src="{{ "logos/triskelion-112.png" | relURL }}" alt="" width="36" height="36" loading="lazy">
+      <span>littlebitlabs.com</span>
+    </a>
+  </footer>
+
+</div>
+
+{{- end }}{{/* end main */}}

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
+  <title id="t">Four currencies: variable costs become fixed costs</title>
+  <desc id="d">On a conventional stack, data access is a variable cost in four currencies at once — code, coordination, risk and attention — each growing with the schema. On a governed runtime the same four stay near-flat as the schema grows.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- VARIABLE -->
+  <rect x="20" y="20" width="370" height="280" rx="14" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="205" y="52" text-anchor="middle" fill="#7f1d1d" font-size="17" font-weight="700">Conventional stack: variable</text>
+  <text x="205" y="72" text-anchor="middle" fill="#334155" font-size="12">each one grows with the schema</text>
+
+  <g font-weight="600" fill="#0f172a">
+    <rect x="45" y="92" width="150" height="40" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="100" y="117">Code</text>
+    <path d="M160 124 L186 100" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+    <rect x="215" y="92" width="150" height="40" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="232" y="117">Coordination</text>
+    <path d="M330 124 L356 100" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+    <rect x="45" y="150" width="150" height="40" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="100" y="175">Risk</text>
+    <path d="M160 182 L186 158" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+    <rect x="215" y="150" width="150" height="40" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="240" y="175">Attention</text>
+    <path d="M330 182 L356 158" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  </g>
+
+  <g fill="#0f172a" font-size="13">
+    <text x="45" y="226">• every table adds routes, tests, docs</text>
+    <text x="45" y="252">• every exposure queues behind a team</text>
+    <text x="45" y="278">• every deploy is a chance of an outage</text>
+  </g>
+
+  <!-- ARROW -->
+  <path d="M398 160 H442" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+
+  <!-- FIXED -->
+  <rect x="450" y="20" width="370" height="280" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="635" y="52" text-anchor="middle" fill="#14532d" font-size="17" font-weight="700">Governed runtime: fixed</text>
+  <text x="635" y="72" text-anchor="middle" fill="#334155" font-size="12">near-flat as the schema grows</text>
+
+  <g font-weight="600" fill="#0f172a">
+    <rect x="475" y="92" width="150" height="40" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="530" y="117">Code</text>
+    <line x1="590" y1="112" x2="616" y2="112" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+
+    <rect x="645" y="92" width="150" height="40" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="662" y="117">Coordination</text>
+    <line x1="760" y1="112" x2="786" y2="112" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+
+    <rect x="475" y="150" width="150" height="40" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="530" y="175">Risk</text>
+    <line x1="590" y1="170" x2="616" y2="170" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+
+    <rect x="645" y="150" width="150" height="40" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="670" y="175">Attention</text>
+    <line x1="760" y1="170" x2="786" y2="170" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <g fill="#0f172a" font-size="13">
+    <text x="475" y="226">• a new table is metadata and a decision</text>
+    <text x="475" y="252">• exposing data is a permission, not a queue</text>
+    <text x="475" y="278">• routine schema change needs no deploy</text>
+  </g>
+</svg>

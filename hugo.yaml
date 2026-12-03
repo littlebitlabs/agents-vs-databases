@@ -1,0 +1,65 @@
+# Site config. baseURL is overridden in CI by the Pages-provided URL.
+# Change baseURL here when the custom domain goes live.
+baseURL: https://littlebitlabs.github.io/agents-vs-databases/
+languageCode: en-us
+title: Agents vs Databases
+theme: PaperMod
+
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+pagination:
+  pagerSize: 10
+
+outputs:
+  home: [HTML, RSS, JSON]
+
+taxonomies:
+  tag: tags
+  series: series
+
+markup:
+  highlight:
+    noClasses: false
+    lineNos: false
+    guessSyntax: false
+
+params:
+  env: production
+  description: AI agents meet real databases. Hands-on notes from Littlebit Labs.
+  author: Littlebit Labs
+  defaultTheme: auto
+  label:
+    text: Agents vs Databases
+    icon: logo.png
+    iconHeight: 28
+  assets:
+    favicon: favicon-32.png
+    favicon16x16: favicon-32.png
+    favicon32x32: favicon-32.png
+    apple_touch_icon: apple-touch-icon.png
+  ShowReadingTime: true
+  ShowCodeCopyButtons: true
+  ShowToc: true
+  TocOpen: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: false
+  ShowShareButtons: false
+  homeInfoParams:
+    Title: Agents vs Databases
+    Content: >
+      What happens when an AI agent gets access to a real database? Hands-on,
+      reproducible walkthroughs, with the terminal output. By Littlebit Labs.
+
+menu:
+  main:
+    - { name: Search, url: /search/, weight: 5 }
+    - { name: Posts, url: /posts/, weight: 10 }
+    - { name: Series, url: /series/, weight: 15 }
+    - { name: Tags, url: /tags/, weight: 20 }
+    - { name: Archive, url: /archives/, weight: 25 }
+    - { name: RSS, url: /index.xml, weight: 30 }
+
+privacy:
+  youtube:
+    privacyEnhanced: true

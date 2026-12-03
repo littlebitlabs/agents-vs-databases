@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 6</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">6</text>
+  <circle cx="140" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="140" y1="225" x2="140" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="140" y1="262" x2="123" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="140" y1="262" x2="157" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="140" y1="234" x2="116" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="140" y1="234" x2="180" y2="224" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="134" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="146" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M133 214 Q140 221 147 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="140" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">You</text>
+  <polygon points="131,150 149,150 140,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="60.0" y="92" width="160" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="132" y1="150" x2="148" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="140.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">curl the ping</text>
+  <text x="140.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">endpoint...</text>
+  <rect x="330" y="150" width="230" height="44" rx="7" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.5"/><text x="445.0" y="177.76" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">"message":"pong"</text>
+  <circle cx="585" cy="172" r="13" fill="#22c55e" stroke="#0f172a" stroke-width="2.5"/><path d="M579 172 L584 177 L592 167" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="445" y="230" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Minimal is up, 40 tables loaded,</text>
+  <text x="445" y="252" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">and only 127.0.0.1 is published</text>
+  <path d="M630 208 V288 A37.0 12 0 0 0 704 288 V208" fill="#bfdbfe" stroke="#0f172a" stroke-width="3"/>
+  <ellipse cx="667.0" cy="208" rx="37.0" ry="12" fill="#dbeafe" stroke="#0f172a" stroke-width="3"/>
+  <path d="M630 240 A37.0 12 0 0 0 704 240" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <path d="M630 272 A37.0 12 0 0 0 704 272" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <text x="667.0" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">your data</text>
+</svg>

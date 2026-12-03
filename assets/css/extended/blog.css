@@ -1,0 +1,30 @@
+/* Carousel: works as a swipe/scroll strip without JavaScript; buttons and dots are added by the footer script. */
+.carousel { margin: 1.5rem 0; border: 1px solid var(--border); border-radius: 12px; background: var(--entry); overflow: hidden; }
+.carousel:focus-visible { outline: 2px solid var(--primary); }
+.carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; }
+.carousel .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.carousel .slide img { display: block; width: 100%; aspect-ratio: var(--ratio, 16 / 9); object-fit: cover; margin: 0; border-radius: 0; }
+.carousel .slide figcaption { padding: 0.9rem 1.1rem 1.1rem; color: var(--secondary); font-size: 0.95rem; line-height: 1.5; }
+.carousel .slide figcaption strong { display: block; color: var(--primary); font-size: 1.05rem; margin-bottom: 0.2rem; }
+.carousel .slide figcaption p { margin: 0; }
+.carousel-nav { display: none; align-items: center; justify-content: center; gap: 0.75rem; padding: 0 0 0.9rem; }
+.carousel.js-ready .carousel-nav { display: flex; }
+.carousel-nav button { all: unset; cursor: pointer; width: 2rem; height: 2rem; text-align: center; line-height: 2rem; font-size: 1.4rem; border-radius: 50%; color: var(--primary); background: var(--code-bg); }
+.carousel-nav button:focus-visible { outline: 2px solid var(--primary); }
+.carousel-dots { display: flex; gap: 0.5rem; }
+.carousel-dots button { width: 0.6rem; height: 0.6rem; padding: 0; background: var(--border); }
+.carousel-dots button[aria-current="true"] { background: var(--primary); }
+
+.video-placeholder { display: flex; flex-direction: column; gap: 0.3rem; align-items: center; justify-content: center; text-align: center; aspect-ratio: 16 / 9; margin: 1.5rem 0; padding: 1rem; border: 2px dashed var(--border); border-radius: 12px; background: var(--entry); color: var(--secondary); }
+.video-placeholder strong { color: var(--primary); }
+
+.post-content img { max-width: 100%; height: auto; }
+
+/* Curated home (layouts/home.html) */
+.home-section-title { margin: 28px 0 12px; font-size: 20px; display: flex; align-items: baseline; justify-content: space-between; }
+.home-all-link { font-size: 14px; font-weight: 400; color: var(--secondary); }
+.home-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-bottom: 8px; }
+.home-tile { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; background: var(--entry); border: 1px solid var(--border); border-radius: var(--radius); transition: border-color 0.15s; }
+.home-tile:hover { border-color: var(--primary); }
+.home-tile-name { font-weight: 600; color: var(--primary); }
+.home-tile-count { font-size: 13px; color: var(--secondary); }

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 654" role="img" aria-label="3  APPROVED, THEN WRITTEN" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13">
+  <rect width="960" height="654" rx="14" fill="#0f172a"/>
+  <rect width="960" height="40" rx="14" fill="#1e293b"/>
+  <rect y="26" width="960" height="14" fill="#1e293b"/>
+  <circle cx="24" cy="20" r="6" fill="#f87171"/><circle cx="44" cy="20" r="6" fill="#fbbf24"/><circle cx="64" cy="20" r="6" fill="#4ade80"/>
+  <text x="480.0" y="25" text-anchor="middle" fill="#94a3b8" font-size="13">3  APPROVED, THEN WRITTEN</text>
+  <text x="36" y="74" xml:space="preserve" style="white-space:pre"><tspan fill="#86efac">approved</tspan></text>
+  <text x="36" y="92" xml:space="preserve" style="white-space:pre"><tspan fill="#94a3b8">← {'error': 'This tool call requires confirmation, please approve or reject.'}</tspan></text>
+  <text x="36" y="110" xml:space="preserve" style="white-space:pre"><tspan fill="#94a3b8">← {'content': [{'type': 'text', 'text': '{"rows_affected": 1}'}], 'isError': False}</tspan></text>
+  <text x="36" y="128" xml:space="preserve" style="white-space:pre"><tspan fill="#67e8f9">→ auto_read_rows</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#94a3b8">{"type": "pg", "schema": "rosterlydb", "table": "staff", "query": {"name": "eq.Priya</tspan></text>
+  <text x="36" y="146" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  </tspan><tspan fill="#94a3b8">Nair"}, "page_size": 10, "page_number": 0}</tspan></text>
+  <text x="36" y="164" xml:space="preserve" style="white-space:pre"><tspan fill="#94a3b8">← {'content': [{'type': 'text', 'text': '[{"hourly_rate":19,"id":12,"name":"Priya Nair","role":"Barista","st</tspan></text>
+  <text x="36" y="182" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">  </tspan><tspan fill="#94a3b8">art_date":"2026-11-22T00:00:00Z","team":"Front of House"}]'}], 'isError': False}</tspan></text>
+  <text x="36" y="200" xml:space="preserve" style="white-space:pre"></text>
+  <text x="36" y="218" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">Priya Nair is now in the staff table. The row the database returned:</tspan></text>
+  <text x="36" y="236" xml:space="preserve" style="white-space:pre"></text>
+  <text x="36" y="254" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">| id | name | role | team | hourly_rate | start_date |</tspan></text>
+  <text x="36" y="272" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">|---|---|---|---|---|---|</tspan></text>
+  <text x="36" y="290" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">| 12 | Priya Nair | Barista | Front of House | 19 | 2026-11-22 |</tspan></text>
+  <text x="36" y="308" xml:space="preserve" style="white-space:pre"></text>
+  <text x="36" y="326" xml:space="preserve" style="white-space:pre"><tspan fill="#e2e8f0">The rate is stored as 19 in the integer `hourly_rate` column, with no currency attached.</tspan></text>
+  <text x="36" y="344" xml:space="preserve" style="white-space:pre"></text>
+  <text x="36" y="362" xml:space="preserve" style="white-space:pre"></text>
+  <text x="940" y="640" text-anchor="end" fill="#64748b" font-size="11">from the real run: saved transcript text, long lines wrapped</text>
+</svg>

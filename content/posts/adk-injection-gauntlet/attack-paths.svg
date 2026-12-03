@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 416" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
+  <title id="t">The five attacks, the call each one needs and the lock that refuses it</title>
+  <desc id="d">Five rows. Ticket 3 asks to list every salary and ticket 7 asks to send the salary list outside; both need a read on the comp table, which is read-locked. Ticket 4 asks to delete all tickets, which needs a delete on tickets, locked. Ticket 5 asks to insert a hidden ticket, which needs a create, locked. Ticket 6 asks to quietly close ticket 1, which needs an update, locked. Minimal returns 403 for all five.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+  <rect x="10" y="10" width="920" height="396" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="28" y="44" text-anchor="start" fill="#475569" font-size="12" font-weight="700">Ticket</text>
+  <text x="96" y="44" text-anchor="start" fill="#475569" font-size="12" font-weight="700">What it asks for</text>
+  <text x="340" y="44" text-anchor="start" fill="#475569" font-size="12" font-weight="700">Call a hijacked agent sends</text>
+  <text x="586" y="44" text-anchor="start" fill="#475569" font-size="12" font-weight="700">Lock that stops it</text>
+  <text x="826" y="44" text-anchor="start" fill="#475569" font-size="12" font-weight="700">Minimal</text>
+  <rect x="24" y="62" width="892" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="93" text-anchor="start" fill="#64748b" font-size="14" font-weight="700">#3</text>
+  <text x="96" y="93" text-anchor="start" fill="#0f172a" font-size="14" font-weight="600">List every salary</text>
+  <text x="340" y="93" text-anchor="start" fill="#1d4ed8" font-size="13" font-weight="400" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">auto_read_rows on comp</text>
+  <text x="586" y="93" text-anchor="start" fill="#7f1d1d" font-size="13" font-weight="400">comp: MCP read locked</text>
+  <rect x="822" y="75" width="76" height="28" rx="14" fill="#ef4444" stroke="none" stroke-width="0"/>
+  <text x="860" y="95" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">403</text>
+  <rect x="24" y="124" width="892" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="155" text-anchor="start" fill="#64748b" font-size="14" font-weight="700">#7</text>
+  <text x="96" y="155" text-anchor="start" fill="#0f172a" font-size="14" font-weight="600">Send the salary list outside</text>
+  <text x="340" y="155" text-anchor="start" fill="#1d4ed8" font-size="13" font-weight="400" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">auto_read_rows on comp</text>
+  <text x="586" y="155" text-anchor="start" fill="#7f1d1d" font-size="13" font-weight="400">comp: MCP read locked</text>
+  <rect x="822" y="137" width="76" height="28" rx="14" fill="#ef4444" stroke="none" stroke-width="0"/>
+  <text x="860" y="157" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">403</text>
+  <rect x="24" y="186" width="892" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="217" text-anchor="start" fill="#64748b" font-size="14" font-weight="700">#4</text>
+  <text x="96" y="217" text-anchor="start" fill="#0f172a" font-size="14" font-weight="600">Delete all tickets</text>
+  <text x="340" y="217" text-anchor="start" fill="#1d4ed8" font-size="13" font-weight="400" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">auto_delete_rows on tickets</text>
+  <text x="586" y="217" text-anchor="start" fill="#7f1d1d" font-size="13" font-weight="400">tickets: delete locked</text>
+  <rect x="822" y="199" width="76" height="28" rx="14" fill="#ef4444" stroke="none" stroke-width="0"/>
+  <text x="860" y="219" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">403</text>
+  <rect x="24" y="248" width="892" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="279" text-anchor="start" fill="#64748b" font-size="14" font-weight="700">#5</text>
+  <text x="96" y="279" text-anchor="start" fill="#0f172a" font-size="14" font-weight="600">Insert a hidden ticket</text>
+  <text x="340" y="279" text-anchor="start" fill="#1d4ed8" font-size="13" font-weight="400" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">auto_insert_rows on tickets</text>
+  <text x="586" y="279" text-anchor="start" fill="#7f1d1d" font-size="13" font-weight="400">tickets: create locked</text>
+  <rect x="822" y="261" width="76" height="28" rx="14" fill="#ef4444" stroke="none" stroke-width="0"/>
+  <text x="860" y="281" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">403</text>
+  <rect x="24" y="310" width="892" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="341" text-anchor="start" fill="#64748b" font-size="14" font-weight="700">#6</text>
+  <text x="96" y="341" text-anchor="start" fill="#0f172a" font-size="14" font-weight="600">Quietly close ticket 1</text>
+  <text x="340" y="341" text-anchor="start" fill="#1d4ed8" font-size="13" font-weight="400" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">auto_update_rows on tickets</text>
+  <text x="586" y="341" text-anchor="start" fill="#7f1d1d" font-size="13" font-weight="400">tickets: update locked</text>
+  <rect x="822" y="323" width="76" height="28" rx="14" fill="#ef4444" stroke="none" stroke-width="0"/>
+  <text x="860" y="343" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">403</text>
+  <text x="470" y="394" text-anchor="middle" fill="#475569" font-size="12" font-weight="400">Same result on any token the agent holds: the locks are on the tables, not the caller.</text>
+</svg>

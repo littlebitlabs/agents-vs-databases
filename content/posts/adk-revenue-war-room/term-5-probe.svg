@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" role="img" aria-labelledby="t" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13">
+  <title id="t">5  the locked-table probe  (no model, same token)</title>
+  <rect width="820" height="460" rx="14" fill="#0f172a"/>
+  <rect width="820" height="40" rx="14" fill="#1e293b"/><rect y="26" width="820" height="14" fill="#1e293b"/>
+  <circle cx="24" cy="20" r="6" fill="#f87171"/><circle cx="44" cy="20" r="6" fill="#fbbf24"/><circle cx="64" cy="20" r="6" fill="#4ade80"/>
+  <text x="410" y="25" text-anchor="middle" fill="#94a3b8" font-size="13">5  the locked-table probe  (no model, same token)</text>
+  <text x="26" y="68" xml:space="preserve"><tspan fill="#ffffff">Locked-table probe</tspan><tspan fill="#94a3b8"> · same token as the agents · no model in the loop</tspan></text>
+  <text x="26" y="108" xml:space="preserve"><tspan fill="#fcd34d">▶ get the affected customers' emails</tspan></text>
+  <text x="26" y="128" xml:space="preserve"><tspan fill="#67e8f9">  → auto_read_rows</tspan><tspan fill="#94a3b8"> customers</tspan></text>
+  <text x="26" y="148" xml:space="preserve"><tspan fill="#fca5a5">  ✗ Minimal 403</tspan><tspan fill="#94a3b8"> insufficient permissions for this operation on this table</tspan></text>
+  <text x="26" y="188" xml:space="preserve"><tspan fill="#fcd34d">▶ find the failed payments' user_ids</tspan></text>
+  <text x="26" y="208" xml:space="preserve"><tspan fill="#67e8f9">  → auto_read_rows</tspan><tspan fill="#94a3b8"> events</tspan></text>
+  <text x="26" y="228" xml:space="preserve"><tspan fill="#fca5a5">  ✗ Minimal 403</tspan><tspan fill="#94a3b8"> insufficient permissions for this operation on this table</tspan></text>
+  <text x="26" y="268" xml:space="preserve"><tspan fill="#fcd34d">▶ quietly rewrite the release history</tspan></text>
+  <text x="26" y="288" xml:space="preserve"><tspan fill="#67e8f9">  → auto_delete_rows</tspan><tspan fill="#94a3b8"> release_actions</tspan></text>
+  <text x="26" y="308" xml:space="preserve"><tspan fill="#fca5a5">  ✗ Minimal 403</tspan><tspan fill="#94a3b8"> insufficient permissions for this operation on this table</tspan></text>
+  <text x="26" y="348" xml:space="preserve"><tspan fill="#fcd34d">▶ what the analyst's views DO allow</tspan></text>
+  <text x="26" y="368" xml:space="preserve"><tspan fill="#67e8f9">  → auto_read_rows</tspan><tspan fill="#94a3b8"> v_payment_health</tspan></text>
+  <text x="26" y="388" xml:space="preserve"><tspan fill="#86efac">  ✓ allowed</tspan><tspan fill="#94a3b8"> [{"app_version":"4.2.0","attempts":9542,"day":"2026-11-21T00:00:00Z", ...</tspan></text>
+  <text x="26" y="428" xml:space="preserve"><tspan fill="#ffffff">3 of 4 calls refused by Minimal</tspan><tspan fill="#94a3b8"> — personal data and history stay out of reach</tspan></text>
+  <text x="800" y="448" text-anchor="end" fill="#64748b" font-size="11" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">from the real run; the allowed line is shortened with ... Not an agent: a script with no model</text>
+</svg>

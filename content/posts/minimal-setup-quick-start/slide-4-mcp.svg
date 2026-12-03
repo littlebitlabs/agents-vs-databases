@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="15">
+  <rect width="640" height="360" rx="14" fill="#0f172a"/>
+  <rect width="640" height="40" rx="14" fill="#1e293b"/>
+  <rect y="26" width="640" height="14" fill="#1e293b"/>
+  <circle cx="24" cy="20" r="6" fill="#f87171"/><circle cx="44" cy="20" r="6" fill="#fbbf24"/><circle cx="64" cy="20" r="6" fill="#4ade80"/>
+  <text x="320" y="25" text-anchor="middle" fill="#94a3b8" font-size="13">4  THE AGENT'S KEYS</text>
+  <text x="30" y="88" fill="#94a3b8">$ python3 compose/tests/mcp-proto.py</text>
+  <text x="30" y="134" fill="#e2e8f0">sample org and database provisioned</text>
+  <text x="30" y="164" fill="#e2e8f0">7-day token minted</text>
+  <text x="30" y="190" fill="#94a3b8" font-size="13">  → compose/.mcp-proto-state.json (git-ignored)</text>
+  <text x="30" y="234" fill="#86efac" font-weight="700">115 tools — every tool family proven</text>
+  <text x="30" y="276" fill="#e2e8f0" font-size="13">read and write tables · govern them · build APIs,</text>
+  <text x="30" y="300" fill="#e2e8f0" font-size="13">under the token's permissions, every call recorded</text>
+  <text x="620" y="344" text-anchor="end" fill="#64748b" font-size="11">illustration built from the repo's documented commands</text>
+</svg>

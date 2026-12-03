@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="15">
+  <rect width="640" height="360" rx="14" fill="#0f172a"/>
+  <rect width="640" height="40" rx="14" fill="#1e293b"/>
+  <rect y="26" width="640" height="14" fill="#1e293b"/>
+  <circle cx="24" cy="20" r="6" fill="#f87171"/><circle cx="44" cy="20" r="6" fill="#fbbf24"/><circle cx="64" cy="20" r="6" fill="#4ade80"/>
+  <text x="320" y="25" text-anchor="middle" fill="#94a3b8" font-size="13">1  CONNECT</text>
+  <text x="36" y="86" fill="#94a3b8">$ docker compose -p langflow-proto up -d</text>
+  <text x="36" y="126" fill="#fca5a5">SSRF Protection: Hostname host.docker.internal</text>
+  <text x="36" y="150" fill="#fca5a5">resolves to blocked IP address(es)</text>
+  <text x="36" y="196" fill="#e2e8f0">fix: LANGFLOW_SSRF_ALLOWED_HOSTS=host.docker.internal</text>
+  <text x="36" y="242" fill="#94a3b8">headers: LB-Access-Token, X-Session-Id</text>
+  <text x="36" y="276" fill="#86efac" font-weight="700">115 tools listed</text>
+  <text x="620" y="344" text-anchor="end" fill="#64748b" font-size="11">illustration of the expected output</text>
+</svg>

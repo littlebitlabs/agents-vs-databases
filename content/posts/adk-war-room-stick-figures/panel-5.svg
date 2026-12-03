@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 5</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">5</text>
+  <circle cx="90" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="90" y1="225" x2="90" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="262" x2="73" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="262" x2="107" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="234" x2="66" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="234" x2="124" y2="224" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="84" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="96" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M83 214 Q90 221 97 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M71 196 Q90 172 109 196 Z" fill="#facc15" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="90" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">ops</text>
+  <polygon points="81,150 99,150 90,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="24" y="92" width="180" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="82" y1="150" x2="98" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="114.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Halt and incident</text>
+  <text x="114.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">are recorded.</text>
+  <rect x="250" y="150" width="170" height="30" rx="7" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.5"/><text x="335.0" y="169.68" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">halt_rollout row</text>
+  <rect x="250" y="196" width="170" height="30" rx="7" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.5"/><text x="335.0" y="215.68" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">sev-1 incident</text>
+  <line x1="430" y1="165" x2="520" y2="215" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 6"/><polygon points="520,215 511,209 511,221" fill="#0f172a"/>
+  <line x1="430" y1="211" x2="520" y2="230" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 6"/><polygon points="520,230 511,224 511,236" fill="#0f172a"/>
+  <path d="M540 208 V288 A50.0 12 0 0 0 640 288 V208" fill="#bfdbfe" stroke="#0f172a" stroke-width="3"/>
+  <ellipse cx="590.0" cy="208" rx="50.0" ry="12" fill="#dbeafe" stroke="#0f172a" stroke-width="3"/>
+  <path d="M540 240 A50.0 12 0 0 0 640 240" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <path d="M540 272 A50.0 12 0 0 0 640 272" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <text x="590.0" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">ClickHouse</text>
+  <circle cx="670" cy="200" r="13" fill="#22c55e" stroke="#0f172a" stroke-width="2.5"/><path d="M664 200 L669 205 L677 195" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

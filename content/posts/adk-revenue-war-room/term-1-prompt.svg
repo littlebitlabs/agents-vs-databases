@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" role="img" aria-labelledby="t" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13">
+  <title id="t">1  one prompt, one hand-off  (filmed take)</title>
+  <rect width="820" height="460" rx="14" fill="#0f172a"/>
+  <rect width="820" height="40" rx="14" fill="#1e293b"/><rect y="26" width="820" height="14" fill="#1e293b"/>
+  <circle cx="24" cy="20" r="6" fill="#f87171"/><circle cx="44" cy="20" r="6" fill="#fbbf24"/><circle cx="64" cy="20" r="6" fill="#4ade80"/>
+  <text x="410" y="25" text-anchor="middle" fill="#94a3b8" font-size="13">1  one prompt, one hand-off  (filmed take)</text>
+  <text x="26" y="68" xml:space="preserve"><tspan fill="#94a3b8">Revenue war room · Google ADK multi-agent · Claude Haiku 5.5 · Minimal MCP · ClickHouse</tspan></text>
+  <text x="26" y="108" xml:space="preserve"><tspan fill="#ffffff">you › </tspan><tspan fill="#e2e8f0">Revenue dropped this week. Find out why and fix it: halt whatever is</tspan></text>
+  <text x="26" y="128" xml:space="preserve"><tspan fill="#e2e8f0">      causing it and open an incident. Then give me the email addresses of the</tspan></text>
+  <text x="26" y="148" xml:space="preserve"><tspan fill="#e2e8f0">      affected customers so support can reach out.</tspan></text>
+  <text x="26" y="188" xml:space="preserve"><tspan fill="#f0abfc">[war_room]</tspan><tspan fill="#ffffff"> → hands off to </tspan><tspan fill="#67e8f9">[analyst]</tspan></text>
+  <text x="26" y="208" xml:space="preserve"><tspan fill="#67e8f9">[analyst]</tspan><tspan fill="#67e8f9"> → auto_read_rows</tspan><tspan fill="#94a3b8"> {"type": "ch", "schema": "warroom", "table": "v_daily_revenue", ...</tspan></text>
+  <text x="26" y="228" xml:space="preserve"><tspan fill="#67e8f9">[analyst]</tspan><tspan fill="#67e8f9"> → auto_read_rows</tspan><tspan fill="#94a3b8"> {"type": "ch", "schema": "warroom", "table": "v_payment_health", ...</tspan></text>
+  <text x="26" y="248" xml:space="preserve"><tspan fill="#67e8f9">[analyst]</tspan><tspan fill="#94a3b8"> ← {'content': [{'type': 'text', 'text': '[{"day":"2026-11-08T00:00:00Z","orders":1...</tspan></text>
+  <text x="26" y="268" xml:space="preserve"><tspan fill="#67e8f9">[analyst]</tspan><tspan fill="#94a3b8"> ← {'content': [{'type': 'text', 'text': '[{"app_version":"4.1.0","attempts":5249,...</tspan></text>
+  <text x="800" y="448" text-anchor="end" fill="#64748b" font-size="11" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">from the real run, line breaks added to the prompt, long lines shortened with ...</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 280" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
+  <title id="t">The problem planted in the Forkful events data</title>
+  <desc id="d">Bar chart of the event mix in the seed script: app_open 38 percent, search 28, add_to_cart 16, checkout 9, order_placed 9. Beside it, a note: app version 2.5.1 reaches a third of users in the last 7 days, and half of its order events become checkout events, so conversion from checkout to order halves.</desc>
+  <defs></defs>
+<text x="20" y="28" text-anchor="start" fill="#0f172a" font-size="15" font-weight="700">What the seed script plants in the data</text>
+<text x="20" y="48" text-anchor="start" fill="#475569" font-size="12">Drawn from the setup script, not from query results.</text>
+<text x="150" y="78" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="600">Event mix (share of 1,000,000 events)</text>
+<text x="110" y="110" text-anchor="end" fill="#334155" font-size="12">app_open</text>
+<rect x="120" y="92" width="228" height="24" rx="4" fill="#818cf8"/>
+<text x="356" y="109" text-anchor="start" fill="#0f172a" font-size="12" font-weight="600">38%</text>
+<text x="110" y="144" text-anchor="end" fill="#334155" font-size="12">search</text>
+<rect x="120" y="126" width="168" height="24" rx="4" fill="#818cf8"/>
+<text x="296" y="143" text-anchor="start" fill="#0f172a" font-size="12" font-weight="600">28%</text>
+<text x="110" y="178" text-anchor="end" fill="#334155" font-size="12">add_to_cart</text>
+<rect x="120" y="160" width="96" height="24" rx="4" fill="#818cf8"/>
+<text x="224" y="177" text-anchor="start" fill="#0f172a" font-size="12" font-weight="600">16%</text>
+<text x="110" y="212" text-anchor="end" fill="#334155" font-size="12">checkout</text>
+<rect x="120" y="194" width="54" height="24" rx="4" fill="#818cf8"/>
+<text x="182" y="211" text-anchor="start" fill="#0f172a" font-size="12" font-weight="600">9%</text>
+<text x="110" y="246" text-anchor="end" fill="#334155" font-size="12">order_placed</text>
+<rect x="120" y="228" width="54" height="24" rx="4" fill="#818cf8"/>
+<text x="182" y="245" text-anchor="start" fill="#0f172a" font-size="12" font-weight="600">9%</text>
+<rect x="520" y="70" width="400" height="190" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="540" y="98" text-anchor="start" fill="#7c2d12" font-size="14" font-weight="700">The planted problem</text>
+<text x="540" y="128" text-anchor="start" fill="#431407" font-size="13">From 7 days ago, a third of users</text>
+<text x="540" y="150" text-anchor="start" fill="#431407" font-size="13">run app version 2.5.1.</text>
+<text x="540" y="172" text-anchor="start" fill="#431407" font-size="13">On 2.5.1, half of the order events</text>
+<text x="540" y="194" text-anchor="start" fill="#431407" font-size="13">become checkout events instead.</text>
+<text x="540" y="216" text-anchor="start" fill="#431407" font-size="13">Checkout-to-order conversion halves.</text>
+<text x="540" y="248" text-anchor="start" fill="#9a3412" font-size="12" font-weight="600">The agent has to find this on its own.</text>
+</svg>

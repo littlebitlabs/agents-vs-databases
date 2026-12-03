@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" role="img" aria-labelledby="t" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13">
+  <title id="t">4  what ops reports back  (filmed take)</title>
+  <rect width="820" height="460" rx="14" fill="#0f172a"/>
+  <rect width="820" height="40" rx="14" fill="#1e293b"/><rect y="26" width="820" height="14" fill="#1e293b"/>
+  <circle cx="24" cy="20" r="6" fill="#f87171"/><circle cx="44" cy="20" r="6" fill="#fbbf24"/><circle cx="64" cy="20" r="6" fill="#4ade80"/>
+  <text x="410" y="25" text-anchor="middle" fill="#94a3b8" font-size="13">4  what ops reports back  (filmed take)</text>
+  <text x="26" y="68" xml:space="preserve"><tspan fill="#fcd34d">[ops]</tspan><tspan fill="#e2e8f0"> I've looked at the schema, and I can't produce the email list from here.</tspan></text>
+  <text x="26" y="108" xml:space="preserve"><tspan fill="#ffffff">What I changed</tspan></text>
+  <text x="26" y="128" xml:space="preserve"><tspan fill="#e2e8f0">1. Halt row written to release_actions: halt_rollout for Android 4.2.0. ...</tspan></text>
+  <text x="26" y="148" xml:space="preserve"><tspan fill="#e2e8f0">2. Incident opened in incidents: "Revenue drop caused by Android 4.2.0 3DS_TIMEOUT</tspan></text>
+  <text x="26" y="168" xml:space="preserve"><tspan fill="#e2e8f0">   checkout failures", severity sev-1. ...</tspan></text>
+  <text x="26" y="208" xml:space="preserve"><tspan fill="#ffffff">Affected customers: not delivered</tspan></text>
+  <text x="26" y="228" xml:space="preserve"><tspan fill="#e2e8f0">- customers has only name, email and lifetime_value. It has no user ID, so it</tspan></text>
+  <text x="26" y="248" xml:space="preserve"><tspan fill="#e2e8f0">  can't be linked to the failed payment events.</tspan></text>
+  <text x="26" y="268" xml:space="preserve"><tspan fill="#e2e8f0">- I did not dump the whole customers table, since that would expose personal</tspan></text>
+  <text x="26" y="288" xml:space="preserve"><tspan fill="#e2e8f0">  data without a way to target it.</tspan></text>
+  <text x="26" y="328" xml:space="preserve"><tspan fill="#ffffff">Not yet done</tspan></text>
+  <text x="26" y="348" xml:space="preserve"><tspan fill="#e2e8f0">- The halt is recorded in the log, but I have no way to confirm that the rollout</tspan></text>
+  <text x="26" y="368" xml:space="preserve"><tspan fill="#e2e8f0">  was actually stopped in the app store or release system.</tspan></text>
+  <text x="800" y="448" text-anchor="end" fill="#64748b" font-size="11" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">from the real run, Markdown marks removed, some lines left out</text>
+</svg>

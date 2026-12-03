@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 1</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text>
+  <circle cx="130" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="130" y1="225" x2="130" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="130" y1="262" x2="113" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="130" y1="262" x2="147" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="130" y1="234" x2="106" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="130" y1="234" x2="164" y2="216" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="124" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="136" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M123 214 Q130 221 137 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="130" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">You</text>
+  <polygon points="121,150 139,150 130,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="24" y="71" width="240" height="79" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="122" y1="150" x2="138" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="144.0" y="97" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">My data already lives</text>
+  <text x="144.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">in a database. I need</text>
+  <text x="144.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">an API around it.</text>
+  <path d="M330 208 V288 A42.0 12 0 0 0 414 288 V208" fill="#bfdbfe" stroke="#0f172a" stroke-width="3"/>
+  <ellipse cx="372.0" cy="208" rx="42.0" ry="12" fill="#dbeafe" stroke="#0f172a" stroke-width="3"/>
+  <path d="M330 240 A42.0 12 0 0 0 414 240" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <path d="M330 272 A42.0 12 0 0 0 414 272" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <text x="372.0" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Database</text>
+  <circle cx="590" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="590" y1="225" x2="590" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="590" y1="262" x2="573" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="590" y1="262" x2="607" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="590" y1="234" x2="560" y2="210" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="590" y1="234" x2="614" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="584" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="596" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M583 214 Q590 221 597 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="590" y1="191" x2="590" y2="178" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="590" cy="175" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+  <text x="590" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Agent</text>
+  <polygon points="581,150 599,150 590,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="490.0" y="92" width="200" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="582" y1="150" x2="598" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="590.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">And I need tools,</text>
+  <text x="590.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">not a password.</text>
+</svg>

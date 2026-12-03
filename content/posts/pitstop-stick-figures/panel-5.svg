@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 5</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">5</text>
+  <circle cx="90" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="90" y1="225" x2="90" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="262" x2="73" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="262" x2="107" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="234" x2="66" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="234" x2="124" y2="226" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="84" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="96" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M83 214 Q90 221 97 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="90" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">You</text>
+  <polygon points="81,150 99,150 90,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="24" y="113" width="170" height="37" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="82" y1="150" x2="98" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="109.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Does it work?</text>
+  <circle cx="330" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="330" y1="225" x2="330" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="330" y1="262" x2="313" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="330" y1="262" x2="347" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="330" y1="234" x2="290" y2="230" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="330" y1="234" x2="354" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="324" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="336" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M323 214 Q330 221 337 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M311 196 H349 L344 181 H316 Z" fill="#4f46e5" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="330" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">tour</text>
+  <rect x="250" y="196" width="34" height="44" rx="4" fill="#fff" stroke="#0f172a" stroke-width="2.5"/><rect x="260" y="192" width="14" height="8" rx="2" fill="#0f172a"/><line x1="257" y1="212" x2="277" y2="212" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><line x1="257" y1="221" x2="277" y2="221" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><line x1="257" y1="230" x2="270" y2="230" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="321,150 339,150 330,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="275.0" y="113" width="110" height="37" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="322" y1="150" x2="338" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="330.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Done.</text>
+  <rect x="420" y="150" width="160" height="26" rx="7" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.5"/><text x="500.0" y="167.32" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">editor reads: 200</text>
+  <rect x="420" y="188" width="160" height="26" rx="7" fill="#fecaca" stroke="#0f172a" stroke-width="2.5"/><text x="500.0" y="205.32" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">viewer: 403</text>
+  <rect x="420" y="226" width="160" height="26" rx="7" fill="#fff" stroke="#0f172a" stroke-width="2.5"/><text x="500.0" y="243.32" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">MCP door: checked</text>
+  <path d="M620 208 V288 A37.0 12 0 0 0 694 288 V208" fill="#bfdbfe" stroke="#0f172a" stroke-width="3"/>
+  <ellipse cx="657.0" cy="208" rx="37.0" ry="12" fill="#dbeafe" stroke="#0f172a" stroke-width="3"/>
+  <path d="M620 240 A37.0 12 0 0 0 694 240" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <path d="M620 272 A37.0 12 0 0 0 694 272" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <text x="657.0" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">data</text>
+  <circle cx="600" cy="150" r="13" fill="#22c55e" stroke="#0f172a" stroke-width="2.5"/><path d="M594 150 L599 155 L607 145" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

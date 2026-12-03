@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 5</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">5</text>
+  <circle cx="120" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="120" y1="225" x2="120" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="120" y1="262" x2="103" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="120" y1="262" x2="137" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="120" y1="234" x2="96" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="120" y1="234" x2="150" y2="200" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="114" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="126" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M113 214 Q120 221 127 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <g transform="translate(97,302) scale(1.9)"><path fill="#0033FF" d="m22.417 9.334-1.333 4.333-1.334-4.333h-1.583L20.1 14.94c.2.583-.14 1.06-.756 1.06h-.678v1.334h.996c.869 0 1.65-.55 1.945-1.367L24 9.334ZM2.833 6.667H0v8.666h2.833c3.5 0 4.5-2 4.5-4.333s-1-4.334-4.5-4.334zM2.866 14H1.6V8h1.266c2.013 0 2.867.988 2.867 3s-.854 3-2.867 3m11-5.267v.6h-1.532v1.334h1.533V14h-2.534V9.334H8v1.334h1.867V14h-2.2v1.334h10V14h-2.332v-3.333h2.333V9.334h-2.333V8h2.333V6.667h-1.733a2.07 2.07 0 0 0-2.067 2.067Zm-3.266-.2c.681 0 .933-.417.933-.933 0-.515-.252-.933-.933-.933-.68 0-.934.418-.934.933s.253.934.934.934"/></g>
+  <polygon points="111,150 129,150 120,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="24" y="92" width="250" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="112" y1="150" x2="128" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="149.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">2.5.1 converts half</text>
+  <text x="149.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">as well. Roll it back.</text>
+  <rect x="292" y="140" width="120" height="28" rx="7" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.5"/><text x="352.0" y="158.68" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">funnel</text>
+  <rect x="292" y="176" width="120" height="28" rx="7" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.5"/><text x="352.0" y="194.68" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">by_country</text>
+  <rect x="292" y="212" width="120" height="28" rx="7" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.5"/><text x="352.0" y="230.68" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">by_version</text>
+  <text x="352" y="262" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">several APIs, compared</text>
+  <circle cx="520" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="520" y1="225" x2="520" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="520" y1="262" x2="503" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="520" y1="262" x2="537" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="520" y1="234" x2="494" y2="254" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="520" y1="234" x2="546" y2="200" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="514" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="526" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M513 214 Q520 221 527 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="520" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">You</text>
+  <polygon points="511,150 529,150 520,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="460.0" y="113" width="120" height="37" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="512" y1="150" x2="528" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="520.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Found it.</text>
+  <rect x="580" y="232" width="120" height="28" rx="7" fill="#e0e7ff" stroke="#0f172a" stroke-width="2.5"/><text x="640.0" y="250.32" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">aggregates only</text>
+</svg>

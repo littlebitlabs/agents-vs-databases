@@ -1,0 +1,34 @@
+<script>
+document.querySelectorAll('.carousel').forEach(function (c) {
+  var track = c.querySelector('.carousel-track');
+  var slides = c.querySelectorAll('.slide');
+  var dots = c.querySelector('.carousel-dots');
+  if (slides.length < 2) return;
+  c.classList.add('js-ready');
+  var current = function () { return Math.round(track.scrollLeft / track.clientWidth); };
+  var go = function (i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth });
+  };
+  slides.forEach(function (_, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    b.onclick = function () { go(i); };
+    dots.appendChild(b);
+  });
+  var sync = function () {
+    dots.querySelectorAll('button').forEach(function (b, i) {
+      b.setAttribute('aria-current', i === current() ? 'true' : 'false');
+    });
+  };
+  track.addEventListener('scroll', sync, { passive: true });
+  c.querySelector('.carousel-prev').onclick = function () { go(current() - 1); };
+  c.querySelector('.carousel-next').onclick = function () { go(current() + 1); };
+  c.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') go(current() - 1);
+    if (e.key === 'ArrowRight') go(current() + 1);
+  });
+  sync();
+});
+</script>

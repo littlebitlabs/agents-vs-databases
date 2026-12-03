@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
+  <title id="t">Five domains, one recipe</title>
+  <desc id="d">Five domain schemas — food delivery, clinic, helpdesk, ride-hailing, store, apartment society — flow into the same pipeline: index tables into REST and MCP endpoints, declare the three gates, write one atomic definition for the moment that matters, add an AI agent over MCP. Everything runs through one governed runtime with an audit record.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+  </defs>
+
+  <!-- Domains -->
+  <text x="130" y="34" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">Five domains</text>
+  <rect x="30" y="50" width="200" height="52" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="72" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Food delivery</text>
+  <text x="130" y="91" text-anchor="middle" fill="#334155" font-size="11">order placed, all or nothing</text>
+
+  <rect x="30" y="112" width="200" height="52" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="134" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Clinic</text>
+  <text x="130" y="153" text-anchor="middle" fill="#334155" font-size="11">two patients, one slot</text>
+
+  <rect x="30" y="174" width="200" height="52" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="196" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Helpdesk (multi-tenant)</text>
+  <text x="130" y="215" text-anchor="middle" fill="#334155" font-size="11">a claim two agents can't both win</text>
+
+  <rect x="30" y="236" width="200" height="52" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="258" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Ride-hailing</text>
+  <text x="130" y="277" text-anchor="middle" fill="#334155" font-size="11">two drivers, one ride</text>
+
+  <rect x="30" y="298" width="200" height="52" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="320" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">Store · Apartment society</text>
+  <text x="130" y="339" text-anchor="middle" fill="#334155" font-size="11">last unit · a pass that works once</text>
+
+  <!-- Pipeline -->
+  <rect x="310" y="50" width="380" height="330" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="500" y="80" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">One recipe</text>
+
+  <rect x="335" y="98" width="330" height="44" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="500" y="117" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">1. Model in plain SQL</text>
+  <text x="500" y="134" text-anchor="middle" fill="#334155" font-size="11">the schema is yours</text>
+
+  <rect x="335" y="150" width="330" height="44" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="500" y="169" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">2. Index → endpoints exist</text>
+  <text x="500" y="186" text-anchor="middle" fill="#334155" font-size="11">REST for apps, MCP tools for agents</text>
+
+  <rect x="335" y="202" width="330" height="44" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="500" y="221" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">3. Declare the three gates</text>
+  <text x="500" y="238" text-anchor="middle" fill="#334155" font-size="11">table governance · roles · rows</text>
+
+  <rect x="335" y="254" width="330" height="44" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="500" y="273" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">4. The moment that matters</text>
+  <text x="500" y="290" text-anchor="middle" fill="#334155" font-size="11">one YAML definition, rolls back if any step fails</text>
+
+  <rect x="335" y="306" width="330" height="44" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="500" y="325" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">5. The agent, last</text>
+  <text x="500" y="342" text-anchor="middle" fill="#334155" font-size="11">same gates; held by its own DB login underneath</text>
+
+  <!-- Result -->
+  <rect x="760" y="110" width="195" height="210" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="857" y="145" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">A working backend</text>
+  <text x="857" y="175" text-anchor="middle" fill="#334155" font-size="12">every caller its own view</text>
+  <text x="857" y="198" text-anchor="middle" fill="#334155" font-size="12">races resolved: one winner</text>
+  <text x="857" y="221" text-anchor="middle" fill="#334155" font-size="12">agent on the audit record</text>
+  <text x="857" y="252" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">no app server written</text>
+  <text x="857" y="275" text-anchor="middle" fill="#334155" font-size="12">every command a script</text>
+
+  <!-- Arrows -->
+  <path d="M230 76 H310" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M230 138 H310" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M230 200 H310" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M230 262 H310" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M230 324 H310" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M690 215 H760" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+
+  <text x="500" y="420" text-anchor="middle" fill="#64748b" font-size="12">same recipe five times — the domains change, the backend work does not</text>
+</svg>

@@ -18,7 +18,7 @@ We tried a different shape. The whole backend is one [Minimal](https://littlebit
 
 This post builds on the first Dify post in the series. For the Dify setup and the Dify 1.20.0 gotchas, read [the first one](../dify-governed-database-access/). This post does not repeat them.
 
-{{< video id="TODO" title="Demo film: 2,000 bots attack a flash-sale backend" >}}
+{{< video id="NfBB_b23qBI" title="Demo film: 2,000 bots attack a flash-sale backend" >}}
 
 ## The takeaway: with and without Minimal
 

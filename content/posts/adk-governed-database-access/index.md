@@ -258,7 +258,7 @@ The delete verb is locked, so Minimal answers `403 Forbidden` even though the hu
 - **Non-admin roles.** Only an `admin` token was used.
 - **Token or session expiry in the middle of a run.**
 - **`adk web`.** The dev UI is untested, and we do not know whether it renders the confirmation step.
-- **Pitstop gateway.** Through a Pitstop gateway the connection and the tool list worked, but every table read returned a 403 for the `admin` role. We think the MCP token's role is not mapped to the workspace permissions there, but we have not confirmed it.
+- **Pitstop gateway.** Through a Pitstop gateway the connection and tool list worked, but table reads returned a 403. That is intended: the row tools (`auto_*`) are locked over MCP on every table at install. Once a table is opened (a permission template plus an unlock), reads and approved writes work (rechecked 5 December 2026).
 - **Go ADK.** A Go version (ADK v1.10.0) passed the same read, approve and refuse tests with a scripted model, not a real one. It has no `header_provider`, so headers go through a custom HTTP transport. It is not covered here.
 - **Setup outside the agent.** The organisation, project, space, token and lock settings came from a one-time setup with the server key. The agent cannot do that over MCP.
 

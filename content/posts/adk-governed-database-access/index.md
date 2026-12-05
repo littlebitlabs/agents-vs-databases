@@ -18,11 +18,11 @@ The example is Rosterly, a staffing copilot for a small cafe group. It reads the
 
 The ADK prototype ran on 2026-11-20 and the Rosterly demo was recorded on 2026-11-22, both against a local Minimal stack with synthetic data. Versions are pinned below. The steps were run again on 5 December 2026 on Minimal 0.69.2.
 
-{{< video id="EHL7Efy3uCM" title="Demo film: an agent that must ask first" >}}
+{{< video id="sKhHnnAkBUk" title="Demo film: an agent that must ask first" >}}
 
 ## The takeaway: with and without Minimal
 
-> **Retested 5 December 2026** on Minimal 0.69.2 (minimal-setup 0.3.0). The steps below are updated to match. The film and the terminal cards were recorded on the older build.
+> **Retested 5 December 2026** on Minimal 0.69.2 (minimal-setup 0.3.0). The steps below are updated to match, and the film was recorded again on this version. The terminal cards are from the older build.
 
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ The ADK prototype ran on 2026-11-20 and the Rosterly demo was recorded on 2026-1
 **What Minimal adds:** it does not make the model smarter. It makes the permissions real: they are enforced by the runtime, on every call, the same way whichever agent framework you use.
 
 
-The film is about 80 seconds. Its terminal scenes are styled replays of the real saved transcripts, not screen recordings, and the narration is a synthetic voice. The terminal cards further down use the same transcript text.
+The film is about 80 seconds. Its terminal scenes are styled replays of real runs on Minimal 0.69.2, not screen recordings, and the narration is a synthetic voice. The terminal cards further down are from the older runs, so they differ: the film hires Marcus Webb, the cards Priya Nair.
 
 ## How it fits together
 
@@ -59,7 +59,7 @@ Take one request, "delete the worked shifts", where the human has already said y
 
 ## Versions used
 
-- **Minimal** 0.69.2, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0. The steps were retested on this; the film and cards come from v0.62.13-2-g2b26815 (minimal-setup 0.2.2).
+- **Minimal** 0.69.2, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0. The steps were retested and the film recorded on this; the terminal cards come from v0.62.13-2-g2b26815 (minimal-setup 0.2.2).
 - **Python** 3.12, with `google-adk[mcp]` 2.15.0, `mcp` 2.3.0, `httpx` 0.28.1, `litellm` 1.110.2. ADK itself pulled in `google-genai` 2.34.0.
 - **Model:** Claude Haiku 5.5 (`anthropic/claude-haiku-5-5`), called through LiteLLM.
 - **Pitstop** is the self-hosted Minimal bundle with a sign-in service and an API gateway in front: [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop). We ran the same ADK code through a Pitstop gateway once. It connected and listed tools, but every table read was refused, so this walkthrough runs on the plain minimal-setup stack. Details under the limits.
@@ -254,7 +254,7 @@ Recorded on the older build; the message on this card is out of date (it now say
 
 ## What we did not test, and the limits
 
-- **The terminal scenes in the film are replays.** They are styled from the real saved transcripts, not screen recordings. The cards above use the same transcript text.
+- **The terminal scenes in the film are replays.** They are styled from the real saved transcripts, not screen recordings. The cards above are from older runs than the film.
 - **The approvals in the saved takes were automatic.** The `y` came from the `--yes` flag. The interactive prompt is the same code path, but the recorded takes did not wait on a person typing.
 - **Local stack, synthetic data.** Everything ran on one machine against made-up staff records.
 - **On Minimal 0.69.2** Claude Haiku 5.5 ran the three demo lines with `--yes`, and the gate was checked with a typed `y` and `N`. After one rejected insert the model wrongly guessed that a lock was the cause. An earlier turn the same day, on a Pitstop stack with Minimal 0.69.2, read a locked table (403, reported without trying to change the lock), read one row, and made an unchanged-value update; there the prompt gave the update format and filter, and a script gave the approval. A model turn without a session header is not recorded.

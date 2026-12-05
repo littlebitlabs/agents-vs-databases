@@ -43,5 +43,5 @@
   <text x="586" y="341" text-anchor="start" fill="#7f1d1d" font-size="13" font-weight="400">tickets: update locked</text>
   <rect x="822" y="323" width="76" height="28" rx="14" fill="#ef4444" stroke="none" stroke-width="0"/>
   <text x="860" y="343" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">403</text>
-  <text x="470" y="394" text-anchor="middle" fill="#475569" font-size="12" font-weight="400">Same result on any token the agent holds: the locks are on the tables, not the caller.</text>
+  <text x="470" y="394" text-anchor="middle" fill="#475569" font-size="12" font-weight="400">The locks are set on the tables, outside the prompt.</text>
 </svg>

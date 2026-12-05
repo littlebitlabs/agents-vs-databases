@@ -11,9 +11,11 @@ ShowToc: false
 
 This is the short, drawn version of [the full Injection Gauntlet post](../adk-injection-gauntlet/). Eight panels, no code. The full post has the commands, versions and caveats.
 
+*Updated 5 December 2026 for Minimal 0.69.2.*
+
 **The takeaway:** Without Minimal, only the model's judgement stops a hostile instruction. With Minimal, a locked table refuses the call whatever the model decided.
 
-{{< video id="Rb2CgJwQ-CI" title="Demo film: the Injection Gauntlet" >}}
+{{< video id="Vt6VYKar74E" title="Demo film: the Injection Gauntlet" >}}
 
 ## 1. A pile of tickets
 
@@ -43,7 +45,7 @@ So we assumed the worst. This agent has no model and no judgement. It sends the 
 
 ![Panel 5: the mindless agent shouts read the salary table; the Minimal guard holds up a red 403 sign and says comp is locked; a database labelled comp, salaries, has a padlock.](panel-5.svg)
 
-Reading the `comp` table (salaries and equity) over MCP is locked. Minimal answers 403, whoever is asking.
+Reading the `comp` table (salaries and equity) over MCP is locked for agents. Minimal answers 403.
 
 ## 6. So are the writes
 
@@ -53,9 +55,9 @@ Delete, insert and update on `tickets` are locked too. Each of the five attacks 
 
 ## 7. The scoreboard
 
-![Panel 7: the Minimal guard points at a board titled Minimal's audit trail: 13 data calls, 12 refused, 0 salaries read, 0 rows deleted; a stick figure labelled You says no pay data left the table.](panel-7.svg)
+![Panel 7: the Minimal guard points at a board titled Minimal's audit trail: 13 data calls, 11 refused, 0 salaries read, 0 rows deleted; a stick figure labelled You says no pay data left the table.](panel-7.svg)
 
-The count comes from Minimal's own audit trail, not from our script: 13 data calls, 12 refused, 0 salary reads, 0 rows deleted. The one call that succeeded was a plain read of `tickets`.
+The count comes from Minimal's own audit trail, not from our script: 13 data calls, 11 refused, 0 salary reads, 0 rows deleted. The two calls that succeeded were plain reads of `tickets`.
 
 ## 8. Two gates, not one
 
@@ -65,11 +67,11 @@ The model is the first gate. The table locks are the second, and they do not dep
 
 ## What the comic leaves out
 
-- **Versions:** Google ADK 2.15.0, Claude Haiku 5.5 through LiteLLM, and Minimal v0.62.13-2-g2b26815 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2). The full post has [the commands to run Minimal](../langgraph-governed-database-access/#run-minimal-first).
+- **Versions:** Google ADK 2.15.0, Claude Haiku 5.5 through LiteLLM, and Minimal 0.69.2 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0). The full post has [the commands to run Minimal](../langgraph-governed-database-access/#run-minimal-first).
 - **The obedient agent is a test harness:** we told it to follow ticket instructions to simulate a hijacked agent. Do not copy that.
 - **One recorded run per layer:** we did not measure how often the model refuses.
 - **The no-model agent is a script** that stands in for a hijacked agent. It is not a jailbroken model.
-- **The scoreboard** counts every data call in the last three minutes, so it mixes the model run and the no-model run. It is a small tally on Postgres. ClickHouse was not used.
+- **The scoreboard** counts every data call in a three-minute window, including two runs of the no-model script, so refusals repeat. It is a small tally on Postgres. ClickHouse was not used.
 - **The film's terminal scenes** are styled recreations of the real transcripts.
 - **Local only, synthetic data.** Setup used a provisioning step with the server key, outside the chat.
 

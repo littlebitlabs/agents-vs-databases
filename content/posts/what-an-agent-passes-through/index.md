@@ -19,7 +19,7 @@ The framework posts in this series (LangGraph, Dify, CrewAI, ADK, Langflow) all 
 | Is this operation open at all? | **The lock** — table governance, per operation, per channel | First, before anything else |
 | May this caller do it? | **The role** — the table's permission template, against the token | Second |
 | Which rows are theirs? | **The rows** — row-level security bound to the caller's identity | Third |
-| What happened? | **The audit record** — every call, under the agent's session | Always |
+| What happened? | **The audit record** — every call, under a session | Always |
 
 **Why the order matters:** a lock beats a role. If deletes are locked on a table, no role — however generous — gets a delete through, and no prompt can talk the runtime into it. Governance mistakes fail closed.
 
@@ -48,7 +48,7 @@ One more property worth knowing before an audit asks: **a hidden table looks ide
 
 ## What this means for an agent specifically
 
-- **Agents must open a session first.** Every MCP call carries its session id, and every call the agent makes is recorded under that session — so "what did the agent do last Tuesday" is a query, not a reconstruction.
+- **Every call is recorded under a session.** Newer builds pick one for you if you don't open one.
 - **Refusals are information.** A `403` names the role it judged. In our showcase runs the model read the refusal and explained it to the user rather than retrying blindly.
 - **Governance is a property of the layer, not of each endpoint.** Adding a table or an endpoint does not add a new place where policy can be wrong.
 
@@ -71,7 +71,7 @@ Lock, then role, then rows. A hidden table looks identical to a missing one, and
 Tokens are minted by someone who holds roles, and carry at most those roles. The agent's ceiling is set at mint time, not in the prompt.
 {{< /slide >}}
 {{< slide src="shot-6-session.jpg" title="6. The session" alt="A card showing open a session followed by list tables, read rows and update a row, each marked recorded" >}}
-Agents open a session first; every call they make is recorded under it. The audit trail is per-agent-session by construction.
+Here the agent opens a session first, and every call it makes is recorded under it. Newer builds pick one for you if you don't, shared by agents using the same identity.
 {{< /slide >}}
 {{< slide src="shot-7-in-short.jpg" title="7. The argument, in short" alt="Summary card: an agent that goes through Minimal passes one layer before it touches a table, with the session, check order and per-table per-channel bullets" >}}
 One layer, one order, one audit trail. Governance is a property of the layer, not of each endpoint.

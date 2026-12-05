@@ -14,19 +14,17 @@ cover:
 
 [Dify](https://dify.ai) makes it easy to wire tools into a workflow. Every tool node that touches your database is also a hand on your data. This walkthrough connects Dify Community Edition to a database through [Minimal](https://littlebitlabs.com)'s governed MCP server, so the permissions are enforced by the runtime and not by whatever the workflow or prompt says.
 
-Tested on 2026-11-20 with Dify Community Edition 1.20.0 against a local Minimal stack. Versions are pinned, and the failure cases are covered because Dify shows some of them in surprising ways.
+First tested on 2026-11-20 and the tool-node steps retested on 2026-12-05, with Dify Community Edition 1.20.0 against a local Minimal stack. Versions are pinned, and the failure cases are covered because Dify shows some of them in surprising ways.
 
 {{< video id="Ae6SVb6ey_s" title="Demo film: describe an app, get a governed backend" >}}
 
 ## The takeaway: with and without Minimal
 
-> **Update, 5 December 2026.** On Pitstop 0.5.2 (Minimal 0.69.2) Dify 1.20.0 works with only the `LB-Access-Token` header, so you no longer paste a session id. Calls then share a "standing session" per identity, so keep your own session id if each app needs a separate audit record. The tool list is now 116. The `auto_*` row tools are locked over MCP until you open a table. Refusals still show as successful nodes. Pass `query` filters as a JSON string: given as an object, the filter was silently ignored and a read returned the wrong row. An update sent that way was refused by Minimal as a blanket update.
->
-> What was run: tool nodes in a workflow imported from DSL. The UI editor was not tried, LLM and agent nodes were not run (so the chatflow in the last section was not re-run), array writes were not tested, and the filter behaviour was not checked on the older build.
+> **Retested 5 December 2026** on Minimal 0.69.2 (minimal-setup 0.3.0). The tool-node steps are updated to match. They were run by script: the UI was not clicked, and the chatflow in the last section was not re-run. For your own tables: the `auto_*` row tools answer 403 over MCP until you open the table (permission template plus unlock).
 
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
-| **What the app holds** | The database credential | A Minimal token and a session id |
+| **What the app holds** | The database credential | A Minimal token (a session id is optional) |
 | **What limits it** | Only the workflow logic | Per-table permissions, checked by Minimal on every call |
 | **A delete on a locked table** | Runs, if the credential allows it | Refused with a 403 and the table is untouched |
 | **What you must add** | Your own guard rails | One check in the workflow, because Dify shows the refused node as succeeded |
@@ -36,7 +34,7 @@ Tested on 2026-11-20 with Dify Community Edition 1.20.0 against a local Minimal 
 
 ## How it fits together
 
-![Architecture: a Dify app inside Docker calls Minimal on the host through Dify's SSRF proxy at host.docker.internal port 3046, sending an access token and a session id; Minimal checks permissions before it reaches the database.](architecture.svg)
+![Architecture: a Dify app inside Docker calls Minimal on the host through Dify's SSRF proxy at host.docker.internal port 3046, sending an access token and an optional session id; Minimal checks permissions before it reaches the database.](architecture.svg)
 
 Dify runs in containers and Minimal listens on `127.0.0.1` of the host, so there are two things to set up that a plain "add a tool" tutorial skips. The containers reach the host through `host.docker.internal`, and Dify's SSRF proxy has to be told that this private address is allowed.
 
@@ -56,7 +54,7 @@ Take one request, a delete on a table that should be locked, and send it down bo
 
 ## Versions used
 
-- **Minimal** v0.62.13-2-g2b26815, with Relay 0.2.3, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2. This is the stack every step below ran on.
+- **Minimal** 0.69.2, with Relay 0.2.4, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0. Steps 1 to 5 were retested on this. The chatflow in the last section ran on v0.62.13-2-g2b26815 (minimal-setup 0.2.2).
 - **Pitstop** is the self-hosted Minimal bundle with a sign-in service and an API gateway in front: [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop). We did not test this walkthrough against Pitstop.
 
 ## Run Minimal first
@@ -91,7 +89,8 @@ That `pong` is Minimal running on your machine, with the API on `127.0.0.1:3045`
   ```bash
   curl http://127.0.0.1:3046/minimal/mcp/ops/v1/health
   ```
-- **An MCP token and a session id**, created outside Dify. The token comes from Minimal's API (the server key is needed, and it lasts 7 days by default). The session id comes from calling the `start_ai_session` tool once. Treat both as secrets.
+- **An MCP token**, created outside Dify from Minimal's API (the server key is needed, and it lasts 7 days by default). Treat it as a secret.
+- **A session id (optional).** Without it, calls run under a "standing session" that agents using the same identity share. For a separate audit record, call the `start_ai_session` tool once and use that id.
 - **A model key (optional).** The demo workflow in steps 1 to 5 has no LLM node, so it runs without one. Agents and LLM nodes need a key, as in the last section.
 
 ## 1. Run Dify (pinned)
@@ -135,9 +134,9 @@ In Dify, go to **Tools → MCP → Add MCP Server** and fill in:
 - **Name / identifier:** `minimal`
 - **Custom headers:**
   - `LB-Access-Token`: your token
-  - `X-Session-Id`: your session id
+  - `X-Session-Id`: your session id (optional)
 
-Save. Dify connects, imports the tool list and shows **115 tools**. Paste the values in the UI and don't commit them.
+Save. Dify connects, imports the tool list and shows **116 tools**. Paste the values in the UI and don't commit them.
 
 ## 4. Build a workflow with tool nodes
 
@@ -164,10 +163,10 @@ python3 -I scripts/run_app.py <app_id>     # runs the draft, prints each node re
 
 | Step | Expected |
 | --- | --- |
-| Add server | 115 tools imported |
+| Add server | 116 tools imported |
 | List databases and tables, read rows | Rows from your table |
 | Insert | `rows_affected: 1` |
-| Delete on a locked table, or a wrong-role call | Node shows **succeeded**, with a 403 "insufficient permissions" message in the text output |
+| Delete on a locked table, or a wrong-role call | Node shows **succeeded**, with a 403 in the text output: "this table is locked for delete for every caller" for a locked table, "insufficient permissions" for a wrong role |
 
 That last row surprises people, so it gets its own diagram.
 
@@ -182,24 +181,25 @@ Here is what Dify shows for each failure:
 | Case | Dify shows |
 | --- | --- |
 | Wrong or expired token | A misleading "Failed to discover OAuth metadata"; the node fails |
-| Missing (older builds) or wrong session id | Node "succeeded", error only in the text output |
+| Wrong session id | Node "succeeded", error only in the text output |
 | Permission refusal (403) | Node "succeeded", 403 text in the output |
 | Private IP blocked | "Failed to connect ... 403 Forbidden" |
 
 ## Gotchas
 
 - **Misleading 401:** an expired token shows "Failed to discover OAuth metadata". Re-mint the token and edit the server headers.
-- **Wrong session id, or a missing one on older builds:** the node "succeeds" with an error message in the text. Re-create the session and update the header.
+- **Wrong session id:** the node "succeeds" with an error message in the text. Re-create the session and update the header, or remove it.
+- **Pass `query` filters as a JSON string.** Given as an object, the filter was dropped without an error and the read came back unfiltered; an update sent that way was refused as a blanket update. Seen in an imported workflow; not checked on the older build.
 - **A 403 from the SSRF proxy** means the allowlist line is missing.
 - **Token lifetime:** 7 days by default, then every app using the server breaks.
-- **Tool count:** 115 tools is about 59k tokens. Give an agent a small, hand-picked set (about 3.6k tokens for six).
+- **Tool count:** 116 tools is about 66k tokens. Give an agent a small, hand-picked set (about 3.6k tokens for six, measured on the older build).
 - Re-importing the tool list can break existing apps.
 
 ## Going further: describe an app, get a governed backend
 
 The tool-node workflow proves the connection. The more interesting test was an agent doing the work. One Dify chatflow took the prompt "A DoorDash-style food delivery backend", planned it, paused for approval, then built it on an empty Postgres database through Minimal's MCP tools only: tables, seed data, permissions, a custom API, and a check run as the customer role. It ran from Dify's own preview chat, in under three minutes after the approval.
 
-Each stage's agent was given 4 to 6 tools, not all 115.
+Each stage's agent was given 4 to 6 tools, not the whole list.
 
 {{< carousel label="The backend-builder chatflow, step by step" ratio="1380 / 862" >}}
 {{< slide src="shot-1-plan-approve.jpg" title="1. Plan, then pause" alt="Dify preview chat showing the plan and a message asking the user to reply approve" >}}
@@ -226,12 +226,14 @@ One detail worth copying: the database password never reaches the model. A Code 
 ## What we did not test, and the limits
 
 - **The tool-node workflow in steps 1 to 5 has no LLM.** The chatflow in the last section used Claude Sonnet 5.5 agents.
+- **The retest setup differed a little.** It used another SSL port, set Dify's network subnets, swapped one init image and left `agent_backend` and `local_sandbox` off.
+- **Not re-run on 5 December:** the private-IP block row, clicks in the UI and the chatflow.
 - **Session expiry mid-run** was not observed. The shared 7-day token had already expired when we looked.
 - **Setup outside the chat:** the organisation, project, space, MCP switch and tokens came from a provisioning step with the server key. That cannot be done over MCP.
 - **Schema changes need a grant.** `ddl_execute_run` is refused until a provisioning caller grants schema roles, which also cannot be granted over MCP. "Empty database" here means an empty database in a project that was registered first.
 - **No front end was built** by the chatflow. The result is the governed backend: tables, role rules and a custom API.
 - **Closed-restaurant orders return an empty response**, not an error. Add a guard step if you build on this.
-- **A session id is still pasted by hand,** because Dify cannot create one itself.
+- **A separate audit record still means pasting a session id by hand,** because Dify cannot create one itself.
 
 ## Stop
 

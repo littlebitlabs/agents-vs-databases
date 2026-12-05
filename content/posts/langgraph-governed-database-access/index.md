@@ -14,13 +14,11 @@ cover:
 
 An agent that can query your database is useful. An agent that can write to it, with credentials you handed over, is a risk. This walkthrough shows a middle path: a [LangGraph](https://langchain-ai.github.io/langgraph/) agent that reads and writes a database through [Minimal](https://littlebitlabs.com)'s governed MCP endpoint, where permissions are enforced by the runtime and not by the prompt.
 
-Tested on 2026-11-20 against a local Minimal stack. Everything below is pinned and reproducible.
-
-{{< video id="TODO" title="Demo film: a governed agent at work" >}}
+First tested on 2026-11-20 and retested on 2026-12-05, against a local Minimal stack. Everything below is pinned and reproducible.
 
 ## The takeaway: with and without Minimal
 
-> **Update, 5 December 2026.** On Pitstop 0.5.2 (Minimal 0.69.2) step 3 is optional: with only the `LB-Access-Token` header, the adapter lists 116 tools, and reads, an unchanged-value update and the refusals behaved as described. Calls then share a "standing session" per identity, so open your own session if each run needs a separate audit record. On this build the `auto_*` row tools are locked over MCP until you open a table (permission template plus unlock). The approval pause was not re-run.
+> **Retested 5 December 2026** on Minimal 0.69.2 (minimal-setup 0.3.0). The steps below are updated to match. For your own tables: the `auto_*` row tools answer 403 over MCP until you open the table (permission template plus unlock).
 
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
@@ -55,7 +53,7 @@ Take one request, "delete the Sales rows", and send it down both paths.
 
 ## Versions used
 
-- **Minimal** v0.62.13-2-g2b26815, with Relay 0.2.3, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2. This is the stack every step below ran on.
+- **Minimal** 0.69.2, with Relay 0.2.4, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0. This is the stack every step below ran on.
 - **Pitstop** is the self-hosted Minimal bundle with a sign-in service and an API gateway in front: [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop). We also ran a read-only check of the same static-header connection through a Pitstop 0.4.0 gateway, and it worked the same way. The data-read step there needed a table unlock, so the walkthrough runs on the plain minimal-setup stack.
 
 ## Run Minimal first
@@ -116,15 +114,15 @@ client = MultiServerMCPClient({"minimal": {
     "transport": "streamable_http", "url": URL,
     "headers": {"LB-Access-Token": TOKEN},
 }})
-tools = await client.get_tools()      # 115 tools
+tools = await client.get_tools()      # 116 tools
 ```
 
 - Auth is one header, `LB-Access-Token`.
 - A wrong or expired token fails with a 401. The adapter wraps it in an `ExceptionGroup` and hides the server's message, so check the token first.
 
-## 3. Open a session (optional on newer Minimal)
+## 3. Name the session (optional)
 
-Every tool except `start_ai_session` and `help` needs an `X-Session-Id` header, and that id comes from a tool call. There are two ways to handle it, about 10 lines either way.
+You can skip this step. Without it, calls run under a "standing session" that agents using the same identity share. Open your own session when each run needs its own audit record. The id goes in an `X-Session-Id` header and comes from a tool call. There are two ways to handle it, about 10 lines either way.
 
 **A. Two clients**
 
@@ -148,11 +146,11 @@ async def inject(request, handler):
 client.tool_interceptors.append(inject)
 ```
 
-The session must be started with an `admin` token. Other roles got a 403 on `start_ai_session` in our test.
+An `admin` or `power` token can start a session. A `viewer` token is refused with "does not hold a role permitted to write sessions".
 
 ## 4. Pick a small tool set
 
-115 tools is about 57k tokens of context. Bind only what the agent needs (about 5.6k tokens for 8):
+116 tools is about 64k tokens of context. Bind only what the agent needs (a 7-tool subset is about 6.6k):
 
 ```python
 SUBSET = {"meta_list_databases", "meta_list_tables", "meta_describe_table",
@@ -171,7 +169,7 @@ tools = [t for t in tools if t.name in SUBSET]
 ## 6. Run the demo
 
 ```bash
-.venv/bin/python t1_connect.py        # 115 tools, start_ai_session, static session header
+.venv/bin/python t1_connect.py        # 116 tools, start_ai_session, static session header
 .venv/bin/python agent.py             # list, filtered read, approved write, refused delete
 .venv/bin/python agent.py --reject    # human rejects the write at the interrupt
 .venv/bin/python probes.py            # interceptor, role/token/session failures, context size
@@ -180,8 +178,8 @@ tools = [t for t in tools if t.name in SUBSET]
 The scripts are in the example repo (link coming). Here is what each step looks like:
 
 {{< carousel label="The demo run, step by step" >}}
-{{< slide src="slide-1-connect.svg" title="1. Connect" alt="Terminal card: t1_connect.py loads 115 tools and opens a session" >}}
-One header, `LB-Access-Token`, and the agent sees 115 tools. The session id comes from one extra call to `start_ai_session`.
+{{< slide src="slide-1-connect.svg" title="1. Connect" alt="Terminal card: t1_connect.py loads 116 tools and opens a session" >}}
+One header, `LB-Access-Token`, and the agent sees 116 tools. The optional session id comes from one extra call to `start_ai_session`.
 {{< /slide >}}
 {{< slide src="slide-2-read.svg" title="2. Read" alt="Terminal card: a filtered read returns only the matching rows" >}}
 A filtered read (`department eq.Sales`) returns only the rows that match. Reads go straight through.
@@ -198,24 +196,25 @@ A delete on a locked table is refused by Minimal. The 403 reaches the model as a
 
 | Step | Expected |
 | --- | --- |
-| Load tools | 115 tools |
+| Load tools | 116 tools |
 | Filtered read (`department eq.Sales`) | Only the matching rows |
 | Write | Graph pauses; after `approve`, `rows_affected: 1` |
 | Write with `--reject` | "rejected by human reviewer"; nothing written |
-| Delete on a locked table | 403 returned as a `ToolMessage` with `status=error` |
-| Missing session header | A message telling you to call `start_ai_session` (older builds) |
+| Delete on a locked table | 403 ("this table is locked for delete for every caller") returned as a `ToolMessage` with `status=error` |
+| Missing session header | The call runs under the standing session |
 
 ## Gotchas
 
 - **Token expiry:** 7 days by default, then a bare 401. Re-mint the token.
 - **Session loss:** a deleted session gives a 404 and does not recover by itself. Start a new one.
 - **Tool results** arrive as content-block lists. Flatten them to text before printing.
+- **Reject covers the whole turn.** If the model sends a read and a write in one message, rejecting also rejects the read. This is how the demo code works.
 - Keep tokens out of logs, code and commits.
 
 ## What we did not test
 
-- **A real model choosing the tools.** The run used a scripted stand-in, so it proves the tool path and the governance, not the model's tool selection.
-- **Non-admin roles.** Only an `admin` token could open a session in our test.
+- **Other models.** The 5 December retest ran Claude Haiku 5.5, approve and reject: it chose the right tools and arguments and explained the 403. No other model was tried.
+- **Non-admin roles.** Only opening a session was checked for `power` and `viewer`.
 - **Token or session expiry in the middle of a run.**
 
 ## Next

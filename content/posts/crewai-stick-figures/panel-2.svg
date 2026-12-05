@@ -16,10 +16,10 @@
   <polygon points="81,150 99,150 90,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
   <rect x="24" y="92" width="170" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
   <line x1="82" y1="150" x2="98" y2="150" stroke="#fff" stroke-width="4"/>
-  <text x="109.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">One token,</text>
-  <text x="109.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">one session id.</text>
+  <text x="109.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">One token.</text>
+  <text x="109.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Session: optional.</text>
   <rect x="130" y="196" width="130" height="26" rx="7" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/><text x="195.0" y="213.32" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">LB-Access-Token</text>
-  <rect x="130" y="230" width="130" height="26" rx="7" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/><text x="195.0" y="247.32" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">X-Session-Id</text>
+  <rect x="130" y="230" width="130" height="26" rx="7" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/><text x="195.0" y="247.32" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">X-Session-Id?</text>
   <circle cx="400" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
   <line x1="400" y1="225" x2="400" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
   <line x1="400" y1="262" x2="383" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
@@ -37,7 +37,7 @@
   <rect x="295.0" y="92" width="210" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
   <line x1="392" y1="150" x2="408" y2="150" stroke="#fff" stroke-width="4"/>
   <text x="400.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Token checks out.</text>
-  <text x="400.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Session started.</text>
+  <text x="400.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">In you go.</text>
   <path d="M600 208 V288 A42.0 12 0 0 0 684 288 V208" fill="#bfdbfe" stroke="#0f172a" stroke-width="3"/>
   <ellipse cx="642.0" cy="208" rx="42.0" ry="12" fill="#dbeafe" stroke="#0f172a" stroke-width="3"/>
   <path d="M600 240 A42.0 12 0 0 0 684 240" fill="none" stroke="#0f172a" stroke-width="2"/>

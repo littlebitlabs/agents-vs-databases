@@ -27,6 +27,7 @@ def grid_tools(x, y, cols=23, rows=5, picked=7):
         for c in range(cols):
             hot = r == 0 and c < picked
             o.append(f'<rect x="{x+c*15}" y="{y+r*15}" width="12" height="12" rx="2" fill="{"#f59e0b" if hot else "#e2e8f0"}" stroke="{INK}" stroke-width="{1.8 if hot else 1}"/>')
+    o.append(f'<rect x="{x+cols*15}" y="{y+(rows-1)*15}" width="12" height="12" rx="2" fill="#e2e8f0" stroke="{INK}" stroke-width="1"/>')
     return "".join(o)
 
 
@@ -41,19 +42,19 @@ write("panel-1", "\n  ".join([
 
 write("panel-2", "\n  ".join([
     person(90, ra=(40, -8)), crew_label(90, "Analyst"),
-    say(90, ["One token,", "one session id."], 170),
+    say(90, ["One token.", "Session: optional."], 170),
     card(130, 196, 130, 26, "LB-Access-Token", "#fef3c7", size=12),
-    card(130, 230, 130, 26, "X-Session-Id", "#fef3c7", size=12),
+    card(130, 230, 130, 26, "X-Session-Id?", "#fef3c7", size=12),
     person(400, "Minimal", hat="guard", badge=True, la=(-38, 6)),
     clipboard(310, 200),
-    say(400, ["Token checks out.", "Session started."], 210),
+    say(400, ["Token checks out.", "In you go."], 210),
     database(600, GY - 104)]), 2)
 
 write("panel-3", "\n  ".join([
     person(110, "Minimal", hat="guard", badge=True, ra=(34, -30)),
-    say(110, ["115 tools on", "the shelf."], 160),
+    say(110, ["116 tools on", "the shelf."], 160),
     grid_tools(236, 150),
-    card(236, 246, 190, 28, "all 115 ≈ 61k tokens", "#fee2e2", size=12),
+    card(236, 246, 190, 28, "old 115 ≈ 61k tokens", "#fee2e2", size=12),
     card(446, 246, 150, 28, "pick 7 ≈ 5.8k", "#bbf7d0", size=12),
     person(650, la=(-50, -34)), crew_label(650, "Analyst"),
     say(650, ["Seven will do."], 170)]), 3)

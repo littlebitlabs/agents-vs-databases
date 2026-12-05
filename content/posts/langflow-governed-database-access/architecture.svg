@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
   <title id="t">Architecture: Langflow in Docker, Minimal, the database</title>
-  <desc id="d">Langflow runs in a Docker container. Its flows call Minimal on the host through host.docker.internal port 3046, after Langflow's SSRF protection allows that host. Every call carries an access token and a session id. Minimal checks the token, the session and per-table permissions, then reaches the database.</desc>
+  <desc id="d">Langflow runs in a Docker container. Its flows call Minimal on the host through host.docker.internal port 3046, after Langflow's SSRF protection allows that host. Every call carries an access token; a session id is optional. Minimal checks the token, the session and per-table permissions, then reaches the database.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
@@ -21,7 +21,7 @@
   <!-- headers card -->
   <rect x="45" y="206" width="250" height="52" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
   <text x="170" y="228" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">LB-Access-Token (7-day token)</text>
-  <text x="170" y="246" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">X-Session-Id (from start_ai_session)</text>
+  <text x="170" y="246" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">X-Session-Id (optional)</text>
 
   <!-- SSRF gate on the box edge -->
   <rect x="290" y="88" width="120" height="62" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>

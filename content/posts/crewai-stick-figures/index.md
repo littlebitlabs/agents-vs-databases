@@ -13,6 +13,8 @@ This is the short, drawn version of [the full CrewAI walkthrough](../crewai-gove
 
 **The takeaway:** Without Minimal, the crew holds the password and a bad write runs. With Minimal, the crew holds a token, your hook pauses every write, a locked table answers 403 even after a yes, and the reviewer's read-back catches false claims.
 
+*Update, December 2026: newer Minimal needs only the token; the session step in this comic is now optional. The tool list is now 116.*
+
 ## 1. The crew wants the password
 
 ![Panel 1: two stick figures labelled Analyst and Reviewer, each with a small CrewAI mark; the analyst holds a card reading DB password and says they will just take the database password, while a worried figure labelled You asks if each of them gets one.](panel-1.svg)

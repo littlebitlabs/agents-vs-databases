@@ -18,6 +18,8 @@ Tested on 2026-11-20 against a local Minimal stack. Everything below is pinned. 
 
 ## The takeaway: with and without Minimal
 
+> **Update, 5 December 2026.** On Pitstop 0.5.2 (Minimal 0.69.2) step 3 is optional: `mcps=` works with only the `LB-Access-Token` header. Calls then share a "standing session" per identity, so open your own session if each run needs a separate audit record. The tool list is now 116. On this build the `auto_*` row tools are locked over MCP until you open a table. With `MCPServerAdapter`, pass `query={}` to `auto_read_rows` when you have no filter: leaving it out sends `null`, which is refused. The approval hook was not re-run.
+
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
 | **What the crew holds** | The database credential | A Minimal access token (7 days by default) |
@@ -106,7 +108,7 @@ mcp = MCPServerHTTP(
 agent = Agent(role="Analyst", goal="...", backstory="...", llm=..., mcps=[mcp])
 ```
 
-- Auth is static headers only, so the session id must exist before you build the config (next step).
+- Auth is static headers only, so the session id must exist before you build the config (next step; older builds).
 - Pass the `MCPServerHTTP` object. A bare URL string (`mcps=["https://..."]`) is looked up as a CrewAI platform integration and fails with "Config not found"; it also cannot carry headers.
 
 **B. `MCPServerAdapter` (crewai-tools)**
@@ -207,13 +209,14 @@ A delete on a locked table is refused by Minimal: `403 Forbidden ... insufficien
 | Delete (locked verb) | `the API answered 403 Forbidden ... insufficient permissions` as a tool failure |
 | Wrong token | `MCPAuthenticationError: ... HTTP 401 ... check the credentials sent in the server's headers` |
 | Bogus session | `recording this call failed ... session not found` |
-| No session header | `this call carries no X-Session-Id header. Initiate a session first ...` |
+| No session header | `this call carries no X-Session-Id header. Initiate a session first ...` (older builds) |
 
 ## Gotchas
 
 - **Insert needs an explicit `id`** even on a serial column (`417 missing required fields: [id]`). The error comes back as text and a scripted or weak model may still claim success: verify with a read. That is what the reviewer is for.
 - **A bad token through the adapter** is slow and opaque: it waits 30 seconds and says "Couldn't connect to the MCP server after 30 seconds"; the 401 only shows in a thread traceback. The native `mcps=` path fails fast with a clear 401 message.
 - **`MCPServerAdapter` must stay in its `with` block** while the tools are used.
+- **Adapter and `query`:** pass `query={}`; an omitted argument is sent as `null` and refused.
 - Pydantic warnings about tool fields named `schema` or `register` shadowing `BaseModel` are harmless.
 - **Token expiry:** 7 days by default, then a bare 401. Re-mint the token, and keep it out of code, logs and commits.
 

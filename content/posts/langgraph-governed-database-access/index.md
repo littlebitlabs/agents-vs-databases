@@ -20,6 +20,8 @@ Tested on 2026-11-20 against a local Minimal stack. Everything below is pinned a
 
 ## The takeaway: with and without Minimal
 
+> **Update, 5 December 2026.** On Pitstop 0.5.2 (Minimal 0.69.2) step 3 is optional: with only the `LB-Access-Token` header, the adapter lists 116 tools, and reads, an unchanged-value update and the refusals behaved as described. Calls then share a "standing session" per identity, so open your own session if each run needs a separate audit record. On this build the `auto_*` row tools are locked over MCP until you open a table (permission template plus unlock). The approval pause was not re-run.
+
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
 | **What the agent holds** | The database credential | A Minimal access token (7 days by default) |
@@ -120,7 +122,7 @@ tools = await client.get_tools()      # 115 tools
 - Auth is one header, `LB-Access-Token`.
 - A wrong or expired token fails with a 401. The adapter wraps it in an `ExceptionGroup` and hides the server's message, so check the token first.
 
-## 3. Open a session (the one extra step)
+## 3. Open a session (optional on newer Minimal)
 
 Every tool except `start_ai_session` and `help` needs an `X-Session-Id` header, and that id comes from a tool call. There are two ways to handle it, about 10 lines either way.
 
@@ -201,7 +203,7 @@ A delete on a locked table is refused by Minimal. The 403 reaches the model as a
 | Write | Graph pauses; after `approve`, `rows_affected: 1` |
 | Write with `--reject` | "rejected by human reviewer"; nothing written |
 | Delete on a locked table | 403 returned as a `ToolMessage` with `status=error` |
-| Missing session header | A message telling you to call `start_ai_session` |
+| Missing session header | A message telling you to call `start_ai_session` (older builds) |
 
 ## Gotchas
 

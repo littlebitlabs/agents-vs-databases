@@ -8,7 +8,7 @@
   <text x="36" y="126" fill="#fca5a5">SSRF Protection: Hostname host.docker.internal</text>
   <text x="36" y="150" fill="#fca5a5">resolves to blocked IP address(es)</text>
   <text x="36" y="196" fill="#e2e8f0">fix: LANGFLOW_SSRF_ALLOWED_HOSTS=host.docker.internal</text>
-  <text x="36" y="242" fill="#94a3b8">headers: LB-Access-Token, X-Session-Id</text>
-  <text x="36" y="276" fill="#86efac" font-weight="700">115 tools listed</text>
+  <text x="36" y="242" fill="#94a3b8">headers: LB-Access-Token (X-Session-Id optional)</text>
+  <text x="36" y="276" fill="#86efac" font-weight="700">116 tools listed</text>
   <text x="620" y="344" text-anchor="end" fill="#64748b" font-size="11">illustration of the expected output</text>
 </svg>

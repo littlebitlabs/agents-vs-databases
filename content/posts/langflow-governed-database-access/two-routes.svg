@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 470" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
   <title id="t">Two routes from Langflow to Minimal</title>
-  <desc id="d">Route A, the built-in MCP Tools node, needs a session id pasted in by hand and fails on array arguments. Route B, a custom component of about 110 lines, opens the session itself, retries once when the session is lost, passes array arguments and hands a 7-tool subset to an Agent node. Both routes end at Minimal, where a delete on a locked table is refused with a 403 either way.</desc>
+  <desc id="d">Route A, the built-in MCP Tools node, takes an optional session id pasted in by hand and fails on array arguments. Route B, a custom component of about 110 lines, opens the session itself, retries once when the session is lost, passes array arguments and hands a 7-tool subset to an Agent node. Both routes end at Minimal, where a delete on a locked table is refused with a 403 either way.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
@@ -16,10 +16,10 @@
   <text x="117" y="83" text-anchor="middle" fill="#0f172a" font-size="12">LB-Access-Token</text>
   <rect x="205" y="66" width="130" height="26" rx="13" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
   <text x="270" y="83" text-anchor="middle" fill="#0f172a" font-size="12">X-Session-Id</text>
-  <text x="345" y="83" fill="#334155" font-size="12">pasted in by hand</text>
+  <text x="345" y="83" fill="#334155" font-size="12">optional, pasted by hand</text>
 
-  <text x="40" y="122" fill="#334155" font-size="13">• 115 tools in the dropdown; reads and filters work</text>
-  <text x="40" y="146" fill="#334155" font-size="13">• the session id must be made outside Langflow</text>
+  <text x="40" y="122" fill="#334155" font-size="13">• 116 tools in the dropdown; reads and filters work</text>
+  <text x="40" y="146" fill="#334155" font-size="13">• own session only if you paste an id in</text>
 
   <rect x="40" y="164" width="420" height="34" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
   <text x="250" y="186" text-anchor="middle" fill="#7f1d1d" font-size="13" font-weight="700">array write: "Parameter 'rows' expects array, received dict"</text>
@@ -37,7 +37,7 @@
   <text x="165" y="398" text-anchor="middle" fill="#14532d" font-size="13" font-weight="700">array write: rows_affected: 1</text>
 
   <rect x="302" y="376" width="258" height="34" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
-  <text x="431" y="397" text-anchor="middle" fill="#312e81" font-size="12" font-weight="600">7-tool subset to an Agent: ~4.9k tokens</text>
+  <text x="431" y="397" text-anchor="middle" fill="#312e81" font-size="12" font-weight="600">7-tool subset to an Agent: ~5.6k tokens</text>
 
   <!-- shared right column -->
   <path d="M580 120 C640 120 640 190 660 206" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>

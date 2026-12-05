@@ -22,7 +22,7 @@ def adk_label(cx, extra="ADK agent"):
 
 
 def tool_grid(x, y, cols=23, rows=5, reads=4, writes=3):
-    """115 small squares; the first 4 are the read tools, the next 3 the write tools."""
+    """116 small squares; the first 4 are the read tools, the next 3 the write tools."""
     o = []
     for r in range(rows):
         for c in range(cols):
@@ -33,6 +33,7 @@ def tool_grid(x, y, cols=23, rows=5, reads=4, writes=3):
             elif r == 0 and c < reads + writes:
                 fill, sw = "#fcd34d", 1.8
             o.append(f'<rect x="{x+c*15}" y="{y+r*15}" width="12" height="12" rx="2" fill="{fill}" stroke="{INK}" stroke-width="{sw}"/>')
+    o.append(f'<rect x="{x+cols*15}" y="{y+(rows-1)*15}" width="12" height="12" rx="2" fill="#e2e8f0" stroke="{INK}" stroke-width="1"/>')
     return "".join(o)
 
 
@@ -59,11 +60,11 @@ write("panel-2", "\n  ".join([
 # 3 ---------------------------------------------------------------- seven of 115 tools
 write("panel-3", "\n  ".join([
     person(100, "Minimal", hat="guard", badge=True, la=(-24, 26), ra=(34, -30)),
-    say(100, ["115 tools", "on the shelf."], 150),
+    say(100, ["116 tools", "on the shelf."], 150),
     tool_grid(236, 140),
     card(236, 236, 170, 28, "4 read tools", "#bbf7d0", size=12),
     card(418, 236, 190, 28, "3 write tools: ask first", "#fde68a", size=12),
-    t(420, 284, "7 tools is about 5.6k tokens, not 58k", 13),
+    t(420, 284, "7 tools is about 6.6k tokens, not 65k", 13),
     person(660, la=(-30, -34), ra=(14, 26), antenna=True),
     say(660, ["Just", "these 7."], 110)]), 3)
 

@@ -7,6 +7,6 @@
     <text x="36" y="128" fill="#94a3b8">$ .venv/bin/python t1_adapter.py</text>
   <text x="36" y="178" fill="#e2e8f0">bootstrap tool: ['start_ai_session']</text>
   <text x="36" y="208" fill="#e2e8f0">session id minted with one plain call</text>
-  <text x="36" y="238" fill="#86efac" font-weight="700">all tools: 115&#160;&#160;&#8594;&#160;&#160;subset: 7</text>
+  <text x="36" y="238" fill="#86efac" font-weight="700">all tools: 116&#160;&#160;&#8594;&#160;&#160;subset: 7</text>
   <text x="620" y="344" text-anchor="end" fill="#64748b" font-size="11">illustration of the expected output</text>
 </svg>

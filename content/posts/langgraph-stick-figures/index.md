@@ -13,7 +13,7 @@ This is the short, drawn version of [the full LangGraph walkthrough](../langgrap
 
 **The takeaway:** Without Minimal, the agent holds the database keys and only the prompt stands in the way of a bad delete. With Minimal, it holds a token, and the table's rules say no.
 
-*Update, December 2026: on newer Minimal, opening a session is optional.*
+*Updated 5 December 2026 for Minimal 0.69.2.*
 
 ## 1. The agent has all the keys
 
@@ -53,8 +53,8 @@ With `ToolNode(handle_tool_errors=True)`, the 403 reaches the model as a readabl
 
 ## What the comic leaves out
 
-- **Versions:** Minimal v0.62.13-2-g2b26815 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2) and langgraph 1.2.24. The full post has [the commands to run Minimal](../langgraph-governed-database-access/#run-minimal-first).
-- **No real model yet:** the run used a scripted stand-in model, so it proves the tool path and the governance, not a model's tool choice.
-- **Admin only:** in our test, only an `admin` token could open a session.
+- **Versions:** Minimal 0.69.2 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0) and langgraph 1.2.24. The full post has [the commands to run Minimal](../langgraph-governed-database-access/#run-minimal-first).
+- **One real model:** Claude Haiku 5.5 ran the approve and reject paths on 5 December and chose the right tools. No other model was tried.
+- **Sessions are optional:** without one, calls share a "standing session". `admin` and `power` tokens can open one; `viewer` cannot.
 
 Ready for the real thing? [Read the full walkthrough.](../langgraph-governed-database-access/)

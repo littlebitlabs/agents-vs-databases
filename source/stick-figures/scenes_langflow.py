@@ -34,6 +34,7 @@ def grid_tools(x, y, cols=23, rows=5, picked=7):
         for c in range(cols):
             hot = r == 0 and c < picked
             o.append(f'<rect x="{x+c*15}" y="{y+r*15}" width="12" height="12" rx="2" fill="{"#f59e0b" if hot else "#e2e8f0"}" stroke="{INK}" stroke-width="{1.8 if hot else 1}"/>')
+    o.append(f'<rect x="{x+cols*15}" y="{y+(rows-1)*15}" width="12" height="12" rx="2" fill="#e2e8f0" stroke="{INK}" stroke-width="1"/>')
     return "".join(o)
 
 
@@ -63,14 +64,14 @@ write("panel-2", "\n  ".join([
 write("panel-3", "\n  ".join([
     BOX,
     person(70, la=(-24, 26), ra=(36, -4)), lf_label(70),
-    say(70, ["On the list now.", "Two headers."], 176),
+    say(70, ["On the list now.", "My token."], 176),
     card(104, 188, 124, 26, "LB-Access-Token", "#fef3c7", size=12),
-    card(104, 224, 124, 26, "X-Session-Id", "#fef3c7", size=12),
-    t(166, 270, "id made elsewhere", 12),
+    card(104, 224, 124, 26, "X-Session-Id?", "#fef3c7", size=12),
+    t(166, 270, "session: optional", 12),
     person(310, "SSRF guard", la=(-30, -6), mood="smile", specs=True),
     clipboard(262, 200),
     person(520, "Minimal", hat="guard", badge=True),
-    say(520, ["In you go.", "115 tools."], 170),
+    say(520, ["In you go.", "116 tools."], 170),
     database(616, GY - 104, w=84)]), 3)
 
 # 4. The built-in node squashes arrays
@@ -87,11 +88,11 @@ write("panel-4", "\n  ".join([
 # 5. The custom component fixes the session and the arrays
 write("panel-5", "\n  ".join([
     person(110, "custom component", hat="hard", la=(-24, 26), ra=(34, -30)),
-    say(110, ["110 lines. I open the", "session myself. Retry once."], 280),
-    grid_tools(300, 158),
-    card(300, 246, 170, 28, "all 115 = 61k tokens", "#fee2e2", size=12),
-    card(484, 246, 150, 28, "pick 7 = 4.9k", "#bbf7d0", size=12),
-    person(660, "Agent", antenna=True, la=(-50, -34), ra=(24, 26)),
+    say(110, ["110 lines. I send", "arrays as arrays."], 280),
+    grid_tools(270, 158),
+    card(270, 246, 170, 28, "all 116 = 68k tokens", "#fee2e2", size=12),
+    card(456, 246, 150, 28, "pick 7 = 5.6k", "#bbf7d0", size=12),
+    person(660, "Agent", antenna=True, la=(-24, 26), ra=(24, 26)),
     say(660, ["Seven's plenty."], 170)]), 5)
 
 # 6. A refusal fails the node, with the reason

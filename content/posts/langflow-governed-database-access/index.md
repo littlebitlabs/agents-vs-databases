@@ -18,6 +18,10 @@ Tested on 2026-11-20 with Langflow 1.13.3 (Docker) against a local Minimal stack
 
 ## The takeaway: with and without Minimal
 
+> **Update, 5 December 2026.** On Pitstop 0.5.2 (Minimal 0.69.2) the built-in MCP Tools component in Langflow 1.13.3 works with only the `LB-Access-Token` header, so no hand-made session id is needed. Calls then share a "standing session" per identity, so use your own session if each flow needs a separate audit record. Array arguments such as `rows` still fail in the built-in component. The custom component's read and locked-table refusal still behave. The `auto_*` row tools are locked over MCP until you open a table.
+>
+> No model or agent node was run, and the UI screens were not tried.
+
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
 | **What the flow holds** | The database credential, sitting in a node | A Minimal access token (7 days by default) |
@@ -171,7 +175,7 @@ A delete on a locked table **fails the node** with Minimal's 403 message, on bot
 | `auto_read_rows` with a filter | Only the matching rows |
 | `auto_insert_rows` | Route B: `{"rows_affected": 1}`. Route A: fails, see gotchas |
 | `auto_delete_rows` on a locked table | Node **fails** with `MCP tool 'auto_delete_rows' failed: … 403 … insufficient permissions` |
-| Missing `X-Session-Id` (route A) | Node fails with "Initiate a session first -- call the start_ai_session tool" |
+| Missing `X-Session-Id` (route A, older builds) | Node fails with "Initiate a session first -- call the start_ai_session tool" |
 | Wrong token | Tool listing fails with `rejected the request with HTTP 401: the configured credential was refused` |
 
 ## Gotchas

@@ -13,6 +13,8 @@ This is the short, drawn version of [the full Dify walkthrough](../dify-governed
 
 **The takeaway:** Without Minimal, the password sits in the app and a bad delete runs. With Minimal, the app holds a token, a locked table answers 403, and one check in the workflow catches it.
 
+*Update, December 2026: newer Minimal needs only the token; the pasted session id in this comic is no longer required. The tool list is now 116.*
+
 {{< video id="Ae6SVb6ey_s" title="Demo film: describe an app, get a governed backend" >}}
 
 ## 1. Dify wants the password

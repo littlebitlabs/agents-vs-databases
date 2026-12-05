@@ -13,6 +13,8 @@ This is the short, drawn version of [the full LangGraph walkthrough](../langgrap
 
 **The takeaway:** Without Minimal, the agent holds the database keys and only the prompt stands in the way of a bad delete. With Minimal, it holds a token, and the table's rules say no.
 
+*Update, December 2026: on newer Minimal, opening a session is optional.*
+
 ## 1. The agent has all the keys
 
 ![Panel 1: a stick-figure agent holds a ring of keys and says it can do anything, while a worried stick figure labelled You looks on, next to a database.](panel-1.svg)

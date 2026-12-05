@@ -20,6 +20,10 @@ Tested on 2026-11-20 with Dify Community Edition 1.20.0 against a local Minimal 
 
 ## The takeaway: with and without Minimal
 
+> **Update, 5 December 2026.** On Pitstop 0.5.2 (Minimal 0.69.2) Dify 1.20.0 works with only the `LB-Access-Token` header, so you no longer paste a session id. Calls then share a "standing session" per identity, so keep your own session id if each app needs a separate audit record. The tool list is now 116. The `auto_*` row tools are locked over MCP until you open a table. Refusals still show as successful nodes. Pass `query` filters as a JSON string: given as an object, the filter was silently ignored and a read returned the wrong row. An update sent that way was refused by Minimal as a blanket update.
+>
+> What was run: tool nodes in a workflow imported from DSL. The UI editor was not tried, LLM and agent nodes were not run (so the chatflow in the last section was not re-run), array writes were not tested, and the filter behaviour was not checked on the older build.
+
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
 | **What the app holds** | The database credential | A Minimal token and a session id |
@@ -178,14 +182,14 @@ Here is what Dify shows for each failure:
 | Case | Dify shows |
 | --- | --- |
 | Wrong or expired token | A misleading "Failed to discover OAuth metadata"; the node fails |
-| Missing or wrong session id | Node "succeeded", error only in the text output |
+| Missing (older builds) or wrong session id | Node "succeeded", error only in the text output |
 | Permission refusal (403) | Node "succeeded", 403 text in the output |
 | Private IP blocked | "Failed to connect ... 403 Forbidden" |
 
 ## Gotchas
 
 - **Misleading 401:** an expired token shows "Failed to discover OAuth metadata". Re-mint the token and edit the server headers.
-- **Wrong or missing session id:** the node "succeeds" with an error message in the text. Re-create the session and update the header.
+- **Wrong session id, or a missing one on older builds:** the node "succeeds" with an error message in the text. Re-create the session and update the header.
 - **A 403 from the SSRF proxy** means the allowlist line is missing.
 - **Token lifetime:** 7 days by default, then every app using the server breaks.
 - **Tool count:** 115 tools is about 59k tokens. Give an agent a small, hand-picked set (about 3.6k tokens for six).

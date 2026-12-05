@@ -13,6 +13,8 @@ This is the short, drawn version of [the full Langflow walkthrough](../langflow-
 
 **The takeaway:** In a visual builder the flow is the app, and anyone can wire a node to the database. With Minimal the node holds a token instead of the password, and a delete on a locked table fails the node with a readable 403.
 
+*Update, December 2026: newer Minimal needs only the token; the pasted session id in this comic is no longer required.*
+
 ## 1. The flow is the app
 
 ![Panel 1: a stick figure labelled flow editor, with a Langflow mark, holds a card reading DB password and says it wired a new node to the database, while a worried stick figure asks if anyone can drag that.](panel-1.svg)

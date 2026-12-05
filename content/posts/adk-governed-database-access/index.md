@@ -22,6 +22,8 @@ The ADK prototype ran on 2026-11-20 and the Rosterly demo was recorded on 2026-1
 
 ## The takeaway: with and without Minimal
 
+> **Update, 5 December 2026.** On Pitstop 0.5.2 (Minimal 0.69.2) step 4 is optional. With only the `LB-Access-Token` header, calls run under your "standing session". That session is shared by agents using the same identity, so keep `header_provider` if each conversation needs its own audit record. The tool list is now 116 tools (about 65k tokens; the seven used here about 6.6k). A call with no session header is no longer refused. A bad token still fails silently in ADK.
+
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
 | **What the agent holds** | The database credential | A Minimal access token (7 days by default) |
@@ -130,7 +132,7 @@ tools = await toolset.get_tools()      # 115 tools
 - Auth is one static header, `LB-Access-Token`. Listing tools needs no session.
 - A wrong or expired token does not raise to your code. See the gotchas.
 
-## 4. Open a session (the one extra step)
+## 4. Open a session (optional on newer Minimal)
 
 Every tool except `start_ai_session` and `help` needs an `X-Session-Id` header, and the id comes from a tool call. ADK has a hook for exactly this: `header_provider`, called for every MCP request. Start one session on first use and cache it:
 
@@ -236,7 +238,7 @@ The delete verb is locked, so Minimal answers `403 Forbidden` even though the hu
 | Insert | Pause with `APPROVAL REQUIRED`; after approval, `{"rows_affected": 1}` |
 | Insert, human answers N | `This tool call is rejected.`; nothing written (seen in the earlier prototype run with a scripted model, not in the film) |
 | Delete after the human says yes | `403 Forbidden`, "insufficient permissions for this operation on this table", `isError: True`; the model explains |
-| No session header | Text telling you to call `start_ai_session` |
+| No session header | Text telling you to call `start_ai_session` (older builds; newer builds run the call under the standing session) |
 
 ## Gotchas
 
@@ -258,7 +260,7 @@ The delete verb is locked, so Minimal answers `403 Forbidden` even though the hu
 - **Non-admin roles.** Only an `admin` token was used.
 - **Token or session expiry in the middle of a run.**
 - **`adk web`.** The dev UI is untested, and we do not know whether it renders the confirmation step.
-- **Pitstop gateway.** Through a Pitstop gateway the connection and the tool list worked, but every table read returned a 403 for the `admin` role. We think the MCP token's role is not mapped to the workspace permissions there, but we have not confirmed it.
+- **Pitstop gateway.** Through a Pitstop gateway the connection and tool list worked, but table reads returned a 403. That is intended: the row tools (`auto_*`) are locked over MCP on every table at install. Once a table is opened (a permission template plus an unlock), reads and approved writes work (rechecked 5 December 2026).
 - **Go ADK.** A Go version (ADK v1.10.0) passed the same read, approve and refuse tests with a scripted model, not a real one. It has no `header_provider`, so headers go through a custom HTTP transport. It is not covered here.
 - **Setup outside the agent.** The organisation, project, space, token and lock settings came from a one-time setup with the server key. The agent cannot do that over MCP.
 

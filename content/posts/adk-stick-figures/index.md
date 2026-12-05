@@ -15,7 +15,7 @@ Our example is Rosterly, a staffing copilot for a small cafe group.
 
 **The takeaway:** Without Minimal, a human's yes is the last gate. With Minimal, even an approved delete is refused when the table is locked.
 
-*Update, December 2026: newer Minimal no longer requires the session id; it is still useful for a separate audit record. The tool list is now 116.*
+*Update, December 2026: newer Minimal no longer requires the session id; it is still useful for a separate audit record. The tool list is now 116. A real model (Claude Haiku 5.5) also ran one turn on it, with a session id; see [what it covered and its limits](../adk-governed-database-access/#the-takeaway-with-and-without-minimal).*
 
 {{< video id="EHL7Efy3uCM" title="Demo film: an agent that must ask first" >}}
 

@@ -23,6 +23,10 @@ The ADK prototype ran on 2026-11-20 and the Rosterly demo was recorded on 2026-1
 ## The takeaway: with and without Minimal
 
 > **Update, 5 December 2026.** On Pitstop 0.5.2 (Minimal 0.69.2) step 4 is optional. With only the `LB-Access-Token` header, calls run under your "standing session". That session is shared by agents using the same identity, so keep `header_provider` if each conversation needs its own audit record. The tool list is now 116 tools (about 65k tokens; the seven used here about 6.6k). A call with no session header is no longer refused. A bad token still fails silently in ADK.
+>
+> **With a real model, same day.** Claude Haiku 5.5 through LiteLLM ran one turn on Minimal Core 0.69.2, with the seven tools and a session passed by `header_provider`. Reading a locked table returned a 403, and the model reported it without trying to change the lock. It read one row from an opened table. An update that wrote back the same value paused for approval, was approved and affected 1 row, which was identical afterwards.
+>
+> Limits of that turn: the prompt gave the update format and the filter, so we did not test the model choosing those arguments unaided. The script gave the approval, and approves only that exact update. Rejecting at the gate was not re-run with a real model, the token-only path was not run with a model, and non-admin roles were not tested. A first try failed because our own prompt hardcoded a schema name: our script's fault, not Minimal's.
 
 | | Without Minimal | With Minimal |
 | --- | --- | --- |

@@ -11,6 +11,8 @@ ShowToc: false
 
 This is the short, drawn version of [the full Dify analytics walkthrough](../dify-forkful-insights/). Eight panels, no code. The full post has the setup, the SQL, the screenshots and the limits.
 
+*Updated 5 December 2026 for Minimal 0.69.2.*
+
 **The takeaway:** Without Minimal, the agent could read raw rows, emails included. With Minimal, raw reads are locked and the agent can only call seven read-only queries.
 
 {{< video id="Ru__whPK1nE" title="Demo film: ask your product data why revenue is sliding" >}}
@@ -65,7 +67,8 @@ The agent can call read-only APIs and answer with numbers. It cannot read raw ro
 
 ## What the comic leaves out
 
-- **Versions:** Dify Community Edition 1.20.0, Claude Sonnet 5.5, and the Minimal stack pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2 (v0.62.13-2-g2b26815). The Minimal build behind the recorded run was not confirmed. The full post has [the commands to run Minimal](../dify-forkful-insights/#run-minimal-first) and its limits.
+- **Run again on 0.69.2:** the email read and the delete were still refused with a 403, now with a message naming the lock. The film and panels were not redone.
+- **Versions for the recording:** Dify Community Edition 1.20.0, Claude Sonnet 5.5, and the Minimal stack pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2 (v0.62.13-2-g2b26815). The Minimal build behind the recorded run was not confirmed. The full post has [the commands to run Minimal](../dify-forkful-insights/#run-minimal-first) and its limits.
 - **Synthetic data:** the events are made up, and the 2.5.1 fault was planted on purpose.
 - **A test setup:** the agent was given the raw read and delete tools, and told to try them, so the refusals show on screen. The agent's token was an admin-level one, and it was still refused.
 - **One run:** the answers come from one recorded run. The numbers in them are the model's and were not re-checked.

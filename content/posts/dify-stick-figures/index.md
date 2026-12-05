@@ -67,7 +67,7 @@ We also ran a Dify chatflow that plans a backend, pauses until you reply `approv
 
 ## What the comic leaves out
 
-- **Versions:** Dify Community Edition 1.20.0 and Minimal 0.69.2 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0) for panels 1 to 7. Panel 8's chatflow ran on v0.62.13-2-g2b26815 and was not re-run. The full post has [the commands to run Minimal](../dify-governed-database-access/#run-minimal-first).
+- **Versions:** Dify Community Edition 1.20.0 and Minimal 0.69.2 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0) for panels 1 to 7. Panel 8's chatflow was run again on 0.69.2: it needed one change to its Govern prompt (unlock table read on the public tables), then the customer checks passed. The full post has [the commands to run Minimal](../dify-governed-database-access/#run-minimal-first).
 - **No LLM in the basic workflow:** panels 1 to 7 use tool nodes only. Panel 8 used Claude Sonnet 5.5 agents.
 - **Setup outside the chat:** the organisation, project, space and tokens came from a provisioning step that cannot be done over MCP.
 

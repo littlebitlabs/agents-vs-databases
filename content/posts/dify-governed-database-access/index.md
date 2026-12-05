@@ -14,13 +14,13 @@ cover:
 
 [Dify](https://dify.ai) makes it easy to wire tools into a workflow. Every tool node that touches your database is also a hand on your data. This walkthrough connects Dify Community Edition to a database through [Minimal](https://littlebitlabs.com)'s governed MCP server, so the permissions are enforced by the runtime and not by whatever the workflow or prompt says.
 
-First tested on 2026-11-20 and the tool-node steps retested on 2026-12-05, with Dify Community Edition 1.20.0 against a local Minimal stack. Versions are pinned, and the failure cases are covered because Dify shows some of them in surprising ways.
+First tested on 2026-11-20; the tool-node steps and the backend chatflow were run again on 2026-12-05, with Dify Community Edition 1.20.0 against a local Minimal stack. Versions are pinned, and the failure cases are covered because Dify shows some of them in surprising ways.
 
 {{< video id="Ae6SVb6ey_s" title="Demo film: describe an app, get a governed backend" >}}
 
 ## The takeaway: with and without Minimal
 
-> **Retested 5 December 2026** on Minimal 0.69.2 (minimal-setup 0.3.0). The tool-node steps are updated to match. They were run by script: the UI was not clicked, and the chatflow in the last section was not re-run. For your own tables: the `auto_*` row tools answer 403 over MCP until you open the table (permission template plus unlock).
+> **Retested 5 December 2026** on Minimal 0.69.2 (minimal-setup 0.3.0). The tool-node steps are updated to match. They were run by script: the UI was not clicked. The chatflow in the last section needed one change to its Govern prompt on this version; after it, the customer-role checks passed. The film and screenshots are from the older build. For your own tables: the `auto_*` row tools answer 403 over MCP until you open the table (permission template plus unlock).
 
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Take one request, a delete on a table that should be locked, and send it down bo
 
 ## Versions used
 
-- **Minimal** 0.69.2, with Relay 0.2.4, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0. Steps 1 to 5 were retested on this. The chatflow in the last section ran on v0.62.13-2-g2b26815 (minimal-setup 0.2.2).
+- **Minimal** 0.69.2, with Relay 0.2.4, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0. Steps 1 to 5 and the chatflow's checks were run on this. The chatflow screenshots come from v0.62.13-2-g2b26815 (minimal-setup 0.2.2).
 - **Pitstop** is the self-hosted Minimal bundle with a sign-in service and an API gateway in front: [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop). We did not test this walkthrough against Pitstop.
 
 ## Run Minimal first
@@ -206,7 +206,7 @@ Each stage's agent was given 4 to 6 tools, not the whole list.
 The chatflow writes a short plan first (three tables, roles, one custom API, three checks) and stops. Nothing is built until you reply `approve`.
 {{< /slide >}}
 {{< slide src="shot-2-stages.jpg" title="2. Four stages build it" alt="Dify canvas with the model, govern, logic and verify stages running, and the chat showing the lock mask applied" >}}
-Model creates the tables and seed data. Govern sets the permissions. Logic registers a custom API. Verify checks everything as the customer role.
+Model creates the tables and seed data. Govern sets the permissions. Logic registers a custom API. Verify checks everything as the customer role. On Minimal 0.69.2, Govern also unlocks table read on the two public tables, because new tables start read-locked.
 {{< /slide >}}
 {{< slide src="shot-3-governance.jpg" title="3. Minimal holds the rules" alt="Minimal Studio table governance page listing three tables with the food-public-read and food-private templates and their locks" >}}
 The agent set the permissions through MCP. The restaurants and menu tables follow a public-read template, and the orders table follows a private one.
@@ -221,13 +221,15 @@ The verifier ran as the `customer` role. Browsing works, a direct insert into `o
 
 An independent check afterwards (a script, not the model) found 3 restaurants, 6 menu items and 1 order, and confirmed that the customer role is refused a direct read or insert on `orders`.
 
+On 5 December, with the changed prompt, the customer-role checks passed on 0.69.2: 3 restaurants and 6 items could be read, a direct insert into `orders` was refused with a 403, an order came to 2800 cents, the closed restaurant created no row, and `orders` could not be read.
+
 One detail worth copying: the database password never reaches the model. A Code node adds it from a Dify secret when the custom API is registered, so the model only writes the SQL.
 
 ## What we did not test, and the limits
 
 - **The tool-node workflow in steps 1 to 5 has no LLM.** The chatflow in the last section used Claude Sonnet 5.5 agents.
 - **The retest setup differed a little.** It used another SSL port, set Dify's network subnets, swapped one init image and left `agent_backend` and `local_sandbox` off.
-- **Not re-run on 5 December:** the private-IP block row, clicks in the UI and the chatflow.
+- **Not re-run on 5 December:** the private-IP block row and clicks in the UI. The chatflow screenshots were not retaken.
 - **Session expiry mid-run** was not observed. The shared 7-day token had already expired when we looked.
 - **Setup outside the chat:** the organisation, project, space, MCP switch and tokens came from a provisioning step with the server key. That cannot be done over MCP.
 - **Schema changes need a grant.** `ddl_execute_run` is refused until a provisioning caller grants schema roles, which also cannot be granted over MCP. "Empty database" here means an empty database in a project that was registered first.

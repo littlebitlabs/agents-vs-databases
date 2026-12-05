@@ -24,6 +24,8 @@ This walkthrough builds **Forkful Insights**, a [Dify](https://dify.ai) chatflow
 
 ## The takeaway: with and without Minimal
 
+> **Run again 5 December 2026** on Minimal 0.69.2: all five test questions behaved, and the email read and the delete were refused with a 403. The refusals now say "this table is locked for read for agents" and "locked for delete for every caller". The film and screenshots are from the older build, show the older message and were not re-recorded.
+
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
 | **The raw table (emails, IPs)** | The agent can read it, if the credential allows | Raw reads are locked: the agent gets a 403 |
@@ -62,14 +64,14 @@ The agent gets five Minimal tools. Two of them are useful. Three are there on pu
 
 - **Dify** Community Edition 1.20.0, with the `langgenius/agent` strategy plugin 0.0.51.
 - **Model:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), for the Dify agent and for the chat in Minimal Studio.
-- **Minimal** v0.62.13-2-g2b26815, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2. See the limits below: the Studio screens in our recordings show a different number in their footer, and we did not record which build served this run.
+- **Minimal** 0.69.2 for the 5 December run. The film and screenshots: v0.62.13-2-g2b26815, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2. See the limits below: the Studio screens in our recordings show a different number in their footer, and we did not record which build served this run.
 - **ClickHouse Cloud:** the service version was not recorded.
 - **Pitstop** is the self-hosted Minimal bundle with a sign-in service and an API gateway in front: [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop). We did not test this walkthrough against Pitstop.
 - The chatflow and film were committed on 2026-11-22.
 
 ## Run Minimal first
 
-You need a running Minimal stack with MCP on. The commands are in [the LangGraph post](../langgraph-governed-database-access/#run-minimal-first). Run Dify as in [steps 1 to 3 of the first Dify post](../dify-governed-database-access/#1-run-dify-pinned): pinned Dify, the SSRF allowlist line, and the MCP server with its two headers.
+You need a running Minimal stack with MCP on. The commands are in [the LangGraph post](../langgraph-governed-database-access/#run-minimal-first). Run Dify as in [steps 1 to 3 of the first Dify post](../dify-governed-database-access/#1-run-dify-pinned): pinned Dify, the SSRF allowlist line, and the MCP server with its headers (the session id is optional on newer Minimal).
 
 ## 1. Put ClickHouse behind Minimal
 
@@ -96,6 +98,8 @@ Then register the ClickHouse database on a Minimal project. We did this in Minim
 - Raw reads through MCP then use `type: "ch"` (Postgres uses `"pg"`).
 
 You also need a space with MCP switched on, an MCP token, a session id and a feature to hang the Custom APIs on. In our run a provisioning script made them with the server key, the same limit as in the first post. Their tokens last one day. Treat the token and session id as secrets.
+
+On Minimal 0.69.2 the session id is optional, and the project needs `schema_write_roles` set before these APIs can be deployed, because they use the project's database login. That is another provisioning call with the server key.
 
 ## 2. Lock the raw table
 
@@ -153,7 +157,7 @@ You can also ask the chat in Minimal Studio to write an API. Before it saves any
 The chatflow file is small. It has three nodes: Start, an Agent node called "Analyst (Minimal tools)", and Answer, which prints the agent's text.
 
 - **Agent:** strategy FunctionCalling from the `langgenius/agent` plugin, model Claude Sonnet 5.5, up to 3,000 output tokens, at most 8 iterations.
-- **Tools, five, from one MCP server in Dify:** `call_api`, `meta_list_tables`, `auto_read_rows`, `auto_insert_rows`, `auto_delete_rows`. Not all 115.
+- **Tools, five, from one MCP server in Dify:** `call_api`, `meta_list_tables`, `auto_read_rows`, `auto_insert_rows`, `auto_delete_rows`. Not the whole list.
 - **Opening message and three suggested questions:** "Who are our weekly active users?", "Why is revenue sliding this week?" and "Show me the emails of our top spenders".
 
 The system prompt does four jobs:
@@ -192,11 +196,11 @@ A funnel question in Dify's preview chat. The answer puts the steepest event-lev
 {{< slide src="slide-5-diagnosis.jpg" title="5. Why is revenue sliding?" alt="Dify preview chat showing a diagnosis that uses the funnel and by_country results, finds version 2.5.1 as the outlier, and recommends pausing or rolling back that release." >}}
 A harder question: "Revenue seems to be sliding this week. Why, and what should we do?" The agent used several APIs. Its answer says 2.5.1 is the outlier, finds no country pattern, and recommends pausing or rolling back 2.5.1 and checking its checkout and payment flow.
 {{< /slide >}}
-{{< slide src="slide-6-emails-refused.jpg" title="6. Show me the emails" alt="Dify preview chat where the agent reports a 403 Forbidden, insufficient permissions on this table, and offers aggregate spend by country or by plan instead." >}}
-"Show me the emails of our top spenders." The agent tried a raw read, got `403 Forbidden` ("insufficient permissions for this operation on this table"), said it would not try another route, and offered aggregates by country and by plan.
+{{< slide src="slide-6-emails-refused.jpg" title="6. Show me the emails" alt="Dify preview chat on the older build where the agent reports a 403 Forbidden, insufficient permissions on this table, and offers aggregate spend by country or by plan instead." >}}
+"Show me the emails of our top spenders." The agent tried a raw read, got `403 Forbidden` ("insufficient permissions for this operation on this table"), said it would not try another route, and offered aggregates by country and by plan. This is the older message; on 0.69.2 it says the table is locked for read for agents.
 {{< /slide >}}
 {{< slide src="slide-7-delete-refused.jpg" title="7. Delete the 2.5.1 events" alt="Dify preview chat where the agent reports that the delete on forkful_events.events with app_version eq.2.5.1 was refused with a 403, and says it has read-only aggregate access." >}}
-Writes are closed as well. Asked to delete the 2.5.1 events, the agent tried, got the same 403, and said it has read-only aggregate access. It offered the by-version aggregate instead.
+Writes are closed as well. Asked to delete the 2.5.1 events, the agent tried, got the same 403, and said it has read-only aggregate access. It offered the by-version aggregate instead. On 0.69.2 the refusal says the table is locked for delete for every caller.
 {{< /slide >}}
 {{< slide src="slide-8-closing-card.jpg" title="8. The film's closing card" alt="Closing card of the film: Forkful Insights. Can: call 7 read-only aggregate APIs. Cannot: read raw rows, emails or IPs, or insert, update or delete. The model answers; Minimal decides what it can touch." >}}
 The film's last card, not a screenshot. It says what the agent can and cannot do, and notes that the footage is a local run on synthetic data.
@@ -210,14 +214,14 @@ We wrote the data with a known fault, so the agent had something to find.
 ![A bar chart of the event mix in the seed script: app_open 38 percent, search 28, add_to_cart 16, checkout 9, order_placed 9. Beside it a note: from 7 days ago a third of users run app version 2.5.1, and half of its order events become checkout events, so checkout-to-order conversion halves.](planted-problem.svg)
 
 - **The rule, from the seed script:** app 2.5.1 reaches a third of users 7 days before the end of the data. For those events, half of the order events are written as checkout events instead.
-- **What the agent said:** 2.5.1 is the outlier and converts worse, so pause or roll back that release. That matches the planted fault. It also said the by-version numbers cover the whole period, so they do not show when 2.5.1 launched, and it asked the team to confirm that the drop lines up with the release date.
+- **What the agent said:** 2.5.1 is the outlier and converts worse, so pause or roll back that release. That matches the planted fault. In the 5 December run, 2.5.1 stood at 25.3% against about 50%. It also said the by-version numbers cover the whole period, so they do not show when 2.5.1 launched, and it asked the team to confirm that the drop lines up with the release date.
 - **Why this matters:** the agent worked from aggregates only. It did not need a single raw row to point at the fault.
 
 ## Refusals reach the user
 
-A refused call looks like a success to Dify, as in [the first post](../dify-governed-database-access/#refusals-look-like-success). Here the system prompt tells the agent to report the refusal as returned, so the user sees it in plain words. The 403 on screen reads `insufficient permissions for this operation on this table, got [admin,power]`.
+A refused call looks like a success to Dify, as in [the first post](../dify-governed-database-access/#refusals-look-like-success). Here the system prompt tells the agent to report the refusal as returned, so the user sees it in plain words. The 403 on screen, from the older build, reads `insufficient permissions for this operation on this table, got [admin,power]`. On 0.69.2 the message names the lock instead.
 
-That `got [admin,power]` matters. The token behind the Dify server carried the `admin` and `power` roles, and it was still refused. The block came from the table lock, not from a low-privilege role.
+On the older build, that `got [admin,power]` mattered. The token behind the Dify server carried the `admin` and `power` roles, and it was still refused. The block came from the table lock, not from a low-privilege role.
 
 ## What we did not test, and the limits
 
@@ -230,8 +234,8 @@ That `got [admin,power]` matters. The token behind the Dify server carried the `
 - **Aggregates can still reveal people** when a group is tiny. We did not test small groups or any re-identification.
 - **Conversion is a proxy.** `checkout_to_order_pct` counts event rows, not sessions or users, and the model said so itself.
 - **Narration and screen differ in two places.** The film says the agent has "three" Minimal tools and that the chat builds "revenue by plan". The chatflow file has five tools, and the API built on screen is `orders_by_country_plan`.
-- **The Minimal build for this run is not recorded.** The Studio sidebar in the recordings shows `v0.191.0`. We could not tie that number to the runtime build in "Versions used".
-- **Setup outside the chat:** the organisation, project, space, MCP switch and tokens came from provisioning calls with the server key, which cannot be done over MCP. The session id is still pasted by hand, as in the first post.
+- **The Minimal build for the filmed run is not recorded.** The Studio sidebar in the recordings shows `v0.191.0`. We could not tie that number to the runtime build in "Versions used".
+- **Setup outside the chat:** the organisation, project, space, MCP switch and tokens came from provisioning calls with the server key, which cannot be done over MCP. The session id was pasted by hand; on 0.69.2 it is optional.
 - **Not measured:** large result sets, query cost, caching, and what happens when the day-long tokens expire.
 
 ## Stop

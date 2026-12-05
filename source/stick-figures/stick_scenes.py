@@ -28,6 +28,7 @@ def grid_tools(x, y, cols=23, rows=5, picked=6):
         for c in range(cols):
             hot = r == 0 and c < picked
             o.append(f'<rect x="{x+c*15}" y="{y+r*15}" width="12" height="12" rx="2" fill="{"#f59e0b" if hot else "#e2e8f0"}" stroke="{INK}" stroke-width="{1.8 if hot else 1}"/>')
+    o.append(f'<rect x="{x+cols*15}" y="{y+(rows-1)*15}" width="12" height="12" rx="2" fill="#e2e8f0" stroke="{INK}" stroke-width="1"/>')
     return "".join(o)
 
 
@@ -111,20 +112,20 @@ write(DF, "panel-2", "\n  ".join([
 write(DF, "panel-3", "\n  ".join([
     BOX,
     person(70, la=(-24, 26), ra=(36, -4)), dify_label(70, ""),
-    say(70, ["Token and", "session id."], 132),
+    say(70, ["One token.", "That will do."], 132),
     card(104, 188, 124, 26, "LB-Access-Token", "#fef3c7", size=12),
-    card(104, 224, 124, 26, "X-Session-Id", "#fef3c7", size=12),
+    card(104, 224, 124, 26, "X-Session-Id?", "#fef3c7", size=12),
     person(310, "SSRF proxy", la=(-30, -6), mood="smile", specs=True),
     clipboard(262, 200),
     person(520, "Minimal", hat="guard", badge=True),
-    say(520, ["In you go.", "115 tools."], 170),
+    say(520, ["In you go.", "116 tools."], 170),
     database(616, GY - 104, w=84)]), 3)
 
 write(DF, "panel-4", "\n  ".join([
     person(110, "Minimal", hat="guard", badge=True, la=(-24, 26), ra=(34, -30)),
-    say(110, ["115 tools on", "the shelf."], 170),
+    say(110, ["116 tools on", "the shelf."], 170),
     grid_tools(236, 150),
-    card(236, 246, 170, 28, "all 115 = 59k tokens", "#fee2e2", size=12),
+    card(236, 246, 170, 28, "all 116 = 66k tokens", "#fee2e2", size=12),
     card(418, 246, 150, 28, "pick 6 = 3.6k", "#bbf7d0", size=12),
     person(640, la=(-50, -34), ra=(24, 26)), dify_label(640, ""),
     say(640, ["I'll take just six."], 210)]), 4)

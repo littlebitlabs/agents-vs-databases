@@ -1,6 +1,6 @@
 ---
 title: "A stick-figure guide to giving a Dify workflow a database"
-description: "The Dify and Minimal walkthrough as an eight-panel stick-figure comic: the Docker bouncer, two headers, a refusal that looks like success, and the fix."
+description: "The Dify and Minimal walkthrough as an eight-panel stick-figure comic: the Docker bouncer, one token, a refusal that looks like success, and the fix."
 date: 2026-11-23
 draft: false
 tags: ["dify", "mcp", "database access", "explainer"]
@@ -13,7 +13,7 @@ This is the short, drawn version of [the full Dify walkthrough](../dify-governed
 
 **The takeaway:** Without Minimal, the password sits in the app and a bad delete runs. With Minimal, the app holds a token, a locked table answers 403, and one check in the workflow catches it.
 
-*Update, December 2026: newer Minimal needs only the token; the pasted session id in this comic is no longer required. The tool list is now 116.*
+*Updated 5 December 2026 for Minimal 0.69.2.*
 
 {{< video id="Ae6SVb6ey_s" title="Demo film: describe an app, get a governed backend" >}}
 
@@ -31,15 +31,15 @@ Dify runs in Docker and Minimal runs on your machine at `127.0.0.1`, so Dify has
 
 ## 3. Put the host on the list
 
-![Panel 3: the SSRF proxy holds a guest-list clipboard and lets Dify through; Dify holds LB-Access-Token and X-Session-Id cards; the Minimal guard welcomes it and mentions 115 tools.](panel-3.svg)
+![Panel 3: the SSRF proxy holds a guest-list clipboard and lets Dify through; Dify holds an LB-Access-Token card and an optional X-Session-Id card; the Minimal guard welcomes it and mentions 116 tools.](panel-3.svg)
 
-One line, `SSRF_PROXY_ALLOW_PRIVATE_IPS`, allows the Docker Desktop host gateway. Dify then connects with two headers, `LB-Access-Token` and `X-Session-Id`, and the tool list shows 115 tools.
+One line, `SSRF_PROXY_ALLOW_PRIVATE_IPS`, allows the Docker Desktop host gateway. Dify then connects with the `LB-Access-Token` header (`X-Session-Id` is optional), and the tool list shows 116 tools.
 
 ## 4. Pick a few tools
 
-![Panel 4: the Minimal guard stands by a wall of 115 small squares; Dify picks six of them; cards show that all 115 cost about 59k tokens and six cost about 3.6k.](panel-4.svg)
+![Panel 4: the Minimal guard stands by a wall of 116 small squares; Dify picks six of them; cards show that all 116 cost about 66k tokens and six cost about 3.6k.](panel-4.svg)
 
-All 115 tools cost about 59k tokens of context. Six hand-picked tools cost about 3.6k, which is plenty for most workflows.
+All 116 tools cost about 66k tokens of context. Six hand-picked tools cost about 3.6k (measured on the older build), which is plenty for most workflows.
 
 ## 5. Read some rows, add one
 
@@ -67,7 +67,7 @@ We also ran a Dify chatflow that plans a backend, pauses until you reply `approv
 
 ## What the comic leaves out
 
-- **Versions:** Dify Community Edition 1.20.0 and Minimal v0.62.13-2-g2b26815 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2). The full post has [the commands to run Minimal](../dify-governed-database-access/#run-minimal-first).
+- **Versions:** Dify Community Edition 1.20.0 and Minimal 0.69.2 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0) for panels 1 to 7. Panel 8's chatflow ran on v0.62.13-2-g2b26815 and was not re-run. The full post has [the commands to run Minimal](../dify-governed-database-access/#run-minimal-first).
 - **No LLM in the basic workflow:** panels 1 to 7 use tool nodes only. Panel 8 used Claude Sonnet 5.5 agents.
 - **Setup outside the chat:** the organisation, project, space and tokens came from a provisioning step that cannot be done over MCP.
 

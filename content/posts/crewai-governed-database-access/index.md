@@ -14,11 +14,11 @@ cover:
 
 One agent that can query your database is useful. A whole crew that can write to it, with credentials you handed over, is a bigger risk. This walkthrough shows the middle path: a [CrewAI](https://www.crewai.com/) crew of two agents — an analyst that writes, and a reviewer that reads the change back — working on a real database through [Minimal](https://littlebitlabs.com)'s governed MCP (Model Context Protocol) endpoint, where permissions are enforced by the runtime and not by the prompt.
 
-Tested on 2026-11-20 against a local Minimal stack. Everything below is pinned. One honest note up front: no model key was used, so a scripted stand-in model drove the run. That proves the tool path, the hook and the governance — not the model's own tool choices.
+First tested on 2026-11-20 and retested on 2026-12-05, against a local Minimal stack. Everything below is pinned. One honest note up front: the run shown here is driven by a scripted stand-in model. It proves the tool path, the hook and the governance. When we tried a real model, it could not insert or filter, because of the tool schemas CrewAI 1.15.44 gives it ([details](#what-we-did-not-test-and-the-limits)).
 
 ## The takeaway: with and without Minimal
 
-> **Update, 5 December 2026.** On Pitstop 0.5.2 (Minimal 0.69.2) step 3 is optional: `mcps=` works with only the `LB-Access-Token` header. Calls then share a "standing session" per identity, so open your own session if each run needs a separate audit record. The tool list is now 116. On this build the `auto_*` row tools are locked over MCP until you open a table. With `MCPServerAdapter`, pass `query={}` to `auto_read_rows` when you have no filter: leaving it out sends `null`, which is refused. The approval hook was not re-run.
+> **Retested 5 December 2026** on Minimal 0.69.2 (minimal-setup 0.3.0). The scripted run works as described below. **A real model could not insert or filter** with CrewAI 1.15.44; see the limits. For your own tables: the `auto_*` row tools answer 403 over MCP until you open the table (permission template plus unlock).
 
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
@@ -48,14 +48,14 @@ The reviewer matters because a failed write comes back as text, and a weak model
 
 ## What you get
 
-- A CrewAI crew (analyst plus reviewer) that reads and writes your database through Minimal's governed MCP endpoint.
+- A CrewAI crew (analyst plus reviewer) that reads and writes your database through Minimal's governed MCP endpoint (proven with the scripted model; see the limits for real models).
 - A human approval before every write, using CrewAI's own tool hook.
 - Minimal's refusals and errors reaching the agents as readable tool failures.
 
 ## Versions used
 
 - **CrewAI** 1.15.44 with `crewai-tools[mcp]` 1.15.44, `mcpadapt` 0.1.20 and `mcp` 1.30.0, on Python 3.12.12 (CrewAI supports 3.10–3.13).
-- **Minimal** v0.62.13-2-g2b26815, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2. This is the stack every step below ran on.
+- **Minimal** 0.69.2, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0. This is the stack every step below ran on.
 
 ## Run Minimal first
 
@@ -103,12 +103,12 @@ from crewai.mcp import MCPServerHTTP
 mcp = MCPServerHTTP(
     url="http://127.0.0.1:3046/minimal/mcp/rpc/v1",
     headers={"LB-Access-Token": TOKEN, "X-Session-Id": sid},
-    tool_filter=lambda t: t["name"] in SUBSET,     # 7 tools instead of 115
+    tool_filter=lambda t: t["name"] in SUBSET,     # 7 tools instead of 116
 )
 agent = Agent(role="Analyst", goal="...", backstory="...", llm=..., mcps=[mcp])
 ```
 
-- Auth is static headers only, so the session id must exist before you build the config (next step; older builds).
+- Auth is static headers only. The `X-Session-Id` header is optional; if you want your own session, open it before you build the config (next step).
 - Pass the `MCPServerHTTP` object. A bare URL string (`mcps=["https://..."]`) is looked up as a CrewAI platform integration and fails with "Config not found"; it also cannot carry headers.
 
 **B. `MCPServerAdapter` (crewai-tools)**
@@ -122,9 +122,9 @@ with MCPServerAdapter(params, "auto_read_rows", "meta_list_tables") as tools:   
 
 Of the clients in this series so far, the native `mcps=` path is the best on errors: a refusal maps to a structured tool failure, and a bad token to a clear `MCPAuthenticationError`.
 
-## 3. Open a session (the one extra step)
+## 3. Name the session (optional)
 
-Every tool except `start_ai_session` and `help` needs an `X-Session-Id` header, and that id comes from a tool call. `mcps=` has no hook for a dynamic header, so make one plain JSON-RPC call first — about 6 lines of glue:
+You can skip this step. Without it, calls run under a "standing session" that agents using the same identity share. Open your own session when each run needs its own audit record. The id goes in an `X-Session-Id` header and comes from a tool call. `mcps=` has no hook for a dynamic header, so make one plain JSON-RPC call first — about 6 lines of glue:
 
 ```python
 def start_session(name="crewai", context="proto"):
@@ -136,13 +136,13 @@ def start_session(name="crewai", context="proto"):
 sid = start_session("my crew", "analyst+reviewer")
 ```
 
-With the adapter you can instead open it once with `MCPServerAdapter(params, "start_ai_session")` and reuse the id in a second adapter. Listing tools works without a session; only calls need it.
+With the adapter you can instead open it once with `MCPServerAdapter(params, "start_ai_session")` and reuse the id in a second adapter.
 
-In the LangGraph test, only an `admin` token could open a session. We did not retest other roles here.
+In the LangGraph retest, an `admin` or `power` token could open a session and a `viewer` token was refused. We did not retest roles here.
 
 ## 4. Pick a small tool set
 
-115 tools is about 61k tokens of schemas; the 7 used here are about 5.8k:
+The full list is now 116 tools. The older 115-tool list was about 61k tokens of schemas, and the 7 used here about 5.8k (not re-measured):
 
 ```python
 SUBSET = ["meta_list_databases", "meta_list_tables", "meta_describe_table",
@@ -169,7 +169,7 @@ When the hook blocks, the agent sees "Tool execution blocked by hook" and can re
 ## 6. Run the demo
 
 ```bash
-.venv/bin/python t1_adapter.py     # session bootstrap, 115 tools, subset, schema, read, refusals
+.venv/bin/python t1_adapter.py     # session bootstrap, 116 tools, subset, schema, read, refusals
 .venv/bin/python t2_mcps.py        # native mcps=: tool_filter, names, read, refused delete
 .venv/bin/python t3_failures.py    # bad token, bogus session, missing session through mcps=
 .venv/bin/python crew.py           # two-agent crew, scripted model, auto-approve
@@ -180,8 +180,8 @@ When the hook blocks, the agent sees "Tool execution blocked by hook" and can re
 The scripts are in the example repo (link coming). Here is what each step looks like:
 
 {{< carousel label="The demo run, step by step (illustrations built from the real run's expected output)" >}}
-{{< slide src="slide-1-bootstrap.svg" title="1. Bootstrap" alt="Terminal card: t1_adapter.py shows the start_ai_session bootstrap tool, a session id, 115 tools and a subset of 7" >}}
-One plain call to `start_ai_session` returns the session id. With the static session header set, the crew sees 115 tools, filtered down to 7.
+{{< slide src="slide-1-bootstrap.svg" title="1. Bootstrap" alt="Terminal card: t1_adapter.py shows the start_ai_session bootstrap tool, a session id, 116 tools and a subset of 7" >}}
+One plain call to `start_ai_session` returns the session id. With the static session header set, the crew sees 116 tools, filtered down to 7.
 {{< /slide >}}
 {{< slide src="slide-2-read.svg" title="2. Read" alt="Terminal card: a filtered read on department eq.Sales returns Chen Li and Dina Park only" >}}
 A filtered read (`department eq.Sales`) returns Chen Li and Dina Park, and nothing else. Reads go straight through.
@@ -193,7 +193,7 @@ The hook approves the insert, Minimal answers `rows_affected: 1`, and the review
 With `--reject`, the agent sees `Tool execution blocked by hook`. The reviewer's read comes back empty: `ABSENT`. Nothing was written.
 {{< /slide >}}
 {{< slide src="slide-5-refuse.svg" title="5. Refuse" alt="Terminal card: a delete on a locked table comes back as a 403 Forbidden tool failure the agent can read" >}}
-A delete on a locked table is refused by Minimal: `403 Forbidden ... insufficient permissions`, delivered as a readable tool failure, not a crash.
+A delete on a locked table is refused by Minimal: `403 Forbidden`, "this table is locked for delete for every caller", delivered as a readable tool failure, not a crash.
 {{< /slide >}}
 {{< /carousel >}}
 
@@ -202,14 +202,14 @@ A delete on a locked table is refused by Minimal: `403 Forbidden ... insufficien
 | Step | Expected |
 | --- | --- |
 | Bootstrap adapter | `['start_ai_session']`, then a session id |
-| All tools / subset | 115 / 7 |
+| All tools / subset | 116 / 7 |
 | Filtered read (`department eq.Sales`) | Chen Li, Dina Park only |
 | Insert, approved | `{"rows_affected": 1}`; reviewer reads the row back (`PRESENT`) |
 | Insert, `--reject` | `Tool execution blocked by hook`; reviewer reads `[]` (`ABSENT`) |
-| Delete (locked verb) | `the API answered 403 Forbidden ... insufficient permissions` as a tool failure |
+| Delete (locked verb) | `403 Forbidden`, "this table is locked for delete for every caller", as a tool failure |
 | Wrong token | `MCPAuthenticationError: ... HTTP 401 ... check the credentials sent in the server's headers` |
 | Bogus session | `recording this call failed ... session not found` |
-| No session header | `this call carries no X-Session-Id header. Initiate a session first ...` (older builds) |
+| No session header | The call runs under the standing session |
 
 ## Gotchas
 
@@ -222,8 +222,9 @@ A delete on a locked table is refused by Minimal: `403 Forbidden ... insufficien
 
 ## What we did not test, and the limits
 
-- **A real model choosing the tools.** A scripted stand-in model drove the run (no model key), so it proves the tool path, the hook and the governance, not the model's tool selection. `crew.py --llm` exists for a real model but was not run.
-- **Non-admin roles.** In the LangGraph test only an `admin` token could open a session; that was not retested here.
+- **A real model cannot insert or filter (CrewAI 1.15.44).** We ran Claude Haiku 5.5 on 5 December. The approval showed `rows: [{}]`, the call failed with "missing properties: rows" and nothing was written. A filter arrived empty (`query {}`). Minimal publishes `rows` items and `query` as open objects, and CrewAI 1.15.44 hands the model closed, empty ones, with both `mcps=` and the adapter. Calling the tool directly with a full row works. We did not check this on older Minimal or a newer CrewAI. Given a task with no salary, the model did not try to insert at all.
+- **That model run was not the demo as written.** It used `crewai[anthropic]==1.15.44` and a fuller task text.
+- **Non-admin roles.** Not tested with CrewAI.
 - **Token or session expiry in the middle of a run.**
 
 ## Next

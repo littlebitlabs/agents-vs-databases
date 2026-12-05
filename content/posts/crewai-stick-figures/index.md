@@ -13,7 +13,7 @@ This is the short, drawn version of [the full CrewAI walkthrough](../crewai-gove
 
 **The takeaway:** Without Minimal, the crew holds the password and a bad write runs. With Minimal, the crew holds a token, your hook pauses every write, a locked table answers 403 even after a yes, and the reviewer's read-back catches false claims.
 
-*Update, December 2026: newer Minimal needs only the token; the session step in this comic is now optional. The tool list is now 116.*
+*Updated 5 December 2026 for Minimal 0.69.2.*
 
 ## 1. The crew wants the password
 
@@ -23,15 +23,15 @@ A CrewAI crew is several agents working one after another. The quick way to give
 
 ## 2. A token instead
 
-![Panel 2: the analyst holds two cards, LB-Access-Token and X-Session-Id; a guard labelled Minimal with a clipboard says the token checks out and the session is started; a database stands to the right.](panel-2.svg)
+![Panel 2: the analyst holds two cards, LB-Access-Token and an optional X-Session-Id; a guard labelled Minimal with a clipboard says the token checks out; a database stands to the right.](panel-2.svg)
 
-With Minimal in between, the crew gets an access token (it expires after 7 days) and a session id. Two headers, no password. Minimal checks both on every call before anything reaches the database.
+With Minimal in between, the crew gets an access token (it expires after 7 days), not a password. A session id is optional. Minimal checks the token on every call before anything reaches the database.
 
 ## 3. Pick a few tools
 
-![Panel 3: the Minimal guard stands by a wall of 115 small squares with 7 highlighted; cards show all 115 cost about 61k tokens and 7 cost about 5.8k; the analyst says seven will do.](panel-3.svg)
+![Panel 3: the Minimal guard stands by a wall of 116 small squares with 7 highlighted; cards show all of them cost about 61k tokens, measured on the older list, and 7 cost about 5.8k; the analyst says seven will do.](panel-3.svg)
 
-Minimal offers 115 tools, which would cost about 61k tokens of model context. The crew filters down to the 7 it needs, about 5.8k.
+Minimal offers 116 tools. The older 115-tool list cost about 61k tokens of model context. The crew filters down to the 7 it needs, about 5.8k.
 
 ## 4. A write waits for a yes
 
@@ -59,8 +59,8 @@ The hook is your rule; the table permissions are Minimal's. A delete on a locked
 
 ## What the comic leaves out
 
-- **Versions:** CrewAI 1.15.44 (with crewai-tools[mcp] 1.15.44, mcpadapt 0.1.20, mcp 1.30.0, Python 3.12.12) and Minimal v0.62.13-2-g2b26815 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2). The LangGraph post has [the commands to run Minimal](../langgraph-governed-database-access/#run-minimal-first).
-- **No real model:** a scripted stand-in model drove the run (no model key), so the comic shows the tool path and the governance, not a model's own tool choices.
-- **The one extra step:** the session id comes from one plain `start_ai_session` call (about 6 lines of glue) before the crew starts, because CrewAI's MCP config takes static headers only.
+- **Versions:** CrewAI 1.15.44 (with crewai-tools[mcp] 1.15.44, mcpadapt 0.1.20, mcp 1.30.0, Python 3.12.12) and Minimal 0.69.2 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0). The LangGraph post has [the commands to run Minimal](../langgraph-governed-database-access/#run-minimal-first).
+- **This story is the scripted run.** A real model (Claude Haiku 5.5) could not insert or filter with CrewAI 1.15.44's tool schemas; [details](../crewai-governed-database-access/#what-we-did-not-test-and-the-limits).
+- **Optional step:** for its own audit record, open a session with one plain `start_ai_session` call (about 6 lines of glue) before the crew starts.
 
 Ready for the real thing? [Read the full walkthrough.](../crewai-governed-database-access/)

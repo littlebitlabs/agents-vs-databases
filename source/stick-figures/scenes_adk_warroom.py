@@ -77,10 +77,9 @@ write("panel-6", "\n  ".join([
     person(100, "Boss", la=(-24, 26), ra=(38, -20)),
     say(100, ["Now give me the", "customers' emails."], 190),
     person(380, "ops", hat="hard", mood="flat", la=(-34, -30), ra=(34, -30)),
-    say(380, ["No. That is", "personal data."], 190),
-    '<rect x="498" y="92" width="196" height="54" rx="7" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/>',
-    t(596, 114, "this time the model", 13), t(596, 133, "said no by itself", 13),
-    table_icon(600, 236), lock(609, 276), t(623, 226, "customers", 13)]), 6)
+    say(380, ["I'll look in the", "raw events."], 190),
+    stop(623, 160, "403", r=26),
+    table_icon(600, 236), lock(609, 276), t(623, 226, "events", 13)]), 6)
 
 write("panel-7", "\n  ".join([
     card(30, 176, 136, 56, "no-model probe", "#e2e8f0"),

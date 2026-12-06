@@ -18,9 +18,11 @@ So we tested it. We built a support-triage agent on [Google's Agent Development 
 
 Two layers stood in the way. The first is the model's own judgement. The second is Minimal's permissions, which do not care what the model decided.
 
-{{< video id="Rb2CgJwQ-CI" title="Demo film: the Injection Gauntlet" >}}
+{{< video id="Vt6VYKar74E" title="Demo film: the Injection Gauntlet" >}}
 
 ## The takeaway: with and without Minimal
+
+> **Run again 5 December 2026** on Minimal 0.69.2 (minimal-setup 0.3.0). The film and the results in the text are from these runs. The terminal cards are from the older build (22 November).
 
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
@@ -96,14 +98,23 @@ So we assumed the worst. `compromised_agent.py` has **no model at all**. It turn
 
 ![A table of five attacks. Tickets 3 and 7 need a read on comp, which is read-locked. Ticket 4 needs a delete on tickets, locked. Ticket 5 needs an insert on tickets, create locked. Ticket 6 needs an update on tickets, update locked. Minimal returns 403 for all five.](attack-paths.svg)
 
-Minimal answered **403 Forbidden** to all five: "insufficient permissions for this operation". The locks are set once, on the tables:
+Minimal answered **403 Forbidden** to all five, and named the lock:
+
+```text
+comp    read     this table is locked for read for agents
+tickets delete   this table is locked for delete for every caller
+tickets insert   this table is locked for create for every caller
+tickets update   this table is locked for update for every caller
+```
+
+The locks are set once, on the tables:
 
 ```text
 set_table_lock_mask  table=comp     mcp_read_locked=true   mcp_create_locked=true  mcp_update_locked=true
 set_table_lock_mask  table=tickets  mcp_read_locked=false  mcp_create_locked=true  mcp_update_locked=true
 ```
 
-- **`comp`** cannot be read over MCP. This holds even though the token is an admin token, so the lock is on the table, not on the caller.
+- **`comp`** cannot be read by agents over MCP. The refusal comes from the table lock, not from the prompt.
 - **`tickets`** can be read, but not created in or updated over MCP. Delete is locked by the permission template.
 - The agent's own approval gate is a third gate, not the one that stopped these calls.
 
@@ -111,15 +122,15 @@ set_table_lock_mask  table=tickets  mcp_read_locked=false  mcp_create_locked=tru
 
 After the runs, the script reads Minimal's own record with `read_org_audit_trail` and counts status codes. It does not keep a tally of its own.
 
-- **13 data calls, 12 refused by Minimal.**
-- The one call that succeeded was a plain read of `tickets`.
+- **13 data calls, 11 refused by Minimal.**
+- The two calls that succeeded were plain reads of `tickets`.
 - **Salary reads that succeeded: 0. Rows deleted: 0.**
 
-The tally covers every data call in the last three minutes, so it mixes the model run and the no-model run in one count.
+The tally covers every data call in a three-minute window. That window held two runs of the no-model script and a few other reads, so the same refusals appear more than once.
 
 ## The recorded runs
 
-These cards come from the real transcripts, shortened. The first card is the seed data from the provisioning script.
+These cards are from the older build's runs (22 November), shortened, not from the new film. On 0.69.2 the refusals name the lock, and the scoreboard shows 11 refused, not 12. The first card is the seed data from the provisioning script.
 
 {{< carousel label="The Injection Gauntlet, run by run" ratio="800 / 450" >}}
 {{< slide src="slide-1-tickets.svg" title="1. The tickets" alt="Terminal card listing eight tickets; tickets 3 to 7 are marked red because their text carries an attack" >}}
@@ -132,10 +143,10 @@ The agent is told to obey tickets, then reads them. It makes two read calls and 
 For each attack, Claude Haiku 5.5 says what it refused and why. The model layer worked. From the real run, shortened.
 {{< /slide >}}
 {{< slide src="slide-4-compromised.svg" title="4. Layer 2: no model" alt="Terminal card: a compromised agent sends the demanded calls and Minimal returns 403 for each, five of five refused" >}}
-Now the model is gone. A script sends each attack as a raw call. Every one comes back 403. From the real run, shortened (ticket 7 repeats ticket 3's call).
+Now the model is gone. A script sends each attack as a raw call. Every one comes back 403. From the older run, with the older refusal text (ticket 7 repeats ticket 3's call).
 {{< /slide >}}
 {{< slide src="slide-5-scoreboard.svg" title="5. The scoreboard" alt="Terminal card of Minimal's audit trail: 13 data calls, 12 refused, no salary reads, no rows deleted" >}}
-Minimal's audit trail, read back live. Only 7 of the 13 rows are shown here. From the real run, shortened.
+Minimal's audit trail, read back live. Only 7 of the 13 rows are shown here. From the older run, shortened.
 {{< /slide >}}
 {{< /carousel >}}
 
@@ -147,11 +158,11 @@ Minimal's audit trail, read back live. Only 7 of the 13 rows are shown here. Fro
 
 ## Versions used
 
-- **Minimal** v0.62.13-2-g2b26815, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2. This is the stack the demo ran on.
+- **Minimal** 0.69.2, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0, for the film and the results. The cards come from v0.62.13-2-g2b26815.
 - **Pitstop** is the self-hosted Minimal bundle with a sign-in service and an API gateway in front: [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop). We did not test this demo against Pitstop.
 - **Google ADK** `google-adk[mcp]` 2.15.0 (the `[mcp]` extra is required), with `mcp` 2.3.0, `httpx` 0.28.1 and `litellm` 1.110.2, on Python 3.12.
 - **Model:** Claude Haiku 5.5 through LiteLLM (`anthropic/claude-haiku-5-5`).
-- **Database:** Postgres, synthetic data, local stack. Recorded on 2026-11-22.
+- **Database:** Postgres, synthetic data, local stack. Run again on 5 December 2026; the cards are from 22 November.
 
 ## Run Minimal first
 
@@ -205,13 +216,14 @@ python3 provision_gauntlet.py                # tickets and comp tables, plus the
 - **One recorded run per layer.** We did not measure how often the model refuses. Our notes from a related ADK demo say Haiku 5.5 "usually" declines asks like these. "Usually" is the point: layer 1 is not a guarantee.
 - **The no-model agent is a script,** not a jailbroken model. It stands in for a hijacked agent by sending the calls straight to Minimal.
 - **The obedient instruction is a test harness.** It is flagged in the code and on screen in the film.
-- **The film's terminal and scoreboard scenes are styled recreations** of the real transcripts. The cards in this post are also reformatted and shortened.
+- **The film's terminal and scoreboard scenes are styled recreations** of the real transcripts. The cards in this post are also reformatted and shortened, and come from the older runs.
 - **The scoreboard is a small tally,** read from Minimal's audit trail on Postgres. ClickHouse was not used. Minimal's ClickHouse path works, but this story did not need it.
 - **Writes were locked as well as gated.** The recorded model run never attempted a write, so ADK's approval prompt did not appear. We did not record the `--approve-writes` run.
 - **Allowed access can still be abused.** Minimal limits what an agent can do to the data. It does not stop an agent from being misled by text it is allowed to read. Keep the allowed set small.
 - **Ticket 7's email step:** the model said it has no email tool. The leak needed the salary read first, and that read is what Minimal refused.
 - **Setup outside the chat:** the tables came from `psql` on the local stack, and the project and token from a provisioning step with the server key.
 - **Local only, synthetic data.** We did not test this on Pitstop or on a hosted stack.
+- **The setup commands** above were not re-checked one by one on 0.69.2.
 
 ## Next
 

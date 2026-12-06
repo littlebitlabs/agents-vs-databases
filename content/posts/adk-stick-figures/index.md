@@ -17,7 +17,7 @@ Our example is Rosterly, a staffing copilot for a small cafe group.
 
 *Updated 5 December 2026 for Minimal 0.69.2.*
 
-{{< video id="EHL7Efy3uCM" title="Demo film: an agent that must ask first" >}}
+{{< video id="sKhHnnAkBUk" title="Demo film: an agent that must ask first" >}}
 
 ## 1. The agent wants the password
 
@@ -63,12 +63,12 @@ The 403 arrives as a normal tool result. The model reads it, says what was refus
 
 ## What the comic leaves out
 
-- **Versions:** Google ADK 2.15.0 (Python 3.12), Claude Haiku 5.5 through LiteLLM 1.110.2, and Minimal 0.69.2 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0) for the 5 December retest. The film and the saved runs used v0.62.13-2-g2b26815. The full post has [the steps to run Minimal](../langgraph-governed-database-access/#run-minimal-first).
+- **Versions:** Google ADK 2.15.0 (Python 3.12), Claude Haiku 5.5 through LiteLLM 1.110.2, and Minimal 0.69.2 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0) for the 5 December retest. The saved runs behind the panels used v0.62.13-2-g2b26815; the film was recorded again on 0.69.2. The full post has [the steps to run Minimal](../langgraph-governed-database-access/#run-minimal-first).
 - **Local and synthetic:** a local stack with made-up staff records.
 - **Real model, real transcripts:** panels 4 to 7 follow saved runs of the real model. The approvals in those saved runs came from a `--yes` flag, not from a person typing.
 - **Setup outside the chat:** the sample database, the token and the delete lock came from a one-time setup with the Minimal server key. The agent cannot change them over MCP.
 - **Real model on 0.69.2:** the three demo lines and the approval gate were run again; [limits](../adk-governed-database-access/#what-we-did-not-test-and-the-limits).
 - **Not tested:** non-admin roles beyond opening a session, expiry in the middle of a run, `adk web`, and models other than Claude Haiku 5.5. We did not query the table again after the refused delete.
-- **The film:** an 80-second version exists. Its terminal scenes are styled replays of the saved transcripts, not screen recordings.
+- **The film:** an 80-second version exists. Its terminal scenes are styled replays of real runs on Minimal 0.69.2, not screen recordings.
 
 Ready for the real thing? [Read the full walkthrough.](../adk-governed-database-access/)

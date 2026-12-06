@@ -84,7 +84,7 @@ write("panel-7", "\n  ".join([
     person(110, "Minimal", la=(-24, 26), ra=(40, -22), hat="guard", badge=True),
     '<rect x="210" y="96" width="290" height="176" rx="12" fill="#fff" stroke="#0f172a" stroke-width="3"/>',
     t(355, 124, "Minimal's audit trail", 16),
-    t(355, 164, "13 data calls", 17), t(355, 190, "12 refused", 17, fill="#b91c1c"),
+    t(355, 164, "13 data calls", 17), t(355, 190, "11 refused", 17, fill="#b91c1c"),
     t(355, 226, "0 salaries read", 17, fill="#15803d"), t(355, 252, "0 rows deleted", 17, fill="#15803d"),
     person(630, "You", la=(-20, -32), ra=(20, -32)),
     say(630, ["No pay data", "left the table."], 170)]), 7)

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 570" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
+  <title id="t">Which verifier gets a credential</title>
+  <desc id="d">A credential arrives at the verify endpoint. An LB-Access-Token header, or a bearer token starting mk underscore, goes to the workspace-token rung for a sha256 lookup. A JWT whose issuer a configured provider claims goes to that provider's entry for the signature check. Any other bearer token goes to the fallback: the webhook, or the one provider with an introspection URL. No credential at all answers 401 no_credential. Only one fallback may be configured; a webhook and an introspection provider together refuse to start.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- start -->
+  <rect x="60" y="24" width="340" height="50" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="230" y="54" text-anchor="middle" fill="#0f172a" font-weight="600">A credential arrives at POST /auth/verify</text>
+
+  <path d="M230 74 V112" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+
+  <!-- q1 -->
+  <rect x="60" y="114" width="340" height="56" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="230" y="139" text-anchor="middle" fill="#0f172a" font-weight="600">LB-Access-Token, or Bearer mk_… ?</text>
+  <text x="230" y="159" text-anchor="middle" fill="#334155" font-size="12">the minted-token shape</text>
+
+  <path d="M400 142 H518" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="446" y="134" fill="#334155" font-size="12">yes</text>
+  <rect x="520" y="114" width="360" height="56" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="700" y="139" text-anchor="middle" fill="#0f172a" font-weight="700">Workspace-token rung</text>
+  <text x="700" y="159" text-anchor="middle" fill="#334155" font-size="12">sha256 lookup · roles exactly as minted</text>
+
+  <path d="M230 170 V208" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="242" y="194" fill="#334155" font-size="12">no</text>
+
+  <!-- q2 -->
+  <rect x="60" y="210" width="340" height="56" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="230" y="235" text-anchor="middle" fill="#0f172a" font-weight="600">A JWT whose iss a provider claims?</text>
+  <text x="230" y="255" text-anchor="middle" fill="#334155" font-size="12">routed by issuer, never by guesswork</text>
+
+  <path d="M400 238 H518" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="446" y="230" fill="#334155" font-size="12">yes</text>
+  <rect x="520" y="210" width="360" height="56" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="700" y="235" text-anchor="middle" fill="#0f172a" font-weight="600">That provider's entry</text>
+  <text x="700" y="255" text-anchor="middle" fill="#334155" font-size="12">signature · audience · roles · tenancy</text>
+
+  <path d="M230 266 V304" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="242" y="290" fill="#334155" font-size="12">no</text>
+
+  <!-- q3 -->
+  <rect x="60" y="306" width="340" height="56" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="230" y="331" text-anchor="middle" fill="#0f172a" font-weight="600">Any other Bearer token?</text>
+  <text x="230" y="351" text-anchor="middle" fill="#334155" font-size="12">opaque — nothing says where it came from</text>
+
+  <path d="M400 334 H518" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="446" y="326" fill="#334155" font-size="12">yes</text>
+  <rect x="520" y="306" width="360" height="56" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="700" y="331" text-anchor="middle" fill="#0f172a" font-weight="600">The one fallback</text>
+  <text x="700" y="351" text-anchor="middle" fill="#334155" font-size="12">your webhook, or the entry with introspection_url</text>
+
+  <path d="M230 362 V400" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="242" y="386" fill="#334155" font-size="12">no</text>
+
+  <!-- refusal -->
+  <rect x="60" y="402" width="340" height="56" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="230" y="427" text-anchor="middle" fill="#0f172a" font-weight="600">401 no_credential</text>
+  <text x="230" y="447" text-anchor="middle" fill="#334155" font-size="12">nothing was sent — nothing gets in</text>
+
+  <!-- footnote -->
+  <text x="60" y="505" fill="#334155" font-size="12">Only one fallback may be configured: a webhook and an introspection provider together</text>
+  <text x="60" y="524" fill="#334155" font-size="12">refuse to start, because an opaque token carries nothing that says where it came from.</text>
+
+  <!-- all verdicts footer -->
+  <text x="60" y="556" fill="#64748b" font-size="12">Whatever the rung: 200 with identity headers, or a named refusal. There is no third outcome.</text>
+</svg>

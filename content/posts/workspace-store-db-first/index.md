@@ -64,7 +64,7 @@ The semantics reward a careful read:
 
 - **`add` upserts** the identity coordinates (`--zitadel-org-id` pins Zitadel sign-in). It never touches `status` — but it *does* set the bindings to exactly what the flags say, so `bind` again after re-adding a bound workspace.
 - **`bind`** is the CLI spelling of the workspace file's `tenants` binding: which tenant a provider's tokens must carry for this workspace. [The tenancy post](../workspace-tenancy/) walks every scoping combination.
-- **`suspend`** makes every verify refuse `workspace_suspended` until `resume`. A suspension is never lifted by a seed, an import, a re-add or a restart. The grumpy bit of state is the durable one, which is exactly the way round you want it.
+- **`suspend`** makes every verify refuse `workspace_suspended` until `resume`. A suspension is never lifted by a seed, an import, a re-add or a restart — and a suspended workspace refuses `bind` too: resume it first. The grumpy bit of state is the durable one, which is exactly the way round you want it.
 - In a compose install, prefix with `docker compose run --rm --no-deps resolver`.
 
 ## Migrating off workspaces.json

@@ -92,9 +92,10 @@ Code enters only at the far end of the spectrum: a genuinely new *kind* of crede
 | **Google** | [its post](../oidc-google/) | checked against a real token |
 | **Amazon Cognito** | [its post](../oidc-cognito/) | checked against a real token |
 | **Keycloak** | [the series opener](../bring-your-own-identity/) | proven end to end against a real Keycloak |
-| **Microsoft Entra ID** | [the series opener](../bring-your-own-identity/) | proven against a locally signed token in Entra's claim shape |
+| **Microsoft Entra ID** | [the series opener](../bring-your-own-identity/) | not yet real-token checked — claim shape from Microsoft's docs; expected to work |
 | **Zitadel** | built in — its own rung, two environment variables | proven end to end |
-| **GitHub Actions / GitLab CI** | [the workload-identity post](../workload-identity-ci/) | checked against the platforms' real tokens |
+| **GitHub Actions** | [the workload-identity post](../workload-identity-ci/) | checked against a real token |
+| **GitLab CI** | [the workload-identity post](../workload-identity-ci/) | not yet — gitlab.com's identity-verification wall; expected to work |
 | **Kubernetes service accounts** | [the workload-identity post](../workload-identity-ci/) | proven against a real throwaway cluster |
 | **Opaque tokens** (introspection) | one more field on the provider's entry | tested against a stand-in endpoint |
 | **Your own auth** (webhook) | the request/response contract is five lines | your endpoint, your rules |

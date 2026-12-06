@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 650" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
+  <title id="t">The tenancy decision, check by check</title>
+  <desc id="d">A request with a bearer JWT arrives for a workspace slug. If no oidc entry claims the token's issuer, the answer is 401 unknown_issuer. If the entry has a workspaces list and the slug is not listed and the list is not a wildcard, 403 workspace_not_bound. If the entry has a tenant claim and the workspace has no binding for this provider, 403 workspace_not_bound. If the token's tenant claim does not equal the binding exactly, 403 no_role_in_workspace — a genuine token, just not yours. Otherwise the roles are mapped and the identity headers go through. A check only runs when configured, but at least one of the list or the tenant claim must be set; when both are set, both must hold.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- entry -->
+  <rect x="70" y="20" width="400" height="50" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="270" y="50" text-anchor="middle" fill="#0f172a" font-weight="600">request + Bearer JWT, for workspace «slug»</text>
+  <path d="M270 70 V108" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+
+  <!-- check 1 -->
+  <rect x="70" y="110" width="400" height="56" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="270" y="143" text-anchor="middle" fill="#0f172a" font-weight="600">an oidc entry claims the token's iss?</text>
+  <path d="M470 138 H558" stroke="#dc2626" stroke-width="1.8" fill="none" marker-end="url(#r)"/>
+  <text x="490" y="130" fill="#dc2626" font-size="12">no</text>
+  <rect x="560" y="113" width="280" height="50" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="700" y="143" text-anchor="middle" fill="#0f172a" font-weight="600" font-size="13">401 unknown_issuer</text>
+  <path d="M270 166 V208" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="280" y="192" fill="#334155" font-size="12">yes</text>
+
+  <!-- check 2 -->
+  <rect x="70" y="210" width="400" height="66" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="270" y="238" text-anchor="middle" fill="#0f172a" font-weight="600">workspaces list set?</text>
+  <text x="270" y="260" text-anchor="middle" fill="#334155" font-size="13">slug listed — or the list is ["*"]?</text>
+  <path d="M470 243 H558" stroke="#dc2626" stroke-width="1.8" fill="none" marker-end="url(#r)"/>
+  <text x="490" y="235" fill="#dc2626" font-size="12">listed: no</text>
+  <rect x="560" y="218" width="280" height="50" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="700" y="248" text-anchor="middle" fill="#0f172a" font-weight="600" font-size="13">403 workspace_not_bound</text>
+  <path d="M270 276 V318" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="280" y="302" fill="#334155" font-size="12">yes, or no list</text>
+
+  <!-- check 3 -->
+  <rect x="70" y="320" width="400" height="66" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="270" y="348" text-anchor="middle" fill="#0f172a" font-weight="600">tenant_claim set?</text>
+  <text x="270" y="370" text-anchor="middle" fill="#334155" font-size="13">workspace bound for this provider?</text>
+  <path d="M470 353 H558" stroke="#dc2626" stroke-width="1.8" fill="none" marker-end="url(#r)"/>
+  <text x="490" y="345" fill="#dc2626" font-size="12">bound: no</text>
+  <rect x="560" y="328" width="280" height="50" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="700" y="358" text-anchor="middle" fill="#0f172a" font-weight="600" font-size="13">403 workspace_not_bound</text>
+  <path d="M270 386 V428" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="280" y="412" fill="#334155" font-size="12">yes, or no tenant_claim</text>
+
+  <!-- check 4 -->
+  <rect x="70" y="430" width="400" height="66" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="270" y="458" text-anchor="middle" fill="#0f172a" font-weight="600">token's tenant claim equals</text>
+  <text x="270" y="480" text-anchor="middle" fill="#0f172a" font-weight="600">the binding, exactly?</text>
+  <path d="M470 463 H558" stroke="#dc2626" stroke-width="1.8" fill="none" marker-end="url(#r)"/>
+  <text x="490" y="455" fill="#dc2626" font-size="12">no</text>
+  <rect x="560" y="430" width="280" height="66" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="700" y="458" text-anchor="middle" fill="#0f172a" font-weight="600" font-size="13">403 no_role_in_workspace</text>
+  <text x="700" y="480" text-anchor="middle" fill="#334155" font-size="12">a genuine token — just not yours</text>
+  <path d="M270 496 V538" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="280" y="522" fill="#334155" font-size="12">yes</text>
+
+  <!-- in -->
+  <rect x="70" y="540" width="400" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="270" y="573" text-anchor="middle" fill="#0f172a" font-weight="700">roles mapped → identity headers → in</text>
+
+  <text x="70" y="632" fill="#475569" font-size="12">A check only runs when configured — but at least one of list / tenant_claim must be set; both set = both must hold.</text>
+</svg>

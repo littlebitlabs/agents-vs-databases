@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
+  <title id="t">How each guide was checked against a real token</title>
+  <desc id="d">The guide's own config snippet is copied into a temporary config, with only the issuer, audience and role-map key rewritten to the real token's values. The check harness feeds that config and your real token to a local resolver, which does a real JWKS fetch from the provider. Three checks follow: the token is accepted with the mapped role, a wrong workspace is refused, and a tampered copy is refused.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- snippet -->
+  <rect x="30" y="60" width="190" height="56" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="125" y="93" text-anchor="middle" fill="#0f172a" font-weight="600">Guide's own snippet</text>
+
+  <!-- rewrite arrow -->
+  <path d="M220 88 H348" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="226" y="52" fill="#334155" font-size="11">only issuer, audience,</text>
+  <text x="226" y="66" fill="#334155" font-size="11">role-map key rewritten</text>
+
+  <!-- temp config -->
+  <rect x="350" y="60" width="170" height="56" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="435" y="93" text-anchor="middle" fill="#0f172a" font-weight="600">Temp config</text>
+
+  <!-- your real token -->
+  <rect x="30" y="180" width="190" height="56" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="125" y="213" text-anchor="middle" fill="#0f172a" font-weight="600">Your real token</text>
+
+  <!-- harness -->
+  <rect x="350" y="160" width="180" height="60" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="440" y="195" text-anchor="middle" fill="#0f172a" font-weight="700">Check harness</text>
+
+  <!-- arrows into harness -->
+  <path d="M435 116 V158" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <path d="M220 208 H348" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="236" y="200" fill="#334155" font-size="11">never leaves your machine</text>
+
+  <!-- local resolver -->
+  <rect x="620" y="160" width="170" height="60" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="705" y="195" text-anchor="middle" fill="#0f172a" font-weight="600">Local resolver</text>
+  <path d="M530 190 H618" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+
+  <!-- provider JWKS dashed -->
+  <rect x="640" y="30" width="200" height="56" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="740" y="56" text-anchor="middle" fill="#0f172a" font-weight="600">Identity provider</text>
+  <text x="740" y="74" text-anchor="middle" fill="#334155" font-size="11">real JWKS fetch</text>
+  <path d="M705 160 V88" stroke="#64748b" stroke-width="1.8" fill="none" stroke-dasharray="6 5" marker-end="url(#a)"/>
+
+  <!-- three checks -->
+  <path d="M705 220 V268" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <rect x="540" y="270" width="350" height="86" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="715" y="294" text-anchor="middle" fill="#0f172a" font-weight="700" font-size="13">3 checks, every provider</text>
+  <text x="715" y="316" text-anchor="middle" fill="#334155" font-size="12">accepted with the mapped role</text>
+  <text x="715" y="336" text-anchor="middle" fill="#334155" font-size="12">wrong workspace refused · tampered copy refused</text>
+</svg>

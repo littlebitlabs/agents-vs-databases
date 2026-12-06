@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">
+  <title id="t">What happens on every request, in order</title>
+  <desc id="d">A sequence diagram. The app sends a request with a bearer JWT to the gateway. The gateway posts to the resolver's auth verify endpoint. The resolver checks: issuer known, signature good, audience right, roles mapped, tenant bound to this workspace. It fetches signing keys from the identity provider the first time, then caches them. If the token checks out, the resolver answers 200 with X-User-ID, X-User-Roles and X-Org-ID, and the app gets the engine's answer. If anything is off, the resolver answers 401 or 403 with a one-word reason and the app is refused.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- lifelines -->
+  <path d="M110 64 V540" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M330 64 V540" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M560 64 V540" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M790 64 V540" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <!-- heads -->
+  <rect x="30" y="20" width="160" height="44" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="110" y="47" text-anchor="middle" fill="#0f172a" font-weight="600">Your app</text>
+  <rect x="250" y="20" width="160" height="44" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="330" y="47" text-anchor="middle" fill="#0f172a" font-weight="600">Gateway</text>
+  <rect x="480" y="20" width="160" height="44" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="560" y="47" text-anchor="middle" fill="#0f172a" font-weight="700">Resolver</text>
+  <rect x="710" y="20" width="160" height="44" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="790" y="47" text-anchor="middle" fill="#0f172a" font-weight="600">Identity provider</text>
+
+  <!-- app -> gw -->
+  <path d="M110 110 H328" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="220" y="102" text-anchor="middle" fill="#334155" font-size="12">request · Authorization: Bearer JWT</text>
+
+  <!-- gw -> resolver -->
+  <path d="M330 150 H558" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="445" y="142" text-anchor="middle" fill="#334155" font-size="12">POST /auth/verify</text>
+
+  <!-- note over resolver -->
+  <rect x="430" y="172" width="260" height="78" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.2"/>
+  <text x="560" y="194" text-anchor="middle" fill="#334155" font-size="12">issuer known? signature good?</text>
+  <text x="560" y="214" text-anchor="middle" fill="#334155" font-size="12">audience right? roles mapped?</text>
+  <text x="560" y="234" text-anchor="middle" fill="#334155" font-size="12">tenant bound to this workspace?</text>
+
+  <!-- resolver -> idp dashed -->
+  <path d="M560 290 H788" stroke="#64748b" stroke-width="1.8" fill="none" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="675" y="282" text-anchor="middle" fill="#334155" font-size="12">fetch signing keys (first time, then cached)</text>
+
+  <!-- alt frame -->
+  <rect x="50" y="318" width="820" height="214" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <text x="66" y="340" fill="#16a34a" font-size="12" font-weight="700">token checks out</text>
+  <path d="M560 370 H332" stroke="#16a34a" stroke-width="1.8" fill="none" marker-end="url(#g)"/>
+  <text x="445" y="362" text-anchor="middle" fill="#334155" font-size="12">200 · X-User-ID, X-User-Roles, X-Org-ID</text>
+  <path d="M330 404 H112" stroke="#16a34a" stroke-width="1.8" fill="none" marker-end="url(#g)"/>
+  <text x="220" y="396" text-anchor="middle" fill="#334155" font-size="12">the engine's answer</text>
+
+  <path d="M50 428 H870" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="66" y="450" fill="#dc2626" font-size="12" font-weight="700">anything off</text>
+  <path d="M560 480 H332" stroke="#dc2626" stroke-width="1.8" fill="none" marker-end="url(#r)"/>
+  <text x="445" y="472" text-anchor="middle" fill="#334155" font-size="12">401 / 403 · one-word reason</text>
+  <path d="M330 514 H112" stroke="#dc2626" stroke-width="1.8" fill="none" marker-end="url(#r)"/>
+  <text x="220" y="506" text-anchor="middle" fill="#334155" font-size="12">refused</text>
+</svg>

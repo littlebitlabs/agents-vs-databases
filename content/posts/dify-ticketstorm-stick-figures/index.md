@@ -11,6 +11,8 @@ ShowToc: false
 
 This is the short, drawn version of [the full Ticketstorm post](../dify-ticketstorm/). Seven panels, no code. The full post has the diagrams, the real screenshots, the versions and the limits.
 
+*Updated 5 December 2026 for Minimal 0.69.2.*
+
 **The takeaway:** Without Minimal, you write and secure the whole backend yourself. With Minimal, one Custom API and role rules sold 100 of 100 seats, none twice, in the recorded run.
 
 {{< video id="NfBB_b23qBI" title="Demo film: 2,000 bots attack a flash-sale backend" >}}
@@ -55,12 +57,13 @@ Buyers can claim a seat and read the catalog. They cannot write the `orders` tab
 
 ![Panel 7: a stick figure with a Dify mark and an antenna asks to write the post-mortem; the Minimal guard holds a clipboard next to four cards named integrity, latency, summary and cheats, labelled totals only, no raw rows; a ClickHouse database stands at the right.](panel-7.svg)
 
-The attempts were logged to ClickHouse. A Dify agent then called four read-only totals APIs through Minimal and wrote the report. In the recording it says 100 of 100 seats were sold, nobody was sold a seat twice, and none of the 163 cheat attempts in that log got through. The agent has no tool that reads raw rows.
+The attempts were logged to ClickHouse. A Dify agent then called four read-only totals APIs through Minimal and wrote the report. In the recording it says 100 of 100 seats were sold, nobody was sold a seat twice, and none of the 163 cheat attempts in that log got through (the 64 seat overwrites in it may have failed as bad calls; see below). The agent has no tool that reads raw rows.
 
 ## What the comic leaves out
 
-- **Versions:** Dify Community Edition 1.20.0, Claude Sonnet 5.5 in the Dify agents, and Minimal v0.62.13-2-g2b26815 from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2. The Ticketstorm recordings were made on a local stack and the exact Minimal build was not noted. The full post has [the commands to run Minimal](../langgraph-governed-database-access/#run-minimal-first).
-- **Recorded runs, not a benchmark.** The 155 cheats are from the live board. The 163 are from the log in ClickHouse, a separate run. We did not repeat either.
+- **Versions:** Dify Community Edition 1.20.0, Claude Sonnet 5.5 in the Dify agents, and, for the recordings, Minimal v0.62.13-2-g2b26815 from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2. The Ticketstorm recordings were made on a local stack and the exact Minimal build was not noted. The full post has [the commands to run Minimal](../langgraph-governed-database-access/#run-minimal-first).
+- **Recorded runs, not a benchmark.** The 155 cheats are from the live board. The 163 are from the log in ClickHouse, a separate run. Its attack script sent the seat overwrite with the wrong argument, so we cannot show those 64 were refused by permissions.
+- **Run again on 0.69.2:** 100 of 100 seats sold, 0 oversold, 158 cheats refused with a 403, after unlocking table read on the catalog. The film and panels were not redone.
 - **Not 2,000 at the same instant.** The load script uses 200 parallel workers.
 - **The log is loaded by a script,** after the run. Minimal does not write it on its own.
 - **The post-mortem agent uses a builder-level token.** The "totals only" limit is its tool list, not a least-privilege role.

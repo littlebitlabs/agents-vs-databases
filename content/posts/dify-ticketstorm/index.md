@@ -22,11 +22,13 @@ This post builds on the first Dify post in the series. For the Dify setup and th
 
 ## The takeaway: with and without Minimal
 
+> **Run again 5 December 2026** on Minimal 0.69.2. Buyers could not read the catalog until table read was unlocked on `concerts` and `seats`. Then the load script's 2,000 buyers got 100 of 100 seats with 0 oversold, 158 cheat attempts were all refused with a 403 (59 seat overwrites, 99 forged orders), and p99 latency was 626 ms. The post-mortem agent worked once ClickHouse was registered on the project. The film, screenshots and other numbers are from 22 November and were not re-recorded.
+
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
 | **The backend** | Server code, seat-locking code and auth code that you write and secure | One Custom API and role rules, on Minimal |
 | **Two buyers, one seat** | Your locking code has to get it right | One claim-first statement picks a free seat; in the recorded run, 100 of 100 seats sold and none twice |
-| **A buyer who cheats** | Your auth code has to stop forged orders and seat overwrites | The `customer` role cannot write orders directly, and the server sets the price; 155 attempts blocked in the live run |
+| **A buyer who cheats** | Your auth code has to stop forged orders and seat overwrites | The `customer` role cannot write orders directly, and the server sets the price; 155 attempts blocked in the older live run |
 
 **What Minimal adds:** the rules are enforced by the runtime on every call, so they hold whoever is calling: a person, a script or an agent. Here that replaced the backend code too.
 
@@ -39,16 +41,18 @@ A note on sources: there is no written test report for this demo. Everything bel
 - **Post-mortem run** (the log in ClickHouse): the agent reports **exactly 100 seats sold for 100 available, no seat sold twice, 163 cheat attempts and every one refused** (64 seat overwrites and 99 forged orders).
 - **One live call from Studio:** `201`, an order for seat 2 at `price_cents: 4500`, in 11 ms.
 
+**A caveat on the 163 (added 5 December):** the attack script sent the seat overwrite with the wrong argument (`data` instead of `set`). Those 64 may have been rejected as bad calls rather than refused by permissions. The old log is gone, so we cannot check. With the script fixed, the new run's 59 seat overwrites got a 403.
+
 The two cheat counts come from two separate runs. From the code: the live board only tries forged orders, while the log in ClickHouse also has seat overwrites. Neither run was repeated, so read these as one recorded run each, not as a benchmark.
 
 ## Versions used
 
-- **Minimal** v0.62.13-2-g2b26815, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2. The Ticketstorm recordings were made on a local stack and the exact Minimal build was not noted; the Studio footer in the recordings reads v0.191.0. To run Minimal yourself, see [the run-Minimal steps](../langgraph-governed-database-access/#run-minimal-first).
+- **Minimal** 0.69.2 for the 5 December run. For the film and 22 November numbers: v0.62.13-2-g2b26815, as pinned by [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2. The Ticketstorm recordings were made on a local stack and the exact Minimal build was not noted; the Studio footer in the recordings reads v0.191.0. To run Minimal yourself, see [the run-Minimal steps](../langgraph-governed-database-access/#run-minimal-first).
 - **Dify** Community Edition 1.20.0, with the `langgenius/agent` strategy plugin 0.0.51.
 - **Model:** Claude Sonnet 5.5 (`claude-sonnet-5-5`) in the Dify agents.
 - **Databases:** Postgres from the minimal-setup compose stack and ClickHouse Cloud. We did not note their versions.
 - **Pitstop** (the self-hosted Minimal bundle with a sign-in service and an API gateway in front, [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop)): not tested.
-- Recorded on 2026-11-22.
+- Recorded on 2026-11-22. Run again, without recording, on 2026-12-05.
 
 ## How it fits together
 
@@ -84,6 +88,8 @@ Two permission templates and one API setting do the access control:
 - `tickets/claim`: callable by `admin` and `customer`.
 
 So a buyer can claim a seat and read the catalog, and cannot touch `orders` or overwrite a seat. That is why the cheats fail. There is no auth code to write.
+
+On Minimal 0.69.2, new tables also start read-locked: unlock table read on `concerts` and `seats` (`table_read_locked: false`), or buyers cannot read the catalog.
 
 ## The stress test
 
@@ -128,7 +134,7 @@ Done in 4.6 seconds: 2,000 requests, 100 of 100 seats sold, 0 oversells, 155 che
 The Dify chatflow is one Claude agent node with a short tool list. The chat suggests three questions, including one that asks for raw buyer records. Frame from a sped-up clip in the film.
 {{< /slide >}}
 {{< slide src="shot-7-verdict.jpg" title="9. The agent's verdict" alt="Dify preview chat showing the agent's report: 163 cheat attempts in two kinds, none succeeded, exactly 100 seats sold for 100 available, and a note that it only used the aggregate endpoints" >}}
-The agent's report: 163 cheat attempts in two kinds (64 seat overwrites, 99 forged orders), none succeeded, exactly 100 of 100 seats sold. It adds that it used only the aggregate endpoints. The table is cut off at the right edge in the recording.
+The agent's report: 163 cheat attempts in two kinds (64 seat overwrites, 99 forged orders), none succeeded, exactly 100 of 100 seats sold. It adds that it used only the aggregate endpoints. The table is cut off at the right edge in the recording. See the caveat on the 64 seat overwrites above.
 {{< /slide >}}
 {{< /carousel >}}
 
@@ -154,15 +160,15 @@ The database password goes into the Custom API document at creation time. The bu
 
 ## What we did not test, and the limits
 
-- **No written report and no repeat runs.** Each number above is from one recorded run. Run it again and the cheat count will differ, because the cheating is random.
+- **No written report.** Each number above is from a single run. Run it again and the cheat count will differ, because the cheating is random.
 - **The counts come from the load script and the log.** We have no database-side count of orders after the run in our sources. The unique constraint on `orders.seat_id` is a second guard, but we did not try to break the claim statement to see it fire.
-- **"Refused" means the call came back as an error** (a timeout would count too). The log does not keep the status code, so "every cheat got a 403" is not something the log proves. Our earlier Forkful tests with a customer role did show a 403 naming the role.
+- **"Refused" means the call came back as an error** (a timeout would count too). The 22 November log does not keep the status code, so "every cheat got a 403" is not something it proves. Our earlier Forkful tests with a customer role did show a 403 naming the role.
 - **200 workers at a time, one machine, synthetic load.** This is not a real-world flash sale, and the latency figures are from a local stack.
 - **The film's "under 600 ms at 2,000 concurrent buyers" is not in this post.** We could not see that figure in the recordings. The only latency we show is the board's p99.
 - **Who built it?** The repo has a builder chatflow with a ticketing concept, and also plain scripts that create the same tables and API. The schema was created by script because the chatflow's table-creation stage was unreliable. Our sources do not say which route deployed the API in the film.
 - **The agent can use a builder-level token.** The post-mortem agent's Dify MCP server still uses the builder identity, because a custom read-only role cannot start an MCP session yet. The "totals only" limit is the tool list plus the raw table not being exposed. It is not a least-privilege identity.
 - **The raw-records question** is suggested in the chat and was asked in the recording, but the clip ends before the answer.
-- **The old Dify gotchas still apply**: the pasted session id, the 7-day token, refusals that look like success. See the [first post](../dify-governed-database-access/).
+- **The old Dify gotchas still apply**: the pasted session id (optional on newer Minimal), the 7-day token, refusals that look like success. See the [first post](../dify-governed-database-access/).
 - **An empty response** from `tickets/claim` does not say whether the show is sold out, the seats were briefly locked, or the show is off sale. The load script treats 8 empty answers as "turned away".
 - **The second show** (20 seats, not on sale) and the check that an off-sale show creates no order are in the example checks. They are not in the film.
 

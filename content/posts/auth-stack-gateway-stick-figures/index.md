@@ -11,6 +11,8 @@ ShowToc: false
 
 This is the short, drawn version of [The gateway: the only public door](../auth-stack-gateway/). Six panels, no code.
 
+Prefer video? [Watch the film](https://youtu.be/Q8ft3n7wY0g).
+
 The Doorman is your gateway: APISIX in our tests, or nginx, Traefik, Envoy, Caddy or Kong.
 
 **The takeaway:** The Doorman does not decide who you are. He makes sure only the ID checker does.

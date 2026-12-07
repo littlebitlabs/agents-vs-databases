@@ -11,6 +11,8 @@ ShowToc: false
 
 This is the short, drawn version of [The Minimal engine: no auth code, on purpose](../auth-stack-minimal-engine/). Six panels, no code.
 
+Prefer video? [Watch the film](https://youtu.be/9uNsCwQVOlY).
+
 The Librarian is the Minimal engine. It serves the REST API and MCP tools from your database.
 
 **The takeaway:** The Librarian checks roles, not passports. That is safe because the only way to reach it is through the Doorman.

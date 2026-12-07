@@ -11,6 +11,8 @@ ShowToc: false
 
 This is the short, drawn version of [Inside the auth stack: one request, end to end](../inside-the-auth-stack/). Six panels, no code.
 
+Prefer video? [Watch the film](https://youtu.be/mGSEYeJsZgA).
+
 The cast, in every comic of this series: the **Passport office** (your identity provider), the **Doorman** (the gateway), the **ID checker** (the resolver), the **Ledger** (Postgres), the **Librarian** (the Minimal engine) and the **Agent** (the caller).
 
 **The takeaway:** The Agent never shows a password to anyone but the Passport office. The Librarian never checks a passport. Everyone in between has one job.

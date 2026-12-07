@@ -14,6 +14,8 @@ That is not a gap. It is the design. Auth is easy to get subtly wrong, so all of
 
 {{< video id="9uNsCwQVOlY" title="The Minimal engine: no auth code, on purpose" >}}
 
+[Watch on YouTube](https://youtu.be/9uNsCwQVOlY) · [All seven films, in order](https://www.youtube.com/playlist?list=PLEDuOAcb-LCg)
+
 ![The auth stack with the Minimal engine highlighted: the gateway forwards the request with identity headers to the engine, which sits on the private network and has no auth code.](overview.svg)
 
 ## What arrives

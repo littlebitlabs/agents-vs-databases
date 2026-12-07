@@ -95,3 +95,5 @@ A provider outage does not open the door. Keys fetched in the last hour keep ver
 Your provider keeps doing what it already does: sign people and machines in. Minimal needs an issuer, its public keys, an audience and a place to find roles. That is configuration, not code.
 
 **Next:** [the gateway](../auth-stack-gateway/), where the token first touches your network. Or start from [the overview](../inside-the-auth-stack/). The comic: [the passport office, in panels](../auth-stack-identity-provider-stick-figures/).
+
+*Source: [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver), [docs/providers](https://github.com/littlebitlabs/minimal-auth-resolver/tree/main/docs/providers) and the [OIDC section of the README](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/README.md#bring-your-own-identity-provider-oidc).*

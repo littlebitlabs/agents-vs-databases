@@ -55,5 +55,6 @@ If the resolver does not answer, the gateway refuses. A resolver that is down mu
 
 - **The full checklist:** refuse credentials in the URL, strip seven headers, set the workspace, overwrite the client address, keep the resolver and engine private.
 - **Only APISIX is tested:** its config ships with the resolver and an end-to-end test proves forged headers never reach the engine. Other gateways you translate yourself.
+- **The code:** the tested APISIX config is in [gateway/apisix](https://github.com/littlebitlabs/minimal-auth-resolver/tree/main/gateway/apisix) of [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver).
 
 Ready for the real thing? [Read the full post.](../auth-stack-gateway/)

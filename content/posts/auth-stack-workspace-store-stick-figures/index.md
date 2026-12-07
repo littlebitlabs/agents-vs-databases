@@ -50,5 +50,6 @@ If Postgres does not answer, the resolver refuses with `503`. It never falls bac
 - **The CLI:** workspaces are rows, added and bound with `resolver workspace`, no restart. See [workspaces move to Postgres](../workspace-store-db-first/).
 - **Tenant bindings:** a workspace can be bound to a tenant at a provider. See [tenancy, every combination](../workspace-tenancy/).
 - **An outage fallback:** a workspace file can answer while Postgres is down, but it cannot bring back a suspended workspace.
+- **The code:** the two tables are in [internal/pgstore/sql](https://github.com/littlebitlabs/minimal-auth-resolver/tree/main/internal/pgstore/sql) of [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver).
 
 Ready for the real thing? [Read the full post.](../auth-stack-workspace-store/)

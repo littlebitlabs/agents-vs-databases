@@ -94,6 +94,6 @@ Each post zooms into one part. Each answers four questions: what arrives, what i
 6. [The Minimal engine](../auth-stack-minimal-engine/): no auth code, on purpose
 7. [Non-human callers](../auth-stack-non-human-callers/): AI agents, MCP and CI
 
-Prefer pictures? [The stick-figure version](../inside-the-auth-stack-stick-figures/) tells the same story in seven panels.
+Prefer pictures? [The stick-figure version](../inside-the-auth-stack-stick-figures/) tells the same story in six panels.
 
-*Source of truth: [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver), `docs/architecture.md` and `internal/httpapi/verify.go`.*
+*Sources: [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver) ([docs/architecture.md](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/docs/architecture.md), [internal/httpapi/verify.go](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/internal/httpapi/verify.go)) and [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop) ([guides/architecture.md](https://github.com/littlebitlabs/minimal-pitstop/blob/main/guides/architecture.md), for the tier diagram).*

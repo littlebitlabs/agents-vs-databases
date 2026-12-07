@@ -56,5 +56,6 @@ If anything is off, the ID checker refuses with a named reason. The Doorman send
 - **The real names:** the Doorman is any gateway that can ask first (APISIX is the tested one). The ID checker is `minimal-auth-resolver`. The slip is a set of headers: `X-Org-ID`, `X-User-ID`, `X-User-Roles` and a few more.
 - **Every check and refusal:** there are twelve checks, in a fixed order. [The resolver post](../auth-stack-resolver/) lists them.
 - **Setup steps:** each provider's setup is in the [Bring Your Own Identity series](../bring-your-own-identity/).
+- **The code:** the ID checker is [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver). A full self-hosted stack with every character is [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop).
 
 Ready for the real thing? [Read the full post.](../inside-the-auth-stack/)

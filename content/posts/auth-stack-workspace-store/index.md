@@ -68,3 +68,5 @@ Back it up like any small Postgres. Keep it on the private network: only the res
 The store is the resolver's memory: which workspaces exist, and which minted tokens are live. It holds no secret that would help an attacker sign in.
 
 **Next:** [the Minimal engine](../auth-stack-minimal-engine/), where the request finally does work. Before: [the resolver](../auth-stack-resolver/). Start: [the overview](../inside-the-auth-stack/). The comic: [the ledger, in panels](../auth-stack-workspace-store-stick-figures/).
+
+*Source: [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver), [internal/pgstore/sql](https://github.com/littlebitlabs/minimal-auth-resolver/tree/main/internal/pgstore/sql) for the two tables and the [Workspaces section](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/README.md#workspaces) of the README.*

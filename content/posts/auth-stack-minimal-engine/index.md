@@ -84,3 +84,5 @@ Same engine, same rules. In production you just cannot write the headers yoursel
 The engine applies roles. It does not check passwords or tokens, because it never gets either. Swap your identity provider and the engine does not change.
 
 **Next:** [non-human callers](../auth-stack-non-human-callers/): AI agents over MCP, CI jobs and workspace tokens. Before: [the workspace store](../auth-stack-workspace-store/). Start: [the overview](../inside-the-auth-stack/). The comic: [the librarian, in panels](../auth-stack-minimal-engine-stick-figures/).
+
+*Sources: [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop) ([guides/architecture.md](https://github.com/littlebitlabs/minimal-pitstop/blob/main/guides/architecture.md), for the stack diagram) and [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver) ([identity headers](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/README.md#identity-headers-written-on-success)).*

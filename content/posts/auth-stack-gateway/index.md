@@ -93,3 +93,5 @@ Whichever you pick, run this checklist before you trust it: strip the seven head
 The gateway does not decide who you are. It guarantees that only the resolver does.
 
 **Next:** [the resolver](../auth-stack-resolver/), where the token is actually judged. Before: [the identity provider](../auth-stack-identity-provider/). Start: [the overview](../inside-the-auth-stack/). The comic: [the doorman, in panels](../auth-stack-gateway-stick-figures/).
+
+*Sources: [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver) ([gateway/apisix](https://github.com/littlebitlabs/minimal-auth-resolver/tree/main/gateway/apisix), [docs/deploy.md](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/docs/deploy.md)) and [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop) ([guides/architecture.md](https://github.com/littlebitlabs/minimal-pitstop/blob/main/guides/architecture.md), for the request-flow diagram).*

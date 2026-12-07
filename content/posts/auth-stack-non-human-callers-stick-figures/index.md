@@ -60,5 +60,6 @@ Three kinds of caller, three kinds of token, one path. The database password sta
 - **Real-token status:** GitHub Actions and Kubernetes were checked against real tokens. GitLab CI is **not yet real-token checked**. Setup: [CI without secrets](../workload-identity-ci/).
 - **The laptop install:** on [minimal-setup](../minimal-setup-quick-start/) there is no gateway; Minimal's MCP listener checks the token itself and listens on `127.0.0.1` only.
 - **Token rules:** `mk_` tokens carry exactly the roles given at mint, expire after 90 days by default, and can never mint other tokens.
+- **The code:** workload guides in [docs/workload](https://github.com/littlebitlabs/minimal-auth-resolver/tree/main/docs/workload) of [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver); MCP on a laptop in [minimal-setup](https://github.com/littlebitlabs/minimal-setup).
 
 Ready for the real thing? [Read the full post.](../auth-stack-non-human-callers/)

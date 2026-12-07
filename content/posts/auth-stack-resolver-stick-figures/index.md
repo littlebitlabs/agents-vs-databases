@@ -55,5 +55,6 @@ The caller gets a status and a one-word reason. `503 verifier_unavailable` means
 
 - **All twelve checks:** the full order and every refusal are in [the resolver post](../auth-stack-resolver/).
 - **Other credentials:** `mk_` workspace tokens, opaque tokens and webhooks take other routes. See [every supported path](../adding-authentication-to-minimal/).
+- **The code:** the checks live in [internal/httpapi/verify.go](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/internal/httpapi/verify.go) of [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver).
 
 Ready for the real thing? [Read the full post.](../auth-stack-resolver/)

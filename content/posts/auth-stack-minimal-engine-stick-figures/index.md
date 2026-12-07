@@ -55,5 +55,6 @@ In development you can call the engine directly and set the headers yourself. In
 
 - **Locks and row rules:** tables have per-operation, per-channel locks, and rows can be bound to the caller. See [what an agent passes through](../what-an-agent-passes-through/).
 - **The full header set:** the slip also carries the workspace's project, space and feature ids.
+- **The code:** to run the engine behind a gateway, see [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop); on a laptop, [minimal-setup](https://github.com/littlebitlabs/minimal-setup).
 
 Ready for the real thing? [Read the full post.](../auth-stack-minimal-engine/)

@@ -111,3 +111,5 @@ Opaque tokens and home-grown auth are covered in [every supported path](../addin
 One small service owns every auth decision. It checks in a fixed order, it names every refusal, and when in doubt it says no.
 
 **Next:** [the workspace store](../auth-stack-workspace-store/), the Postgres the resolver looks things up in. Before: [the gateway](../auth-stack-gateway/). Start: [the overview](../inside-the-auth-stack/). The comic: [the ID checker, in panels](../auth-stack-resolver-stick-figures/).
+
+*Source: [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver), [internal/httpapi/verify.go](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/internal/httpapi/verify.go) and [internal/oidc/oidc.go](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/internal/oidc/oidc.go), where the check order comes from.*

@@ -56,5 +56,6 @@ Each part holds only what it needs. The password never travels past the provider
 - **Where each provider hides the four things:** it differs for every provider. The [Bring Your Own Identity series](../bring-your-own-identity/) has one post per provider.
 - **Real-token checks:** most guides were checked against a real token. Entra ID is **not yet real-token checked**.
 - **Which workspaces a provider may enter:** you must say it, by list or by tenant. See [tenancy, every combination](../workspace-tenancy/).
+- **The code:** each provider's guide is in [docs/providers](https://github.com/littlebitlabs/minimal-auth-resolver/tree/main/docs/providers) of [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver).
 
 Ready for the real thing? [Read the full post.](../auth-stack-identity-provider/)

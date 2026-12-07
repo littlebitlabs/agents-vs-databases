@@ -149,3 +149,5 @@ The issuer differs per tenant — the GUID is in the URL — so serving several 
 One post per verified provider, screenshots from the real setups included: [Auth0](../oidc-auth0/), [Okta](../oidc-okta/), [Clerk](../oidc-clerk/), [Google](../oidc-google/) and [Cognito](../oidc-cognito/). Then [the workload-identity post](../workload-identity-ci/): GitHub Actions, GitLab CI and Kubernetes jobs that prove who they are with no stored secret at all.
 
 To have something for these tokens to reach, [run Minimal yourself](../minimal-setup-quick-start/) — three containers, five commands, about ten minutes.
+
+*Source: [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver). The provider guides are in [docs/providers](https://github.com/littlebitlabs/minimal-auth-resolver/tree/main/docs/providers), and the real-token harness is [scripts/check-real-token.sh](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/scripts/check-real-token.sh).*

@@ -2,7 +2,7 @@
 title: "A stick-figure guide to non-human callers"
 description: "AI agents, CI jobs and scripts calling Minimal, as a seven-panel comic: a provider token, a per-run CI token, a minted mk_ token, and over MCP the same door and the same checks."
 date: 2026-12-07
-draft: true
+draft: false
 tags: ["minimal", "mcp", "workload identity", "explainer"]
 series: ["Inside the Auth Stack"]
 author: "Littlebit Labs"

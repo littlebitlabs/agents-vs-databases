@@ -2,7 +2,7 @@
 title: "Non-human callers: AI agents over MCP, CI jobs and workspace tokens"
 description: "How AI agents, MCP clients, CI jobs (GitHub Actions, GitLab CI) and Kubernetes pods authenticate to Minimal: provider tokens, workload identity and mk_ workspace tokens."
 date: 2026-12-07
-draft: true
+draft: false
 tags: ["minimal", "mcp", "ai agents", "workload identity", "authentication"]
 series: ["Inside the Auth Stack"]
 author: "Littlebit Labs"

@@ -2,7 +2,7 @@
 title: "Inside the auth stack: one request, end to end"
 description: "Bring your own identity provider to Minimal: follow one AI agent's request from Okta, Auth0, Clerk or Cognito through the gateway and resolver to the engine."
 date: 2026-12-07
-draft: true
+draft: false
 tags: ["minimal", "oidc", "authentication", "architecture", "security"]
 series: ["Inside the Auth Stack"]
 author: "Littlebit Labs"

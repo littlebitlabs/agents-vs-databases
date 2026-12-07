@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 6</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">6</text>
+  <circle cx="110" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="110" y1="225" x2="110" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="262" x2="93" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="262" x2="127" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="234" x2="80" y2="204" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="234" x2="140" y2="204" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <rect x="96" y="199" width="28" height="9" rx="3" fill="#0f172a"/>
+  <path d="M103 214 Q110 221 117 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="110" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">ID checker</text>
+  <polygon points="101,150 119,150 110,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="40.0" y="92" width="140" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="102" y1="150" x2="118" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="110.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Every no</text>
+  <text x="110.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">has a name.</text>
+  <polygon points="290.3,128.4 278.4,140.3 261.6,140.3 249.7,128.4 249.7,111.6 261.6,99.7 278.4,99.7 290.3,111.6" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><text x="270" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">401</text>
+  <text x="305" y="126" text-anchor="start" font-size="13" font-weight="600" fill="#0f172a">invalid_token</text>
+  <polygon points="290.3,184.4 278.4,196.3 261.6,196.3 249.7,184.4 249.7,167.6 261.6,155.7 278.4,155.7 290.3,167.6" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><text x="270" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">403</text>
+  <text x="305" y="182" text-anchor="start" font-size="13" font-weight="600" fill="#0f172a">no_role_in_workspace</text>
+  <polygon points="520.3,128.4 508.4,140.3 491.6,140.3 479.7,128.4 479.7,111.6 491.6,99.7 508.4,99.7 520.3,111.6" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><text x="500" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">429</text>
+  <text x="535" y="126" text-anchor="start" font-size="13" font-weight="600" fill="#0f172a">rate_limited</text>
+  <polygon points="520.3,184.4 508.4,196.3 491.6,196.3 479.7,184.4 479.7,167.6 491.6,155.7 508.4,155.7 520.3,167.6" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><text x="500" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">503</text>
+  <text x="535" y="182" text-anchor="start" font-size="13" font-weight="600" fill="#0f172a">verifier_unavailable</text>
+  <text x="450" y="240" text-anchor="middle" font-size="15" font-weight="600" fill="#b45309">In doubt? The answer is no.</text>
+</svg>

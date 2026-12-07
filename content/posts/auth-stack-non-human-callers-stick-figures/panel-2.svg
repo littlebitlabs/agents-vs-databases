@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 2</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">2</text>
+  <circle cx="120" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="120" y1="225" x2="120" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="120" y1="262" x2="103" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="120" y1="262" x2="137" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="120" y1="234" x2="96" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="120" y1="234" x2="160" y2="226" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="114" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="126" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M113 214 Q120 221 127 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="120" y1="191" x2="120" y2="178" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="120" cy="175" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+  <text x="120" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Agent</text>
+  <rect x="160" y="196" width="86" height="26" rx="7" fill="#fde68a" stroke="#0f172a" stroke-width="2.5"/><text x="203.0" y="213.32" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">passport</text>
+  <polygon points="111,150 129,150 120,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="30.0" y="92" width="180" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="112" y1="150" x2="128" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="120.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Mine comes from</text>
+  <text x="120.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Acme's Okta.</text>
+  <rect x="420" y="90" width="170" height="210" rx="8" fill="#fef9c3" stroke="#0f172a" stroke-width="3"/>
+  <rect x="440" y="102" width="130" height="28" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="505" y="122" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Okta</text>
+  <circle cx="505" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="505" y1="225" x2="505" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="505" y1="262" x2="488" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="505" y1="262" x2="522" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="505" y1="234" x2="479" y2="248" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="505" y1="234" x2="531" y2="248" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="499" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="511" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M498 214 Q505 221 512 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="420" y="236" width="170" height="64" fill="#fde68a" stroke="#0f172a" stroke-width="3"/>
+  <text x="505" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Passport office</text>
+  <circle cx="620" cy="120" r="13" fill="#22c55e" stroke="#0f172a" stroke-width="2.5"/><path d="M614 120 L619 125 L627 115" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -78,3 +78,5 @@ The snippet is proven by a unit test that reads it out of the guide and verifies
 ## Next
 
 The same drill for [Auth0](../oidc-auth0/), [Clerk](../oidc-clerk/), [Google](../oidc-google/) and [Cognito](../oidc-cognito/) — or [the series opener](../bring-your-own-identity/) for the resolver and the harness. To stand up something for the token to reach, [run Minimal yourself](../minimal-setup-quick-start/).
+
+*Source: the [Okta guide](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/docs/providers/okta.md) in [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver).*

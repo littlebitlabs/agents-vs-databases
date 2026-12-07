@@ -84,3 +84,5 @@ The whole DB-only path is proven end to end: an automated gateway run stands up 
 ## Next
 
 Which tokens get into which of those workspaces: [the tenancy post](../workspace-tenancy/) walks every combination, and [the series opener](../bring-your-own-identity/) covers how each provider's tokens are verified at all. For a stack to run it against, [run Minimal yourself](../minimal-setup-quick-start/).
+
+*Source: the [Workspaces section](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/README.md#workspaces) of the [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver) README.*

@@ -158,3 +158,5 @@ Every combination works file-only, DB-only, or file-seeding-DB — the binding d
 ## Next
 
 Where the workspaces themselves live: [the workspace store goes DB-first](../workspace-store-db-first/). How each provider's tokens are verified in the first place: [the series opener](../bring-your-own-identity/). And to have workspaces worth scoping, [run Minimal yourself](../minimal-setup-quick-start/).
+
+*Source: [docs/tenancy.md](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/docs/tenancy.md) in [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver).*

@@ -113,3 +113,5 @@ Code enters only at the far end of the spectrum: a genuinely new *kind* of crede
 ## Next
 
 Pick your door: a human signing in through [Auth0](../oidc-auth0/), [Okta](../oidc-okta/), [Clerk](../oidc-clerk/), [Google](../oidc-google/) or [Cognito](../oidc-cognito/); a CI job or cluster workload [with no stored secret at all](../workload-identity-ci/); or scope who gets into which workspace with [the tenancy guide](../workspace-tenancy/). And if you'd rather kick the tires first, [run Minimal yourself](../minimal-setup-quick-start/).
+
+*Source: the [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver) [README](https://github.com/littlebitlabs/minimal-auth-resolver/blob/main/README.md), which lists every credential type, route and refusal.*

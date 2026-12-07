@@ -187,3 +187,5 @@ Watch out:
 ## Next
 
 The human half of the series: [the opener](../bring-your-own-identity/) on how the resolver and the real-token harness work, then [Auth0](../oidc-auth0/), [Okta](../oidc-okta/), [Clerk](../oidc-clerk/), [Google](../oidc-google/) and [Cognito](../oidc-cognito/). To give your CI something to call, [run Minimal yourself](../minimal-setup-quick-start/).
+
+*Source: the [workload identity guides](https://github.com/littlebitlabs/minimal-auth-resolver/tree/main/docs/workload) in [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver).*

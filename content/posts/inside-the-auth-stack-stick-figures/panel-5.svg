@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 5</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">5</text>
+  <circle cx="110" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="110" y1="225" x2="110" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="262" x2="93" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="262" x2="127" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="234" x2="86" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="234" x2="150" y2="224" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="104" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="116" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M103 214 Q110 221 117 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="110" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Doorman</text><path d="M91 196 H129 L124 181 H96 Z" fill="#b91c1c" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/><rect x="86" y="193" width="48" height="5" rx="2" fill="#0f172a"/>
+  <rect x="146" y="196" width="110" height="26" rx="7" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.5"/><text x="201.0" y="213.32" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">acme · viewer</text>
+  <polygon points="101,150 119,150 110,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="35.0" y="92" width="150" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="102" y1="150" x2="118" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="110.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Checked and</text>
+  <text x="110.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">stamped.</text>
+  <circle cx="420" cy="186" r="8" fill="#a16207" stroke="#0f172a" stroke-width="2.5"/><circle cx="420" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="420" y1="225" x2="420" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="420" y1="262" x2="403" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="420" y1="262" x2="437" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="420" y1="234" x2="390" y2="228" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="420" y1="234" x2="450" y2="226" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="414" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="426" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M413 214 Q420 221 427 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="420" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Librarian</text>
+  <rect x="470" y="256" width="12" height="44" rx="2" fill="#f87171" stroke="#0f172a" stroke-width="2"/><rect x="484" y="256" width="12" height="44" rx="2" fill="#60a5fa" stroke="#0f172a" stroke-width="2"/><rect x="498" y="256" width="12" height="44" rx="2" fill="#34d399" stroke="#0f172a" stroke-width="2"/><rect x="512" y="256" width="12" height="44" rx="2" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+  <rect x="330" y="200" width="46" height="34" rx="4" fill="#fff" stroke="#0f172a" stroke-width="2.5"/><line x1="330" y1="211.33333333333334" x2="376" y2="211.33333333333334" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><line x1="330" y1="222.66666666666666" x2="376" y2="222.66666666666666" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><line x1="353.0" y1="200" x2="353.0" y2="234" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="411,150 429,150 420,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="300.0" y="92" width="240" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="412" y1="150" x2="428" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="420.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Viewers may read orders.</text>
+  <text x="420.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Here you go.</text>
+  <circle cx="640" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="640" y1="225" x2="640" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="640" y1="262" x2="623" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="640" y1="262" x2="657" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="640" y1="234" x2="610" y2="214" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="640" y1="234" x2="664" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="634" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="646" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M633 214 Q640 221 647 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="640" y1="191" x2="640" y2="178" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="640" cy="175" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+  <text x="640" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Agent</text>
+  <circle cx="640" cy="120" r="13" fill="#22c55e" stroke="#0f172a" stroke-width="2.5"/><path d="M634 120 L639 125 L647 115" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

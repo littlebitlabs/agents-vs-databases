@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 1</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text>
+  <circle cx="110" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="110" y1="225" x2="110" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="262" x2="93" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="262" x2="127" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="234" x2="86" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="234" x2="134" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="104" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="116" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M103 214 Q110 221 117 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="110" y1="191" x2="110" y2="178" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="110" cy="175" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+  <text x="110" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Agent</text>
+  <circle cx="330" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="330" y1="225" x2="330" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="330" y1="262" x2="313" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="330" y1="262" x2="347" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="330" y1="234" x2="306" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="330" y1="234" x2="354" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="324" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="336" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M323 214 Q330 221 337 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M311 196 Q330 172 349 196 Z" fill="#facc15" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="330" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">CI job</text>
+  <circle cx="550" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="550" y1="225" x2="550" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="550" y1="262" x2="533" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="550" y1="262" x2="567" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="550" y1="234" x2="526" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="550" y1="234" x2="574" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="544" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="556" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M544 216 H556" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="550" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Script</text>
+  <polygon points="321,150 339,150 330,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="230.0" y="92" width="200" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="322" y1="150" x2="338" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="330.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">None of us can</text>
+  <text x="330.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">type a password.</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 1</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text>
+  <circle cx="110" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="110" y1="225" x2="110" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="262" x2="93" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="262" x2="127" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="234" x2="86" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="234" x2="150" y2="224" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="104" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="116" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M103 214 Q110 221 117 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="110" y1="191" x2="110" y2="178" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="110" cy="175" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+  <text x="110" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Agent</text>
+  <polygon points="101,150 119,150 110,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="25.0" y="92" width="170" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="102" y1="150" x2="118" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="110.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">I need to prove</text>
+  <text x="110.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">who I am.</text>
+  <rect x="240" y="90" width="170" height="210" rx="8" fill="#fef9c3" stroke="#0f172a" stroke-width="3"/>
+  <rect x="260" y="102" width="130" height="28" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="325" y="122" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Okta</text>
+  <circle cx="325" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="325" y1="225" x2="325" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="325" y1="262" x2="308" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="325" y1="262" x2="342" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="325" y1="234" x2="299" y2="248" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="325" y1="234" x2="351" y2="248" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="319" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="331" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M318 214 Q325 221 332 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="240" y="236" width="170" height="64" fill="#fde68a" stroke="#0f172a" stroke-width="3"/>
+  <text x="325" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Passport office</text>
+  <polygon points="378,175 396,175 344,194" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="365" y="96" width="160" height="79" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="379" y1="175" x2="395" y2="175" stroke="#fff" stroke-width="4"/>
+  <text x="445.0" y="122" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Sign in here,</text>
+  <text x="445.0" y="143" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">with us. Not at</text>
+  <text x="445.0" y="164" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">the library.</text>
+  <circle cx="640" cy="186" r="8" fill="#a16207" stroke="#0f172a" stroke-width="2.5"/><circle cx="640" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="640" y1="225" x2="640" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="640" y1="262" x2="623" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="640" y1="262" x2="657" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="640" y1="234" x2="616" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="640" y1="234" x2="664" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="634" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="646" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M633 214 Q640 221 647 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="640" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Librarian</text>
+  <rect x="560" y="256" width="12" height="44" rx="2" fill="#f87171" stroke="#0f172a" stroke-width="2"/><rect x="574" y="256" width="12" height="44" rx="2" fill="#60a5fa" stroke="#0f172a" stroke-width="2"/><rect x="588" y="256" width="12" height="44" rx="2" fill="#34d399" stroke="#0f172a" stroke-width="2"/><rect x="602" y="256" width="12" height="44" rx="2" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+</svg>

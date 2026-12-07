@@ -24,7 +24,7 @@ Four public repositories do the work, each with one job:
 | [minimal-setup](https://github.com/littlebitlabs/minimal-setup) | runs Minimal, its license relay and Postgres |
 | [minimal-auth-resolver](https://github.com/littlebitlabs/minimal-auth-resolver) | answers "who is calling?" in front of Minimal |
 | [minimal-skill-chain](https://github.com/littlebitlabs/minimal-skill-chain) | builds the backend from one paragraph |
-| [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop) | Minimal with sign-in and a gateway already wired |
+| [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop) | Minimal with sign-in (Zitadel) and a gateway already wired |
 
 You need the first. You need the second, or something like it, before real users arrive. The third is a way of building. The fourth is the shortcut to seeing it all.
 
@@ -163,7 +163,7 @@ It drops the identity headers like the first route, asks nobody, and passes the 
 
 ## Or start with the box
 
-[minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop) is one compose file with sign-in, a gateway, a sample dataset and a sample app. Add your license, `docker compose up -d --wait`, then `docker compose run --rm tour`. When it prints `Done.`, an editor has read salaries and a viewer has been refused them. The local mode is plain HTTP; TLS comes when you put it on your network or a domain. It is a good way to see the pattern before you assemble it yourself.
+[minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop) is one compose file with sign-in bundled: Zitadel comes configured, so auth works out of the box, along with a gateway, a sample dataset and a sample app. Add your license, `docker compose up -d --wait`, then `docker compose run --rm tour`. When it prints `Done.`, an editor has read salaries and a viewer has been refused them. The local mode is plain HTTP; TLS comes when you put it on your network or a domain. It is a good way to see the pattern before you assemble it yourself.
 
 ## Before real users
 

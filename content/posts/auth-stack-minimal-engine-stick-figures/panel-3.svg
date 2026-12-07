@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 3</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text>
+  <circle cx="100" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="100" y1="225" x2="100" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="262" x2="83" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="262" x2="117" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="234" x2="76" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="234" x2="124" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="94" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="106" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="100" cy="217" r="3.2" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <line x1="100" y1="191" x2="100" y2="178" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="100" cy="175" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+  <text x="100" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Agent</text>
+  <polygon points="91,150 109,150 100,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="30.0" y="92" width="140" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="92" y1="150" x2="108" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="100.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Is there a</text>
+  <text x="100.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">side door?</text>
+  <rect x="260" y="120" width="70" height="180" rx="4" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>
+  <rect x="266" y="126" width="58" height="168" fill="#475569" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M287 200 V191 A8 8 0 0 1 303 191 V200" fill="none" stroke="#0f172a" stroke-width="3"/><rect x="281" y="200" width="28" height="22" rx="4" fill="#fde68a" stroke="#0f172a" stroke-width="2.5"/><circle cx="295" cy="211" r="3" fill="#0f172a"/>
+  <text x="295" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">private</text>
+  <circle cx="530" cy="186" r="8" fill="#a16207" stroke="#0f172a" stroke-width="2.5"/><circle cx="530" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="530" y1="225" x2="530" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="530" y1="262" x2="513" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="530" y1="262" x2="547" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="530" y1="234" x2="506" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="530" y1="234" x2="554" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="524" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="536" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M524 216 H536" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="530" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Librarian</text>
+  <polygon points="521,150 539,150 530,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="430.0" y="92" width="200" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="522" y1="150" x2="538" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="530.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">No. Only the front</text>
+  <text x="530.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">door reaches me.</text>
+</svg>

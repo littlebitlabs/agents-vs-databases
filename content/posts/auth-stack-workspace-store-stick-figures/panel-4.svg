@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t" font-family="'Segoe Print','Bradley Hand','Marker Felt','Comic Sans MS',ui-rounded,system-ui,sans-serif">
+  <title id="t">Panel 4</title>
+  <rect x="3" y="3" width="714" height="354" rx="16" fill="#fffdf7" stroke="#0f172a" stroke-width="4"/>
+  <line x1="30" y1="300" x2="690" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="34" cy="34" r="17" fill="#0f172a"/><text x="34" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">4</text>
+  <circle cx="100" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="100" y1="225" x2="100" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="262" x2="83" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="262" x2="117" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="234" x2="76" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="234" x2="124" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="94" cy="204" r="2.2" fill="#0f172a"/>
+  <circle cx="106" cy="204" r="2.2" fill="#0f172a"/>
+  <path d="M93 214 Q100 221 107 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="100" y1="191" x2="100" y2="178" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="100" cy="175" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+  <text x="100" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Globex agent</text>
+  <rect x="130" y="196" width="86" height="26" rx="7" fill="#fde68a" stroke="#0f172a" stroke-width="2.5"/><text x="173.0" y="213.32" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">passport</text>
+  <circle cx="360" cy="208" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+  <line x1="360" y1="225" x2="360" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="360" y1="262" x2="343" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="360" y1="262" x2="377" y2="300" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="360" y1="234" x2="326" y2="204" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="360" y1="234" x2="384" y2="260" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <rect x="346" y="199" width="28" height="9" rx="3" fill="#0f172a"/>
+  <path d="M353 214 Q360 221 367 214" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="360" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">ID checker</text>
+  <polygon points="332.2,193.2 319.2,206.2 300.8,206.2 287.8,193.2 287.8,174.8 300.8,161.8 319.2,161.8 332.2,174.8" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><text x="310" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">403</text>
+  <polygon points="351,150 369,150 360,193" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="240.0" y="92" width="240" height="58" rx="14" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="352" y1="150" x2="368" y2="150" stroke="#fff" stroke-width="4"/>
+  <text x="360.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">globex is suspended.</text>
+  <text x="360.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">workspace_suspended.</text>
+  <path d="M560 208 V288 A42.0 12 0 0 0 644 288 V208" fill="#bfdbfe" stroke="#0f172a" stroke-width="3"/>
+  <ellipse cx="602.0" cy="208" rx="42.0" ry="12" fill="#dbeafe" stroke="#0f172a" stroke-width="3"/>
+  <path d="M560 240 A42.0 12 0 0 0 644 240" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <path d="M560 272 A42.0 12 0 0 0 644 272" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <text x="602.0" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Ledger</text>
+</svg>

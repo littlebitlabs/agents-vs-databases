@@ -2,7 +2,7 @@
 title: "Auth0 to Minimal: RBAC, organizations and one JSON entry"
 description: "Set up Auth0 for Minimal: an API with RBAC, permissions in the access token, Organizations for multi-tenancy. Checked against a real token, with screenshots."
 date: 2026-12-06
-draft: true
+draft: false
 tags: ["minimal", "oidc", "auth0", "authentication", "sso"]
 series: ["Bring Your Own Identity"]
 author: "Littlebit Labs"

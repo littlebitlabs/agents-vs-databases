@@ -2,7 +2,7 @@
 title: "CI without secrets: GitHub, GitLab and Kubernetes OIDC"
 description: "CI jobs and pods prove who they are with the OIDC token their platform mints — no stored secret. GitHub Actions, GitLab CI and Kubernetes setups for Minimal."
 date: 2026-12-06
-draft: true
+draft: false
 tags: ["minimal", "oidc", "ci", "github actions", "kubernetes", "security"]
 series: ["Bring Your Own Identity"]
 author: "Littlebit Labs"

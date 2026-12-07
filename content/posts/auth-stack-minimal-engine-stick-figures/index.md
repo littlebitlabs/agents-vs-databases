@@ -1,7 +1,7 @@
 ---
 title: "A stick-figure guide to the Minimal engine"
 description: "Why the Minimal engine has no auth code, as a six-panel comic: the Librarian trusts the Doorman's slip, has no side door, and applies the role."
-date: 2026-12-07
+date: 2026-12-07T06:48:00Z
 draft: false
 tags: ["minimal", "rbac", "rest api", "explainer"]
 series: ["Inside the Auth Stack"]

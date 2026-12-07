@@ -1,7 +1,7 @@
 ---
 title: "The identity provider: what Minimal needs from Okta, Auth0 or Entra ID"
 description: "Minimal needs four things from any OIDC identity provider: issuer, signing keys (JWKS), audience and a roles claim. Auth0, Okta, Clerk, Cognito, Google, Entra ID, Keycloak, Zitadel."
-date: 2026-12-07
+date: 2026-12-07T06:57:00Z
 draft: false
 tags: ["minimal", "oidc", "authentication", "jwks", "sso"]
 series: ["Inside the Auth Stack"]

@@ -1,7 +1,7 @@
 ---
 title: "The resolver: JWT validation, every check in order"
 description: "How Minimal's auth resolver validates a JWT against the provider's JWKS: signature, issuer, expiry, audience, workspace, roles. Named 401, 403, 429 and 503 refusals that fail closed."
-date: 2026-12-07
+date: 2026-12-07T06:53:00Z
 draft: false
 tags: ["minimal", "jwt", "jwks", "authentication", "security"]
 series: ["Inside the Auth Stack"]

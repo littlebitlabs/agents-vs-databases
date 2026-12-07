@@ -1,7 +1,7 @@
 ---
 title: "A stick-figure guide to the workspace store"
 description: "What the resolver keeps in Postgres, as a five-panel comic: workspaces and token hashes, never passwords or raw tokens, and a Ledger that says no when it is down."
-date: 2026-12-07
+date: 2026-12-07T06:50:00Z
 draft: false
 tags: ["minimal", "postgres", "authentication", "explainer"]
 series: ["Inside the Auth Stack"]

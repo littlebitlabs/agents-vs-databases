@@ -1,7 +1,7 @@
 ---
 title: "The Minimal engine: a REST API with no auth code, on purpose"
 description: "The Minimal engine never parses a token. It trusts only the identity headers the gateway sets (X-Org-ID, X-User-ID, X-User-Roles) and applies the role: zero-trust edges, RBAC inside."
-date: 2026-12-07
+date: 2026-12-07T06:49:00Z
 draft: false
 tags: ["minimal", "rbac", "rest api", "zero trust", "security"]
 series: ["Inside the Auth Stack"]

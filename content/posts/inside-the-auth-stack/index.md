@@ -16,6 +16,8 @@ This series shows how. It follows **one request** through every part of the stac
 
 {{< video id="mGSEYeJsZgA" title="Inside the auth stack: one request, end to end" >}}
 
+Prefer to watch? [All seven films, in order](https://www.youtube.com/playlist?list=PLEDuOAcb-LCg).
+
 ## The request we follow
 
 Acme runs Minimal in front of its orders database. Acme signs in with Okta.

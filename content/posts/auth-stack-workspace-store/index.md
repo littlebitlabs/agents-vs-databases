@@ -12,7 +12,7 @@ The resolver keeps a small Postgres of its own. It is not your data, and it is n
 
 This post is short, because two posts already cover the details: [tenancy, every combination](../workspace-tenancy/) and [workspaces move to Postgres](../workspace-store-db-first/).
 
-{{< video id="TODO" title="The workspace store: what Postgres keeps" >}}
+{{< video id="0RSbPad9838" title="The workspace store: what Postgres keeps" >}}
 
 ![The auth stack with Postgres highlighted: the resolver looks up workspaces and token hashes in its own Postgres, on the private network.](overview.svg)
 

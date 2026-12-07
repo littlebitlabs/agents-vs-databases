@@ -2,7 +2,7 @@
 title: "Workspaces move to Postgres: DB-first, file as fallback"
 description: "Minimal's resolver now keeps workspaces in its own Postgres: add, bind and suspend with a CLI, no restarts; the JSON file retires to seed and outage fallback."
 date: 2026-12-06
-draft: true
+draft: false
 tags: ["minimal", "oidc", "postgres", "operations", "authentication"]
 series: ["Bring Your Own Identity"]
 author: "Littlebit Labs"

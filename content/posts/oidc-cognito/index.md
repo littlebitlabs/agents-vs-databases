@@ -2,7 +2,7 @@
 title: "Cognito to Minimal: no aud claim, one CloudShell paste"
 description: "Set up Amazon Cognito for Minimal: a Lite-tier pool, groups in cognito:groups, the audience that isn't in aud — and a free-tier CloudShell setup to paste."
 date: 2026-12-06
-draft: true
+draft: false
 tags: ["minimal", "oidc", "cognito", "aws", "authentication"]
 series: ["Bring Your Own Identity"]
 author: "Littlebit Labs"

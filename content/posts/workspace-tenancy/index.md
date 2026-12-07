@@ -2,7 +2,7 @@
 title: "Who gets into which workspace? Tenancy, every combination"
 description: "Every way to scope an identity provider to Minimal workspaces: lists, tenant claims, both at once, several providers — and the exact refusal per mismatch."
 date: 2026-12-06
-draft: true
+draft: false
 tags: ["minimal", "oidc", "multi-tenancy", "authentication", "security"]
 series: ["Bring Your Own Identity"]
 author: "Littlebit Labs"

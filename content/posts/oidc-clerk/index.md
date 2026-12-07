@@ -2,7 +2,7 @@
 title: "Clerk to Minimal: the JWT template that actually works"
 description: "Set up Clerk for Minimal: a B2B app, a JWT template with the org claims a token won't inherit, and 60-second tokens. Checked against a real token."
 date: 2026-12-06
-draft: true
+draft: false
 tags: ["minimal", "oidc", "clerk", "authentication", "sso"]
 series: ["Bring Your Own Identity"]
 author: "Littlebit Labs"

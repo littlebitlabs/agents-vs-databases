@@ -2,7 +2,7 @@
 title: "Adding authentication to Minimal: every supported path"
 description: "What authentication Minimal supports and how to add yours: OIDC JWTs from any provider, workspace tokens, introspection, webhooks — routing, refusals, setup."
 date: 2026-12-06
-draft: true
+draft: false
 tags: ["minimal", "authentication", "oidc", "security", "architecture"]
 author: "Littlebit Labs"
 ---

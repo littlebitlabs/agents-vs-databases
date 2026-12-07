@@ -2,7 +2,7 @@
 title: "Okta to Minimal: the groups claim and the missing policy"
 description: "Set up Okta for Minimal: a groups claim on the default authorization server, the access policy a fresh org lacks, and a real-token check. With screenshots."
 date: 2026-12-06
-draft: true
+draft: false
 tags: ["minimal", "oidc", "okta", "authentication", "sso"]
 series: ["Bring Your Own Identity"]
 author: "Littlebit Labs"

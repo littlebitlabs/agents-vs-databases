@@ -2,7 +2,7 @@
 title: "Bring your own identity: one resolver, any OIDC provider"
 description: "Minimal verifies tokens from Auth0, Okta, Clerk, Google, Cognito, Keycloak and CI platforms — and every guide in this series was checked against a real token."
 date: 2026-12-06
-draft: true
+draft: false
 tags: ["minimal", "oidc", "authentication", "sso", "security"]
 series: ["Bring Your Own Identity"]
 author: "Littlebit Labs"

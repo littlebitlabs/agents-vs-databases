@@ -2,7 +2,7 @@
 title: "Google sign-in for Minimal: an allow-list, not roles"
 description: "Google ID tokens prove who someone is but carry no roles, so the role map becomes an allow-list by email. Setup, limits, and a real-token check."
 date: 2026-12-06
-draft: true
+draft: false
 tags: ["minimal", "oidc", "google", "authentication", "sso"]
 series: ["Bring Your Own Identity"]
 author: "Littlebit Labs"

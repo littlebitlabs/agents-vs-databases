@@ -1,7 +1,7 @@
 ---
 title: "A stick-figure guide to the auth stack: one request, end to end"
 description: "Bring your own identity provider, as a six-panel comic: an AI agent gets a passport from Okta, the Doorman strips a fake badge, the ID checker says yes, and the Librarian applies the role."
-date: 2026-12-07
+date: 2026-12-07T06:58:00Z
 draft: false
 tags: ["minimal", "oidc", "authentication", "explainer"]
 series: ["Inside the Auth Stack"]

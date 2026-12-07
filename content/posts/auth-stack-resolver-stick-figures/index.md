@@ -1,7 +1,7 @@
 ---
 title: "A stick-figure guide to the resolver"
 description: "How Minimal's resolver checks a token, as a six-panel comic: same checks in the same order, a signature that matches the provider's keys, and a name for every no."
-date: 2026-12-07
+date: 2026-12-07T06:52:00Z
 draft: false
 tags: ["minimal", "jwt", "authentication", "explainer"]
 series: ["Inside the Auth Stack"]

@@ -1,7 +1,7 @@
 ---
 title: "A stick-figure guide to the gateway"
 description: "The gateway in front of Minimal, as a six-panel comic: one door, no home-made badges, the Doorman writes the address himself, and when the ID checker is out, the door stays shut."
-date: 2026-12-07
+date: 2026-12-07T06:54:00Z
 draft: false
 tags: ["minimal", "api gateway", "forward auth", "explainer"]
 series: ["Inside the Auth Stack"]

@@ -1,7 +1,7 @@
 ---
 title: "A stick-figure guide to the identity provider"
 description: "What Minimal needs from your identity provider, as a six-panel comic: the Passport office signs, the ID checker keeps a copy of its public keys, and passwords never leave the office."
-date: 2026-12-07
+date: 2026-12-07T06:56:00Z
 draft: false
 tags: ["minimal", "oidc", "authentication", "explainer"]
 series: ["Inside the Auth Stack"]

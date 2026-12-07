@@ -1,7 +1,7 @@
 ---
 title: "The gateway: the only public door, with forward auth"
 description: "Why the gateway in front of Minimal strips caller-sent identity headers and asks the resolver first. Forward auth with APISIX, nginx, Traefik, Envoy, Caddy or Kong."
-date: 2026-12-07
+date: 2026-12-07T06:55:00Z
 draft: false
 tags: ["minimal", "api gateway", "forward auth", "apisix", "security"]
 series: ["Inside the Auth Stack"]

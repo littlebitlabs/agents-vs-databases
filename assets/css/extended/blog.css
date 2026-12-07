@@ -25,3 +25,8 @@
 .home-tile:hover { border-color: var(--primary); }
 .home-tile-name { font-weight: 600; color: var(--primary); }
 .home-tile-count { font-size: 13px; color: var(--secondary); }
+
+/* Tag and series chips: post count as a centred badge, not a superscript */
+.terms-tags a { display: flex; align-items: center; gap: 8px; }
+.terms-tags a > sup { min-width: 22px; padding: 0 6px; font-size: 13px; line-height: 22px; text-align: center; color: var(--secondary); background: var(--theme); border-radius: 11px; }
+.terms-tags a sup sup { font-size: inherit; vertical-align: baseline; }

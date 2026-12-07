@@ -2,7 +2,7 @@
 title: "From an empty folder to a backend with sign-in"
 description: "Deploy Minimal with Docker, put your identity provider in front of it, and build a governed backend with ten Claude Code skills. Which of four public repositories does what, and the order that works."
 date: 2026-12-07T13:00:00Z
-draft: true
+draft: false
 tags: ["minimal", "tutorial", "docker", "authentication", "oidc", "keycloak", "mcp", "claude code"]
 author: "Littlebit Labs"
 cover:

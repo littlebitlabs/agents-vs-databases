@@ -11,6 +11,8 @@ ShowToc: false
 
 This is the short, drawn version of [The identity provider: what Minimal needs from it](../auth-stack-identity-provider/). Six panels, no code.
 
+Prefer video? [Watch the film](https://youtu.be/U25zG1RDGqs).
+
 The Passport office is your identity provider: Okta here, but Auth0, Clerk, Cognito, Google, Entra ID, Keycloak or Zitadel work the same way.
 
 **The takeaway:** Minimal needs four things from the Passport office: who signs, its public keys, who the passport is for, and where the roles are. It never needs a password.

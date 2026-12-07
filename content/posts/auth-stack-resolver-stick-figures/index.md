@@ -11,6 +11,8 @@ ShowToc: false
 
 This is the short, drawn version of [The resolver: every check, in order](../auth-stack-resolver/). Six panels, no code.
 
+Prefer video? [Watch the film](https://youtu.be/K--aIbU9dgQ).
+
 The ID checker is `minimal-auth-resolver`: one small service that judges every credential.
 
 **The takeaway:** Same checks, same order, every time. Every refusal has a name. In doubt, the answer is no.

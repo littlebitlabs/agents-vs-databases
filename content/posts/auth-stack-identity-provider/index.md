@@ -12,7 +12,9 @@ The identity provider is where the caller signs in. Minimal does not replace it 
 
 This post answers one question: **what does Minimal need from your provider?** The answer is four things.
 
-{{< video id="TODO" title="The identity provider: what Minimal needs from it" >}}
+{{< video id="U25zG1RDGqs" title="The identity provider: what Minimal needs from it" >}}
+
+[Watch on YouTube](https://youtu.be/U25zG1RDGqs) · [All seven films, in order](https://www.youtube.com/playlist?list=PLEDuOAcb-LCg)
 
 ![The auth stack with the identity provider highlighted: the caller signs in at the identity provider and gets a token; the resolver later fetches the provider's signing keys, cached.](overview.svg)
 

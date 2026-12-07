@@ -12,7 +12,9 @@ Most callers of a data API are not people any more. They are AI agents, CI jobs,
 
 This post zooms in on the caller itself. It answers: **what can a non-human caller hold, so it never holds a database password?**
 
-{{< video id="TODO" title="Non-human callers: AI agents, MCP and CI" >}}
+{{< video id="yASYk3h3Mf0" title="Non-human callers: AI agents, MCP and CI" >}}
+
+[Watch on YouTube](https://youtu.be/yASYk3h3Mf0) · [All seven films, in order](https://www.youtube.com/playlist?list=PLEDuOAcb-LCg)
 
 ![The auth stack with the caller highlighted: the caller, an AI agent at Acme, gets a token from the identity provider and sends it with each request to the gateway.](overview.svg)
 

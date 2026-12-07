@@ -11,6 +11,8 @@ ShowToc: false
 
 This is the short, drawn version of [The workspace store: what Postgres keeps](../auth-stack-workspace-store/). Five panels, no code.
 
+Prefer video? [Watch the film](https://youtu.be/0RSbPad9838).
+
 The Ledger is the resolver's own Postgres. It is not your data and not the engine's database.
 
 **The takeaway:** The Ledger knows which workspaces exist and which minted tokens are live. It holds nothing that would help anyone sign in.

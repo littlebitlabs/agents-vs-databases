@@ -12,7 +12,9 @@ The resolver is the one place in the stack that judges a credential. It is one s
 
 It answers `200` with identity headers, or a refusal with a named reason. Any doubt is a refusal.
 
-{{< video id="TODO" title="The resolver: every check, in order" >}}
+{{< video id="K--aIbU9dgQ" title="The resolver: every check, in order" >}}
+
+[Watch on YouTube](https://youtu.be/K--aIbU9dgQ) · [All seven films, in order](https://www.youtube.com/playlist?list=PLEDuOAcb-LCg)
 
 ![The auth stack with the resolver highlighted: the gateway posts to the resolver; the resolver fetches the provider's signing keys, cached, looks up workspaces in Postgres and answers 200 with identity headers or a named refusal.](overview.svg)
 

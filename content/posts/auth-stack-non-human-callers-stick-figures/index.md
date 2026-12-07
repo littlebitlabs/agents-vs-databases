@@ -11,6 +11,8 @@ ShowToc: false
 
 This is the short, drawn version of [Non-human callers: AI agents, MCP and CI](../auth-stack-non-human-callers/). Seven panels, no code.
 
+Prefer video? [Watch the film](https://youtu.be/yASYk3h3Mf0).
+
 **The takeaway:** No caller holds a database password. Each holds a token, and the token's role decides.
 
 ## 1. Nobody here can type a password

@@ -12,7 +12,9 @@ The gateway is the only part of the stack the internet can reach. It does not ju
 
 That sounds small. It is the part that holds the whole design together.
 
-{{< video id="TODO" title="The gateway: the only public door" >}}
+{{< video id="Q8ft3n7wY0g" title="The gateway: the only public door" >}}
+
+[Watch on YouTube](https://youtu.be/Q8ft3n7wY0g) · [All seven films, in order](https://www.youtube.com/playlist?list=PLEDuOAcb-LCg)
 
 ![The auth stack with the gateway highlighted: the caller sends the request and token to the gateway, the only public port; the gateway asks the resolver and, on 200, forwards the request with identity headers to the engine.](overview.svg)
 

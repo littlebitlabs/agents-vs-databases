@@ -109,7 +109,7 @@ Then it builds: model, serve, govern, logic, agent, go-live, verify. Each step c
 
 Two of them matter more than the rest. Three members tried to borrow the same copy at once, for 20 rounds: one winner every time. With the guard switched off, all three won every time. The second result is what makes the first worth something.
 
-One change to make. The skills give the reminder agent its project's **write** role. A task agent like this needs **read** only: on Minimal 0.69.2 that is enough for its job. The write role is for an agent you trust to configure things; with it, ours could register a query of its own and read every loan.
+Check the agent's role. Since skill chain v0.7.2, the reminder agent gets its project's **read** role only. On Minimal 0.69.2 that is enough for its job, and the database login behind its action has row security too. The **write** role is for an agent you trust to configure things. When our run used an earlier version that gave the agent write, it could register a query of its own and read every loan. The older event-tickets example still gives its agent write; don't copy that on newer versions.
 
 ## 4. Connect the two
 

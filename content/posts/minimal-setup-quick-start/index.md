@@ -23,7 +23,7 @@ Your data already lives in a database. The question is what stands between it an
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
 | **REST endpoints over your tables** | You write and maintain them | You point Minimal at your tables and get them |
-| **Auth** | You build it | Access tokens, checked on every call |
+| **Auth** | You build it | A token on every MCP call. The REST port trusts identity headers: keep it private, or add [a gateway](../auth-stack-gateway/) |
 | **Permissions** | Hand-rolled, per endpoint | Per table and per verb, enforced by the runtime |
 | **An audit trail** | One more thing to build | Every call recorded |
 | **AI agents** | A custom integration each | One MCP server, 115 tools (116 on Minimal 0.69.2), the same rules |

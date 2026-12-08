@@ -1,4 +1,4 @@
-"""Preview images (1200x630) for the comics, in the same look as source/cover-*.svg.
+"""Preview images (1200x630) for the comics and some posts, in the same look as source/cover-*.svg.
 
     python3 source/stick-figures/covers.py . [slug ...]
 
@@ -25,6 +25,8 @@ GUIDE = "A stick-figure guide to"
 
 # slug: (series, title lines, boxes from left to right)
 COVERS = {
+    "pitstop-make-it-yours": (AGENTS, ["Make Pitstop yours:", "serve your own", "database"],
+                              [box("Your database"), MINIMAL, box("Your API")]),
     "adk-injection-stick-figures": (AGENTS, ["A stick-figure guide to", "prompt injection", "and your database"],
                                     [box("ADK agent", "adk"), MINIMAL, DATABASE]),
     "langgraph-stick-figures": (AGENTS, ["A stick-figure guide to", "giving a LangGraph", "agent a database"],
@@ -129,7 +131,7 @@ def cover(series, title, boxes):
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a5b4fc"/></marker>
   </defs>
   <rect width="1200" height="630" fill="url(#g)"/>
-  <text x="80" y="110" fill="#a5b4fc" font-size="28" font-weight="600" letter-spacing="2">{series} · COMIC</text>
+  <text x="80" y="110" fill="#a5b4fc" font-size="28" font-weight="600" letter-spacing="2">{series}</text>
   {heading}
   <g font-size="26" font-weight="600">
     {row_svg(boxes)}
@@ -153,6 +155,8 @@ if __name__ == "__main__":
     repo = Path(sys.argv[1]).resolve()
     for slug in sys.argv[2:] or COVERS:
         svg = repo / "source" / f"cover-{slug}.svg"
-        svg.write_text(cover(*COVERS[slug]))
+        series, title, boxes = COVERS[slug]
+        kicker = f"{series} · COMIC" if slug.endswith("-stick-figures") else series
+        svg.write_text(cover(kicker, title, boxes))
         render(svg, repo / "content" / "posts" / slug / "cover.png")
         print(slug)

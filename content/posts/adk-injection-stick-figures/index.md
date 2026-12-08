@@ -80,3 +80,5 @@ The model is the first gate. The table locks are the second, and they do not dep
 - **Local only, synthetic data.** Setup used a provisioning step with the server key, outside the chat.
 
 Want the commands and the real transcripts? [Read the full post.](../adk-injection-gauntlet/)
+
+**Try it yourself:** start a [free self-service trial](https://license.littlebitlabs.com), then run Minimal from [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop).

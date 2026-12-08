@@ -62,3 +62,5 @@ With `ToolNode(handle_tool_errors=True)`, the 403 reaches the model as a readabl
 - **Sessions are optional:** without one, calls share a "standing session". `admin` and `power` tokens can open one; `viewer` cannot.
 
 Ready for the real thing? [Read the full walkthrough.](../langgraph-governed-database-access/)
+
+**Try it yourself:** start a [free self-service trial](https://license.littlebitlabs.com), then run Minimal from [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop).

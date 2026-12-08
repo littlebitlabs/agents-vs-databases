@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- A try-it line at the end of the prompt-injection comic and post and the LangGraph comic.
 - Preview images for all 21 comics.
 
 ### Changed

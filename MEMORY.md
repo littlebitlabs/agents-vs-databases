@@ -13,3 +13,8 @@
 - Key decisions & why: write "no sign-in code", not "no auth code" or "never sees a token": the engine checks its own access tokens, and a gateway can pass the caller's credential on to it.
 - Gotchas: 7 days is the demo's token lifetime, not a default. Tell readers to set `expires_in_days`.
 - Patterns: when a claim changes, search the drawings and the scripts that draw them, not only the posts.
+
+## 2026-12-08 (Pitstop posts)
+- What was built: three posts under `content/posts/pitstop-*`, written from the guides in the public minimal-pitstop repo.
+- Patterns: `covers.py` also draws post covers; only `-stick-figures` slugs get "COMIC".
+- Gotchas: shrink screenshots with pngquant. A new Pitstop database is readable by every role until each table gets a permission template.

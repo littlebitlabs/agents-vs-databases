@@ -12,3 +12,9 @@
 - Completed: setup steps and prompt-injection posts say the plain setup trusts identity headers; token step and lifetime reworded; "no auth code" is now "no sign-in code" in text and drawings; quick start moved to setup 0.3.0 and 116 tools.
 - Blocked: two more sentences about the engine and tokens need the owner's OK (auth-stack-minimal-engine "The takeaway", inside-the-auth-stack "So the answer...").
 - Next: review the branch, then merge to publish.
+
+## 2026-12-08: Pitstop posts
+- Completed: "Make Pitstop yours" and two follow-ups (admin through a private port, own sign-in), with screenshots and preview images.
+- Decisions: posts claim only what the Pitstop guides record as run; price statements come from the live pricing page.
+- Blocked: publishing waits for the owner.
+- Next: review the posts, then merge to publish.

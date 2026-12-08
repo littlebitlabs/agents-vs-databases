@@ -254,4 +254,4 @@ These come from the 22 November runs and were not all re-checked.
 
 ## Next
 
-The other Google ADK stories in this series cover a single governed agent and a prompt-injection test. [LangGraph came first](../langgraph-governed-database-access/), and [Dify](../dify-governed-database-access/) followed. CrewAI and Langflow are still to come.
+The other Google ADK stories in this series cover a single governed agent and a prompt-injection test. [LangGraph came first](../langgraph-governed-database-access/), then [Dify](../dify-governed-database-access/), [CrewAI](../crewai-governed-database-access/) and [Langflow](../langflow-governed-database-access/).

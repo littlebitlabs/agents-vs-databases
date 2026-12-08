@@ -273,4 +273,4 @@ Nothing of its own keeps running. End the chat with `exit`, an empty line or Ctr
 
 ## Next
 
-CrewAI and Langflow get the same treatment next in this series. Earlier in it: [LangGraph](../langgraph-governed-database-access/) and [Dify](../dify-governed-database-access/). Prefer pictures to code? There is a drawn, no-code version in the [stick-figure guide](../adk-stick-figures/).
+The same treatment for other frameworks in this series: [LangGraph](../langgraph-governed-database-access/), [Dify](../dify-governed-database-access/), [CrewAI](../crewai-governed-database-access/) and [Langflow](../langflow-governed-database-access/). Prefer pictures to code? There is a drawn, no-code version in the [stick-figure guide](../adk-stick-figures/).

@@ -245,4 +245,4 @@ docker compose -p dify-proto down      # add -v to delete data
 
 ## Next
 
-Two more Dify stories: [Ticketstorm](../dify-ticketstorm/) and [Forkful insights](../dify-forkful-insights/). Also in this series: [LangGraph](../langgraph-governed-database-access/), [Google ADK](../adk-governed-database-access/), [prompt injection with ADK](../adk-injection-gauntlet/) and [a multi-agent revenue war room](../adk-revenue-war-room/). CrewAI and Langflow come next.
+Two more Dify stories: [Ticketstorm](../dify-ticketstorm/) and [Forkful insights](../dify-forkful-insights/). Also in this series: [LangGraph](../langgraph-governed-database-access/), [Google ADK](../adk-governed-database-access/), [CrewAI](../crewai-governed-database-access/), [Langflow](../langflow-governed-database-access/), [prompt injection with ADK](../adk-injection-gauntlet/) and [a multi-agent revenue war room](../adk-revenue-war-room/).

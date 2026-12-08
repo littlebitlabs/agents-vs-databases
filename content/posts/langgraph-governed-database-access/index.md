@@ -219,4 +219,4 @@ A delete on a locked table is refused by Minimal. The 403 reaches the model as a
 
 ## Next
 
-More in this series: [Dify](../dify-governed-database-access/), [Google ADK](../adk-governed-database-access/), [prompt injection with ADK](../adk-injection-gauntlet/), [a multi-agent revenue war room](../adk-revenue-war-room/), [Ticketstorm on Dify](../dify-ticketstorm/) and [Forkful insights on Dify](../dify-forkful-insights/). CrewAI and Langflow come next.
+More in this series: [Dify](../dify-governed-database-access/), [Google ADK](../adk-governed-database-access/), [CrewAI](../crewai-governed-database-access/), [Langflow](../langflow-governed-database-access/), [prompt injection with ADK](../adk-injection-gauntlet/), [a multi-agent revenue war room](../adk-revenue-war-room/), [Ticketstorm on Dify](../dify-ticketstorm/) and [Forkful insights on Dify](../dify-forkful-insights/).

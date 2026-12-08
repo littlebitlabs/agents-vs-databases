@@ -15,7 +15,7 @@ hugo server -D       # -D shows drafts; open http://localhost:1313/agents-vs-dat
 
 - `content/posts/<slug>/index.md` — one folder per post, images beside it, referenced by relative path.
 - `layouts/shortcodes/` — `video`, `carousel`, `slide`. Styles and the small carousel script live in `assets/css/extended/blog.css` and `layouts/partials/extend_footer.html` (no libraries).
-- `source/stick-figures/` — the comic panels are drawn by these scripts; edit the scenes there, not the SVGs.
+- `source/stick-figures/` — the comic panels are drawn by these scripts; edit the scenes there, not the SVGs. `covers.py` there draws the comics' preview images (needs Chrome).
 - `hugo.yaml` — site config. Posts start with `draft: true`; drafts are never built.
 
 ## Logos

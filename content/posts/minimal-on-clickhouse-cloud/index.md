@@ -116,7 +116,6 @@ One number to be careful with: the Studio cut quotes 67 ms for the attendance ca
 - **`acme_hr` is a server-side copy** of the original demo database, made so the run could start clean.
 - **Rows checks are not exercised.** The run demonstrates the lock and the role template; row-level bindings (which rows follow which caller) are not part of this film — see [the check order post](../what-an-agent-passes-through/) for where they sit.
 - **Blur patches:** two moments in the Add-database beat blur Chrome's own autofill and save-password popups; the ClickHouse host is blurred or replaced throughout.
-- **Unheard.** As with everything in this batch, the narration has not had a human listen; pronunciations are phonemizer-checked only.
 
 ## Next
 

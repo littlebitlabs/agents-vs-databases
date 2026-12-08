@@ -59,7 +59,7 @@ The engine checks that `viewer` may read `orders`, and answers.
 | Gateway | Routes, TLS | Tokens beyond the request it is passing |
 | Resolver | Provider config, signing-key cache | Passwords |
 | Postgres (resolver's) | Workspaces, hashes of minted tokens | Raw tokens |
-| Minimal engine | Tables, roles, rules | Any credential at all |
+| Minimal engine | Tables, roles, rules | Passwords |
 
 So the answer to the opening question is yes. Passwords stay at the provider. The engine does not even see the token.
 
@@ -93,7 +93,7 @@ Each post zooms into one part. Each answers four questions: what arrives, what i
 3. [The gateway](../auth-stack-gateway/): the only public door
 4. [The resolver](../auth-stack-resolver/): every check, in order
 5. [The workspace store](../auth-stack-workspace-store/): what Postgres keeps
-6. [The Minimal engine](../auth-stack-minimal-engine/): no auth code, on purpose
+6. [The Minimal engine](../auth-stack-minimal-engine/): no sign-in code, on purpose
 7. [Non-human callers](../auth-stack-non-human-callers/): AI agents, MCP and CI
 
 Prefer pictures? [The stick-figure version](../inside-the-auth-stack-stick-figures/) tells the same story in six panels.

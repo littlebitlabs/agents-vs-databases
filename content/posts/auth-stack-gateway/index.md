@@ -20,7 +20,7 @@ That sounds small. It is the part that holds the whole design together.
 
 ## Why the gateway matters
 
-The Minimal engine has no auth code. It trusts identity headers such as `X-User-Roles`. So whoever can put those headers on a request can be anyone.
+The Minimal engine has no sign-in code. It trusts identity headers such as `X-User-Roles`. So whoever can put those headers on a request can be anyone.
 
 The gateway's job is simple to state: **only the resolver gets to write those headers.**
 

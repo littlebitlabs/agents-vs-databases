@@ -7,7 +7,7 @@ tags: ["minimal", "authentication", "oidc", "security", "architecture"]
 author: "Littlebit Labs"
 ---
 
-[Minimal](https://littlebitlabs.com) does not have a password table, and that is a feature. Authentication is delegated to one small component — the **auth resolver** — that sits behind your API gateway and answers a single question for every request: *who is this, and what may they do in this workspace?* On a yes, the engine receives identity headers (`X-User-ID`, `X-User-Roles`, `X-Org-ID` and friends) and never sees a credential. On a no, the caller gets a named reason.
+[Minimal](https://littlebitlabs.com) does not have a password table, and that is a feature. Authentication is delegated to one small component — the **auth resolver** — that sits behind your API gateway and answers a single question for every request: *who is this, and what may they do in this workspace?* On a yes, the engine receives identity headers (`X-User-ID`, `X-User-Roles`, `X-Org-ID` and friends) and never sees a password. On a no, the caller gets a named reason.
 
 This post is the map: every kind of credential the resolver accepts, how each request is routed to its verifier, and what adding your own authentication actually takes. The deep dives live elsewhere — [the Bring Your Own Identity series](../bring-your-own-identity/) walks the OIDC providers one by one — but everything the resolver can do is on this page.
 
@@ -104,7 +104,7 @@ Code enters only at the far end of the spectrum: a genuinely new *kind* of crede
 
 ## The posture, in five bullets
 
-- **The engine never sees a credential.** It trusts identity headers, which the gateway strips from every inbound request and only the resolver writes.
+- **The engine never sees a password.** It trusts identity headers, which the gateway strips from every inbound request and only the resolver writes.
 - **The audit log names the outcome, never the secret.** One JSON line per verify — workspace, credential kind, user, reason. Never the token, not even a hash of it.
 - **Minted tokens are stored as hashes.** A workspace token (`mk_…`) is printed once at mint; only its sha256 lives in Postgres.
 - **Rate limits are on by default** — per client address and per workspace — and the client address can't be forged past a trusted-proxy check.

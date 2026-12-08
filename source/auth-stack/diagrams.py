@@ -54,7 +54,7 @@ BOXES = {  # key: x, y, w, h, title, subtitle
     "gateway": (290, 270, 160, 64, "Gateway", "the only public port"),
     "resolver": (520, 90, 170, 64, "Resolver", "who is calling?"),
     "store": (740, 90, 190, 64, "Postgres", "workspaces, token hashes"),
-    "engine": (640, 270, 200, 64, "Minimal engine", "no auth code"),
+    "engine": (640, 270, 200, 64, "Minimal engine", "no sign-in code"),
 }
 NAMES = {"idp": "the identity provider", "caller": "the caller", "gateway": "the gateway",
          "resolver": "the resolver", "store": "the workspace store in Postgres", "engine": "the Minimal engine"}

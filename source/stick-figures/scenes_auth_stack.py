@@ -234,7 +234,7 @@ S = "auth-stack-minimal-engine"
 write(S, 1, [librarian(200, la=(-30, -20), ra=(30, -20)), books(260, 256),
              say(200, ["I don't check", "passports. Never have."], 230),
              f'<rect x="420" y="150" width="240" height="120" rx="10" fill="#fff" stroke="{INK}" stroke-width="2.5"/>',
-             t(540, 182, "No password code.", 14), t(540, 208, "No token code.", 14), t(540, 234, "Just roles and rules.", 14)])
+             t(540, 182, "No passwords.", 14), t(540, 208, "No sign-in code.", 14), t(540, 234, "Just roles and rules.", 14)])
 write(S, 2, [doorman(120, ra=(44, -10)), lines_card(160, 170, 170, ["X-Org-ID: acme", "X-User-ID: 00u…", "X-User-Roles: viewer"], "#bbf7d0", 11),
              librarian(470, la=(-40, -12)), books(510, 256),
              say(470, ["A slip from the Doorman.", "That I trust."], 240)])

@@ -12,6 +12,7 @@
 - Tool count: the home page says 116; posts that gave 115 as current add "116 on Minimal 0.69.2".
 
 ### Fixed
+- Sign-in posts and drawings say the engine has no sign-in code and never sees a password, instead of no auth code or no credential.
 - Seven days is now called the demo's token lifetime, not a default.
 - Small wording errors in the deploy how-to and four sign-in posts.
 - The TiDB Cloud post title says Starter, like its text.

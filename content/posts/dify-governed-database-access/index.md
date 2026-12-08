@@ -91,7 +91,7 @@ That `pong` is Minimal running on your machine, with the API on `127.0.0.1:3045`
   ```bash
   curl http://127.0.0.1:3046/minimal/mcp/ops/v1/health
   ```
-- **An MCP token**, created outside Dify from Minimal's API (the server key is needed, and it lasts 7 days by default). Treat it as a secret.
+- **An MCP token**, created outside Dify through Minimal's API (7 days in this demo). Set `expires_in_days` on your own tokens: without it, a token on this setup never expires. Treat it as a secret.
 - **A session id (optional).** Without it, calls run under a "standing session" that agents using the same identity share. For a separate audit record, call the `start_ai_session` tool once and use that id.
 - **A model key (optional).** The demo workflow in steps 1 to 5 has no LLM node, so it runs without one. Agents and LLM nodes need a key, as in the last section.
 
@@ -233,7 +233,7 @@ One detail worth copying: the database password never reaches the model. A Code 
 - **The retest setup differed a little.** It used another SSL port, set Dify's network subnets, swapped one init image and left `agent_backend` and `local_sandbox` off.
 - **Not re-run on 5 December:** the private-IP block row and clicks in the UI. The chatflow screenshots were not retaken.
 - **Session expiry mid-run** was not observed. The shared 7-day token had already expired when we looked.
-- **Setup outside the chat:** the organisation, project, space, MCP switch and tokens came from a provisioning step with the server key. That cannot be done over MCP.
+- **Setup outside the chat:** the organisation, project, space, MCP switch and tokens came from a one-time provisioning step. That cannot be done over MCP.
 - **Schema changes need a grant.** `ddl_execute_run` is refused until a provisioning caller grants schema roles, which also cannot be granted over MCP. "Empty database" here means an empty database in a project that was registered first.
 - **No front end was built** by the chatflow. The result is the governed backend: tables, role rules and a custom API.
 - **Closed-restaurant orders return an empty response**, not an error. Add a guard step if you build on this.

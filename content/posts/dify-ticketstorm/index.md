@@ -140,7 +140,7 @@ The agent's report: 163 cheat attempts in two kinds (64 seat overwrites, 99 forg
 
 ## What you need outside the chat
 
-Some setup is not something an agent can do over MCP. It comes from a provisioning step with the server key, as in the first post:
+Some setup is not something an agent can do over MCP. It comes from a one-time provisioning step, as in the first post:
 
 - An organisation (`tks`), a project (`box`) with the Postgres database registered, a space with MCP switched on, and MCP tokens. The Custom API path is then `tks/box/tickets/claim`.
 - **To add ClickHouse to the same project,** send the project's full database list again with both engines in it, not only the new one. In our run a `PUT` worked.

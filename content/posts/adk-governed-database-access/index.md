@@ -98,7 +98,7 @@ litellm==1.110.2
 
 ## 2. Set up the data and lock the delete
 
-Rosterly uses a small Postgres database, `rosterlydb`, with two tables: `staff` (10 rows) and `shifts` (9 rows). A one-time setup script in the example repo (link coming) creates them, registers them in Minimal and mints the token. It needs your Minimal server key, so you run it yourself, on a local stack only. It adds objects and deletes nothing.
+Rosterly uses a small Postgres database, `rosterlydb`, with two tables: `staff` (10 rows) and `shifts` (9 rows). A one-time setup script in the example repo (link coming) creates them, registers them in Minimal and mints the token. Run it yourself, on a local stack only. It adds objects and deletes nothing.
 
 The part that matters for this post is the governance. The script calls these Minimal tools:
 
@@ -265,7 +265,7 @@ Recorded on the older build; the message on this card is out of date (it now say
 - **`adk web`.** The dev UI is untested, and we do not know whether it renders the confirmation step.
 - **Pitstop gateway.** Through a Pitstop gateway the connection and tool list worked, but table reads returned a 403. That is intended: the row tools (`auto_*`) are locked over MCP on every table at install. Once a table is opened (a permission template plus an unlock), reads and approved writes work (rechecked 5 December 2026).
 - **Go ADK.** A Go version (ADK v1.10.0) passed the same read, approve and refuse tests with a scripted model, not a real one. It has no `header_provider`, so headers go through a custom HTTP transport. It is not covered here.
-- **Setup outside the agent.** The organisation, project, space, token and lock settings came from a one-time setup with the server key. The agent cannot do that over MCP.
+- **Setup outside the agent.** The organisation, project, space, token and lock settings came from a one-time setup script. The agent cannot do that over MCP.
 
 ## Stop
 

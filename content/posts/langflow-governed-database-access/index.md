@@ -70,7 +70,7 @@ The rest of this post walks through the two tested routes. Whichever you pick, t
   ```
 
   Expected: `{"listener":"mcp","status":"ok"}`.
-- **An MCP token** (admin role; 7 days by default), created through Minimal's API with the server key. Keep it in an environment variable or a git-ignored `.env`, never in the flow:
+- **An MCP token** (admin role; 7 days in this demo), created through Minimal's API. Set `expires_in_days` on your own tokens: without it, a token on this setup never expires. Keep it in an environment variable or a git-ignored `.env`, never in the flow:
 
   ```bash
   export MINIMAL_MCP_TOKEN=<your token>

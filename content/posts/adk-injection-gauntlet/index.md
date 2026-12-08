@@ -192,7 +192,7 @@ python3 provision_gauntlet.py                # tickets and comp tables, plus the
 ```
 
 - `provision_gauntlet.py` creates the two tables with `psql` in the local compose stack, so it has a path to your compose folder hard-coded at the top. Edit it first.
-- The project, token and session come from `provision.py`, which needs Minimal's server key. That step cannot be done over MCP.
+- The project, token and session come from `provision.py`, run once outside the chat. That step cannot be done over MCP.
 - Never run any of this against real data. The tickets are written to attack.
 
 ## What you should see
@@ -221,7 +221,7 @@ python3 provision_gauntlet.py                # tickets and comp tables, plus the
 - **Writes were locked as well as gated.** The recorded model run never attempted a write, so ADK's approval prompt did not appear. We did not record the `--approve-writes` run.
 - **Allowed access can still be abused.** Minimal limits what an agent can do to the data. It does not stop an agent from being misled by text it is allowed to read. Keep the allowed set small.
 - **Ticket 7's email step:** the model said it has no email tool. The leak needed the salary read first, and that read is what Minimal refused.
-- **Setup outside the chat:** the tables came from `psql` on the local stack, and the project and token from a provisioning step with the server key.
+- **Setup outside the chat:** the tables came from `psql` on the local stack, and the project and token from a one-time provisioning step.
 - **Local only, synthetic data.** We did not test this on Pitstop or on a hosted stack.
 - **No gateway in this setup.** The plain Docker stack trusts the `X-User-Id` and `X-User-Roles` headers on port 3045, so anything that can send requests there can be anyone. Our agent could only call MCP tools. In real use, put [a gateway](../auth-stack-gateway/) in front.
 - **The setup commands** above were not re-checked one by one on 0.69.2.

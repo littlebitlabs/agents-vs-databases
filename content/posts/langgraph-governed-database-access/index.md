@@ -92,7 +92,7 @@ That `pong` is Minimal running on your machine, with the API on `127.0.0.1:3045`
   ```
 
   Expected: `{"listener":"mcp","status":"ok"}`.
-- **An MCP token.** It is created through the Minimal API with the server key and lasts 7 days by default. Keep it in an environment variable or a git-ignored file, never in code:
+- **An MCP token.** Create it through the Minimal API. In this demo it lasts 7 days. Set `expires_in_days` on your own tokens: without it, a token on this setup never expires. Keep it in an environment variable or a git-ignored file, never in code:
 
   ```bash
   export MINIMAL_MCP_TOKEN=<your token>

@@ -76,6 +76,6 @@ Minimal's audit log lists each call with its status. The rows here follow the re
 - **The 403 in panel 6 is the agent's own; the ones in panel 7 come from a script with no model.** In an older take, Claude declined the emails request by itself.
 - **Even with access, the emails could not be found.** The customers table has no user ID to join to the failed payments.
 - **Synthetic data, one scenario,** one model, a few takes. No column-level or row-level limits were shown, and cost and speed were not measured.
-- **Setup outside the agents:** the ClickHouse connection, token and locks come from server-key scripts.
+- **Setup outside the agents:** the ClickHouse connection, token and locks come from setup scripts.
 
 Ready for the real thing? [Read the full walkthrough.](../adk-revenue-war-room/)

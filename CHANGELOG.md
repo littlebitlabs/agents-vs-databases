@@ -8,6 +8,7 @@
 - Preview images for all 21 comics.
 
 ### Changed
+- Walkthroughs and comics describe the one-time token step without the server key.
 - Tool count: the home page says 116; posts that gave 115 as current add "116 on Minimal 0.69.2".
 
 ### Fixed

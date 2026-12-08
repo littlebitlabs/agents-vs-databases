@@ -8,3 +8,8 @@
 - Patterns: run `python3 source/stick-figures/covers.py . <slug>` after adding a comic, then add the `cover:` block.
 - What did NOT work: previewing the built site straight from `file://`.
 - Env notes: Hugo 0.170.1, same as CI. `CHROME=<path>` picks another browser for covers.py; `pngquant` keeps covers near 60 KB.
+
+## 2026-12-08 (later)
+- Key decisions & why: write "no sign-in code", not "no auth code" or "never sees a token": the engine checks its own access tokens, and a gateway can pass the caller's credential on to it.
+- Gotchas: 7 days is the demo's token lifetime, not a default. Tell readers to set `expires_in_days`.
+- Patterns: when a claim changes, search the drawings and the scripts that draw them, not only the posts.

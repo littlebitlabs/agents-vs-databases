@@ -15,7 +15,7 @@ ShowToc: false
 
 This is the short, drawn version of [the full quick-start walkthrough](../minimal-setup-quick-start/). Seven panels, no code. The full post has the commands, versions and limits.
 
-**The takeaway:** Your data already lives in a database. [minimal-setup](https://github.com/littlebitlabs/minimal-setup) puts Minimal in front of it — three containers, five commands, about ten minutes — and out come a REST API and an MCP server with 115 tools, under per-table rules, with every call recorded.
+**The takeaway:** Your data already lives in a database. [minimal-setup](https://github.com/littlebitlabs/minimal-setup) puts Minimal in front of it — three containers, five commands, about ten minutes — and out come a REST API and an MCP server with 115 tools (116 on Minimal 0.69.2), under per-table rules, with every call recorded.
 
 ## 1. The starting point
 
@@ -57,7 +57,7 @@ The fifth command is the proof: `"message":"pong"`. Minimal is running on your m
 
 ![Panel 7: the agent asks 115 tools for me; a guard labelled Minimal with a triskelion badge answers exactly what your token allows, every call goes in the book; a clipboard hangs beside, and the database wears a padlock.](panel-7.svg)
 
-One test script mints a 7-day token and proves the MCP server: 115 tools for reading and writing tables, governing them and building APIs — under exactly the permissions the token carries, with every call recorded. That is the stack every other post in this series starts from.
+One test script mints a 7-day token and proves the MCP server: 115 tools (116 on Minimal 0.69.2) for reading and writing tables, governing them and building APIs — under exactly the permissions the token carries, with every call recorded. That is the stack every other post in this series starts from.
 
 ## What the comic leaves out
 

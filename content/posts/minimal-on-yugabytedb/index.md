@@ -296,7 +296,7 @@ $ tools/call auto_read_rows
 the API answered 403 Forbidden: {"code":403,"status":"Forbidden","message":"insufficient permissions for this operation on this table, got [admin]"}
 ```
 
-The MCP door lists 115 tools. `auto_read_rows` on `department` returns the same three rows as the REST call. On `salary` it gets the same `403`. (The department rows are shortened here; the full output is in transcript 05.)
+The MCP door lists 115 tools (116 on Minimal 0.69.2). `auto_read_rows` on `department` returns the same three rows as the REST call. On `salary` it gets the same `403`. (The department rows are shortened here; the full output is in transcript 05.)
 
 One thing to know: the Core's operator must switch MCP on for the space first, or the MCP door answers `403` to everything.
 

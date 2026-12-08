@@ -231,7 +231,7 @@ $ tools/call auto_read_rows
 the API answered 403 Forbidden: {"code":403,"status":"Forbidden","message":"insufficient permissions for this operation on this table, got [admin]"}
 ```
 
-MCP access is closed until you open it: for this run, MCP read was opened on `department` only, and `salary` stayed read-locked. The caller is a token of type "MCP agent" owned by an `mcp:` user. The door lists 115 tools; `auto_read_rows` returns the same department rows as REST and the same `403` on `salary`. (Rows shortened here; the full output is in transcript 05.)
+MCP access is closed until you open it: for this run, MCP read was opened on `department` only, and `salary` stayed read-locked. The caller is a token of type "MCP agent" owned by an `mcp:` user. The door lists 115 tools (116 on Minimal 0.69.2); `auto_read_rows` returns the same department rows as REST and the same `403` on `salary`. (Rows shortened here; the full output is in transcript 05.)
 
 ### The audit log
 

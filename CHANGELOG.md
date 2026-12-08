@@ -7,6 +7,7 @@
 - Preview images for all 21 comics.
 
 ### Changed
+- Tool count: the home page says 116; posts that gave 115 as current add "116 on Minimal 0.69.2".
 
 ### Fixed
 - Small wording errors in the deploy how-to and four sign-in posts.

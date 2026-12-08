@@ -299,7 +299,7 @@ $ tools/call auto_read_rows
 the API answered 403 Forbidden: {"code":403,"status":"Forbidden","message":"insufficient permissions for this operation on this table, got [admin]"}
 ```
 
-The MCP door lists 115 tools. `auto_read_rows` returns the same department rows and the same view rows as the REST calls. On `salary` it gets the same `403`. (The department rows are shortened here; the full output is in transcript 05.)
+The MCP door lists 115 tools (116 on Minimal 0.69.2). `auto_read_rows` returns the same department rows and the same view rows as the REST calls. On `salary` it gets the same `403`. (The department rows are shortened here; the full output is in transcript 05.)
 
 ![Minimal Studio, Access dialog for acme.department: read is open table-wide and on MCP, everything else is locked or blocked.](12-studio-access-department-mcp-read-open.jpg)
 *Opening MCP read on one table. Studio checks in this order: visibility, locks, template, row scope.*

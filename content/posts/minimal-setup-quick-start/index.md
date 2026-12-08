@@ -1,6 +1,6 @@
 ---
 title: "Run Minimal yourself: three containers, five commands"
-description: "Run Minimal with the public minimal-setup repo: three containers, five commands, about ten minutes — then hand an AI agent 115 governed tools over your data."
+description: "Run Minimal with the public minimal-setup repo: three containers, five commands, about ten minutes — then hand an AI agent 115 governed tools (116 on Minimal 0.69.2) over your data."
 date: 2026-11-23
 draft: false
 tags: ["minimal", "docker", "mcp", "setup"]
@@ -26,7 +26,7 @@ Your data already lives in a database. The question is what stands between it an
 | **Auth** | You build it | Access tokens, checked on every call |
 | **Permissions** | Hand-rolled, per endpoint | Per table and per verb, enforced by the runtime |
 | **An audit trail** | One more thing to build | Every call recorded |
-| **AI agents** | A custom integration each | One MCP server, 115 tools, the same rules |
+| **AI agents** | A custom integration each | One MCP server, 115 tools (116 on Minimal 0.69.2), the same rules |
 | **Getting there** | Your own build and deploy | Three containers, five commands, about ten minutes |
 
 **What Minimal adds:** it does not replace your database. It turns it into a governed API platform: REST and MCP (Model Context Protocol) over the same tables, under the same per-table rules, with every call recorded.
@@ -100,7 +100,7 @@ One `docker compose up -d --build` starts the three containers. Only `minimal` p
 The fifth command is the proof: `"message":"pong"` from `127.0.0.1:3045`, with a 40-table schema loaded. The server key for Studio is one `grep` away.
 {{< /slide >}}
 {{< slide src="slide-4-mcp.svg" title="4. The agent's keys" alt="Terminal card: mcp-proto.py provisions a sample org and database, mints a 7-day token and proves every tool family of the 115 tools" >}}
-`mcp-proto.py` provisions a sample org and database, mints a 7-day token into a git-ignored file, and proves every tool family against the running stack: 115 tools.
+`mcp-proto.py` provisions a sample org and database, mints a 7-day token into a git-ignored file, and proves every tool family against the running stack: 115 tools (116 on Minimal 0.69.2).
 {{< /slide >}}
 {{< slide src="slide-5-403.svg" title="5. The 403" alt="Terminal card: the relay fails with license server returned unexpected status 403; the fix is to look up your public address and add it under Relay access in the portal" >}}
 The one failure you are most likely to meet. If your address is not on the **Relay access** list, the Relay exits with this 403 and nothing becomes ready. The portal's **Refused addresses** box names the caller.
@@ -109,7 +109,7 @@ The one failure you are most likely to meet. If your address is not on the **Rel
 
 ## Give an AI agent the keys
 
-Minimal's MCP server offers an agent **115 tools** — read and write tables, govern them, build APIs — under exactly the permissions its token carries, with every call recorded. The token does not exist until you create one. From the repo root:
+Minimal's MCP server offers an agent **115 tools** (116 on Minimal 0.69.2) — read and write tables, govern them, build APIs — under exactly the permissions its token carries, with every call recorded. The token does not exist until you create one. From the repo root:
 
 ```bash
 cd ..

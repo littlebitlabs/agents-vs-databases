@@ -22,7 +22,7 @@ First tested on 2026-11-20 and retested on 2026-12-05, against a local Minimal s
 
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
-| **What the crew holds** | The database credential | A Minimal access token (7 days by default) |
+| **What the crew holds** | The database credential | A Minimal access token (7 days in this demo) |
 | **What limits a write** | The prompt, plus any hook you wrote | The same hook, and per-table permissions checked by Minimal on every call |
 | **A write the hook approves** | Runs, whatever table it touches | Still checked: a locked table answers 403 even after the yes |
 | **A delete on a locked table** | Runs, if the credential allows it | Refused with a 403 the agent can read; the crew keeps running |
@@ -68,7 +68,7 @@ curl http://127.0.0.1:3046/minimal/mcp/ops/v1/health   # {"listener":"mcp","stat
 ## Before you start
 
 - **Python 3.12** and the running Minimal stack above.
-- **An MCP token** (7-day default lifetime). Keep it in a git-ignored file, never in code:
+- **An MCP token** (7 days in this demo). Set `expires_in_days` on your own tokens: without it, a token on this setup never expires. Keep it in a git-ignored file, never in code:
 
   ```bash
   cp .env.example .env.local   # then edit MINIMAL_MCP_TOKEN
@@ -218,7 +218,7 @@ A delete on a locked table is refused by Minimal: `403 Forbidden`, "this table i
 - **`MCPServerAdapter` must stay in its `with` block** while the tools are used.
 - **Adapter and `query`:** pass `query={}`; an omitted argument is sent as `null` and refused.
 - Pydantic warnings about tool fields named `schema` or `register` shadowing `BaseModel` are harmless.
-- **Token expiry:** 7 days by default, then a bare 401. Re-mint the token, and keep it out of code, logs and commits.
+- **Token expiry:** 7 days in this demo, then a bare 401. Re-mint the token, and keep it out of code, logs and commits.
 
 ## What we did not test, and the limits
 

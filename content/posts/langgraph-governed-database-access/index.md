@@ -22,7 +22,7 @@ First tested on 2026-11-20 and retested on 2026-12-05, against a local Minimal s
 
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
-| **What the agent holds** | The database credential | A Minimal access token (7 days by default) |
+| **What the agent holds** | The database credential | A Minimal access token (7 days in this demo) |
 | **What limits it** | The prompt and your graph logic | Per-table permissions, checked by Minimal on every call |
 | **A write** | Pauses for a human only if you build that | LangGraph still pauses for a human, and Minimal checks the table after the yes |
 | **A delete on a locked table** | Runs, if the credential allows it | Refused with a 403 that the model can read; the graph keeps running |
@@ -207,7 +207,7 @@ A delete on a locked table is refused by Minimal. The 403 reaches the model as a
 
 ## Gotchas
 
-- **Token expiry:** 7 days by default, then a bare 401. Re-mint the token.
+- **Token expiry:** 7 days in this demo, then a bare 401. Re-mint the token.
 - **Session loss:** a deleted session gives a 404 and does not recover by itself. Start a new one.
 - **Tool results** arrive as content-block lists. Flatten them to text before printing.
 - **Reject covers the whole turn.** If the model sends a read and a write in one message, rejecting also rejects the read. This is how the demo code works.

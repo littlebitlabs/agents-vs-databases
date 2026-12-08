@@ -29,7 +29,7 @@ A CrewAI crew is several agents working one after another. The quick way to give
 
 ![Panel 2: the analyst holds two cards, LB-Access-Token and an optional X-Session-Id; a guard labelled Minimal with a clipboard says the token checks out; a database stands to the right.](panel-2.svg)
 
-With Minimal in between, the crew gets an access token (it expires after 7 days), not a password. A session id is optional. Minimal checks the token on every call before anything reaches the database.
+With Minimal in between, the crew gets an access token (7 days in this demo), not a password. A session id is optional. Minimal checks the token on every call before anything reaches the database.
 
 ## 3. Pick a few tools
 

@@ -29,7 +29,7 @@ Connect an agent straight to your database and it carries whatever the database 
 
 ![Panel 2: the agent hands a token card to a guard labelled Minimal, who holds a clipboard and stands between the agent and the database.](panel-2.svg)
 
-Minimal stands between the agent and the database. The agent holds an access token (7 days by default), not the database credential, and Minimal checks the rules on every call.
+Minimal stands between the agent and the database. The agent holds an access token (7 days in this demo; set an expiry on yours), not the database credential, and Minimal checks the rules on every call.
 
 ## 3. Reads walk right in
 

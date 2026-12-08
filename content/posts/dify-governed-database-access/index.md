@@ -193,7 +193,7 @@ Here is what Dify shows for each failure:
 - **Wrong session id:** the node "succeeds" with an error message in the text. Re-create the session and update the header, or remove it.
 - **Pass `query` filters as a JSON string.** Given as an object, the filter was dropped without an error and the read came back unfiltered; an update sent that way was refused as a blanket update. Seen in an imported workflow; not checked on the older build.
 - **A 403 from the SSRF proxy** means the allowlist line is missing.
-- **Token lifetime:** 7 days by default, then every app using the server breaks.
+- **Token lifetime:** 7 days in this demo, then every app using the server breaks.
 - **Tool count:** 116 tools is about 66k tokens. Give an agent a small, hand-picked set (about 3.6k tokens for six, measured on the older build).
 - Re-importing the tool list can break existing apps.
 

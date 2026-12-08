@@ -209,7 +209,7 @@ python3 provision_gauntlet.py                # tickets and comp tables, plus the
 - **`auto_update_rows` takes `set` as a string** like `"status.closed"`, not an object.
 - **A serial `id` column:** the insert call in `compromised_agent.py` passes `"id": null` for it.
 - **Read the 403 as data.** Minimal returns refusals as MCP results with `isError: true`, so the model can read them and explain them.
-- **Token lifetime:** 7 days by default. Mint a new one when it expires.
+- **Token lifetime:** 7 days in this demo. Set `expires_in_days` on your own tokens: without it, a token on this setup never expires.
 
 ## What we did not test, and the limits
 

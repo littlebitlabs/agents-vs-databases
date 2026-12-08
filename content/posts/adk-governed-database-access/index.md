@@ -26,7 +26,7 @@ The ADK prototype ran on 2026-11-20 and the Rosterly demo was recorded on 2026-1
 
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
-| **What the agent holds** | The database credential | A Minimal access token (7 days by default) |
+| **What the agent holds** | The database credential | A Minimal access token (7 days in this demo) |
 | **The human's yes** | The last gate: after it, the credential decides | The first gate: Minimal's table locks still apply after it |
 | **An approved delete on a locked table** | Runs, if the credential allows it | Refused with a 403, even though the human said yes and the role is `admin` |
 | **What the model sees** | Whatever your database driver returns | A normal tool result marked as an error, which it can read and explain |
@@ -77,7 +77,7 @@ Start Minimal exactly as in the LangGraph post: [Run Minimal first](../langgraph
   ```
 
   Expected: `{"listener":"mcp","status":"ok"}`.
-- **An MCP token** with the `admin` role. It lasts 7 days by default. Keep it in a git-ignored file or an environment variable, never in code. The Rosterly setup script writes it to a git-ignored state file with mode `0600`.
+- **An MCP token** with the `admin` role. In this demo it lasts 7 days. Set `expires_in_days` on your own tokens: without it, a token on this setup never expires. Keep it in a git-ignored file or an environment variable, never in code. The Rosterly setup script writes it to a git-ignored state file with mode `0600`.
 - **A model key.** Put `ANTHROPIC_API_KEY=...` in a git-ignored `.env` next to the agent. The Rosterly demo needs a real model: it has no scripted stand-in.
 
 ## 1. Install (pinned versions)
@@ -248,7 +248,7 @@ Recorded on the older build; the message on this card is out of date (it now say
 - **A bad or expired token fails quietly.** ADK logs a `ConnectionError` while building the tool list, then tells the model that its tools are "none". You see a confused agent, not an auth error. Check the token with `curl` first.
 - **A lost or wrong session** returns a readable text result ("session not found", 404). It does not heal itself: clear the cached id and start a new session.
 - **Minimal errors are results, not exceptions.** `isError: True` reaches the model as the tool result, so it can read a 403 and adapt. (Dify, by contrast, shows such a node as succeeded.)
-- **Token lifetime:** 7 days by default, then a 401.
+- **Token lifetime:** 7 days in this demo, then a 401.
 - **Context size:** 116 tools is about 65k tokens. Give the agent a small hand-picked set.
 - Keep tokens out of logs, code and commits.
 
@@ -269,7 +269,7 @@ Recorded on the older build; the message on this card is out of date (it now say
 
 ## Stop
 
-Nothing of its own keeps running. End the chat with `exit`, an empty line or Ctrl-C. The token expires after 7 days.
+Nothing of its own keeps running. End the chat with `exit`, an empty line or Ctrl-C. The demo token expires after 7 days.
 
 ## Next
 

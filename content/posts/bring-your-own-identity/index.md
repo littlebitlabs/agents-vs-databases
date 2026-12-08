@@ -112,7 +112,7 @@ Ten guides, honestly labelled:
 
 ## The two that are not getting their own post
 
-**Keycloak** is the self-hosted answer, and the snippet above is its whole configuration. Two things to know: client roles do not live in `realm_access.roles` — they sit under `resource_access.<client>.roles`, so point `roles_claim` there if you use them — and `aud` only says `minimal-api` after you add an audience mapper to the client scope. Without it, every token refuses.
+**Keycloak** is the self-hosted answer, and the snippet above is its whole configuration. Two things to know: client roles do not live in `realm_access.roles` — they sit under `resource_access.<client>.roles`, so point `roles_claim` there if you use them — and `aud` only says `minimal-api` after you add an audience mapper to the client scope. Without it, every token is refused.
 
 **Entra ID** (Azure AD) is the one guide not yet walked through against a real tenant, so expect to double-check each screen. The snippet, as the guide ships it:
 

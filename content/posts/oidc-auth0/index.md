@@ -53,7 +53,7 @@ A custom roles claim added by an Action works the same way as `permissions` — 
 
 ## Watch out
 
-- **The issuer ends with a slash.** Auth0's `iss` is `https://<tenant>/` — copy it exactly or every token refuses with `invalid_token`. This is the cheapest mistake in the whole series to make and the cheapest to fix.
+- **The issuer ends with a slash.** Auth0's `iss` is `https://<tenant>/` — copy it exactly or every token is refused with `invalid_token`. This is the cheapest mistake in the whole series to make and the cheapest to fix.
 - A token requested **without `audience=` set** is an *opaque* token for the userinfo endpoint, not a JWT for your API. The resolver refuses it; request the audience.
 - A claim name that is a URL (custom claims must be) is matched by its exact name, dots included.
 - With `scope=openid` the token's `aud` is an **array** — your API identifier plus the tenant's `/userinfo`. The resolver matches `audience` against any element, so the snippet needs no change.

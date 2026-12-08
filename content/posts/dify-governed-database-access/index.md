@@ -81,6 +81,8 @@ curl http://127.0.0.1:3045/minimal/proof/v1/ping      # expect: "message":"pong"
 
 That `pong` is Minimal running on your machine, with the API on `127.0.0.1:3045` and the MCP server on `127.0.0.1:3046`. Nothing is exposed beyond loopback.
 
+**Keep it that way.** Minimal trusts the headers that say who is calling (`X-User-Id`, `X-User-Roles`), so whoever can reach port 3045 can be anyone. Before others can reach it, put [a gateway](../auth-stack-gateway/) in front.
+
 ## Before you start
 
 - **Docker** with Compose v2.

@@ -27,6 +27,10 @@ GUIDE = "A stick-figure guide to"
 COVERS = {
     "pitstop-make-it-yours": (AGENTS, ["Make Pitstop yours:", "serve your own", "database"],
                               [box("Your database"), MINIMAL, box("Your API")]),
+    "pitstop-admin-over-tunnel": (AGENTS, ["Administer Pitstop", "through a private", "port"],
+                                  [box("Studio"), box("Tunnel"), MINIMAL]),
+    "pitstop-bring-your-own-identity": (AGENTS, ["Bring your own", "sign-in to Pitstop"],
+                                        [box("Your provider"), box("Pitstop"), MINIMAL]),
     "adk-injection-stick-figures": (AGENTS, ["A stick-figure guide to", "prompt injection", "and your database"],
                                     [box("ADK agent", "adk"), MINIMAL, DATABASE]),
     "langgraph-stick-figures": (AGENTS, ["A stick-figure guide to", "giving a LangGraph", "agent a database"],

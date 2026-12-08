@@ -158,4 +158,6 @@ An editor gets `200` and a viewer gets `403`. A script or agent that cannot sign
 
 ## Next
 
+- [Administer Pitstop through a private port](../pitstop-admin-over-tunnel/)
+- [Bring your own sign-in to Pitstop](../pitstop-bring-your-own-identity/)
 - Not installed yet? [Start with one compose file](../minimal-pitstop-self-hosted/).

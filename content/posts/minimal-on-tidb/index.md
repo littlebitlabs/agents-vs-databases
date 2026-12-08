@@ -300,6 +300,6 @@ Look at the latency column. One read took 3622.4 ms and another took 54.7 ms. Th
 
 More films: [short cut](https://youtu.be/Rym-4HMcbKE) · [Studio walkthrough](https://youtu.be/RfVbfOeY_QQ) · [under a minute](https://youtube.com/shorts/8Qr4oxkgE_s).
 
-The quickstart (converter, loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/tidb). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=tidb&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=tidb&utm_medium=blog&utm_campaign=tier3.
+The quickstart (converter, loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/tidb). To run Minimal on your own machine, start at [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop?utm_source=tidb&utm_medium=blog&utm_campaign=tier3). More about Minimal: [littlebitlabs.com](https://littlebitlabs.com/?utm_source=tidb&utm_medium=blog&utm_campaign=tier3).
 
 If you run the quickstart and something does not match this post, tell us: hello@littlebitlabs.com.

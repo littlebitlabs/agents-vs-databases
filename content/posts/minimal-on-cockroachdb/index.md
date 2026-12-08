@@ -260,6 +260,6 @@ GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_crdb/department    mc
 
 More films: [short cut](https://youtu.be/0f_8xpTgn7g) · [Studio walkthrough](https://youtu.be/knmTuqoMkb4) · [under a minute](https://youtube.com/shorts/Np4MDgs9qv0).
 
-The quickstart (converter, loader, queries, failover script and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/cockroachdb). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=cockroachdb&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=cockroachdb&utm_medium=blog&utm_campaign=tier3.
+The quickstart (converter, loader, queries, failover script and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/cockroachdb). To run Minimal on your own machine, start at [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop?utm_source=cockroachdb&utm_medium=blog&utm_campaign=tier3). More about Minimal: [littlebitlabs.com](https://littlebitlabs.com/?utm_source=cockroachdb&utm_medium=blog&utm_campaign=tier3).
 
 If you run the quickstart and something does not match this post, tell us: hello@littlebitlabs.com.

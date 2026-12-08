@@ -330,6 +330,6 @@ Look at the latency column. The two reads that reached the database took 257.3 m
 
 More films: [short cut](https://youtu.be/ef0H7MXjM9o) · [Studio walkthrough](https://youtu.be/9qn5j6RxH64) · [under a minute](https://youtube.com/shorts/z2ZEx7UIfSg).
 
-The quickstart (compose file, converter, loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/yugabytedb). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=yugabytedb&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=yugabytedb&utm_medium=blog&utm_campaign=tier3.
+The quickstart (compose file, converter, loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/yugabytedb). To run Minimal on your own machine, start at [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop?utm_source=yugabytedb&utm_medium=blog&utm_campaign=tier3). More about Minimal: [littlebitlabs.com](https://littlebitlabs.com/?utm_source=yugabytedb&utm_medium=blog&utm_campaign=tier3).
 
 If you run the quickstart and something does not match this post, tell us: hello@littlebitlabs.com.

@@ -6,6 +6,10 @@ draft: false
 tags: ["google adk", "mcp", "prompt injection", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "ADK agent, Minimal and Database boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 

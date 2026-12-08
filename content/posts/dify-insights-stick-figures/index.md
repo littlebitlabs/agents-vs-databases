@@ -6,6 +6,10 @@ draft: false
 tags: ["dify", "clickhouse", "mcp", "analytics", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Dify, Minimal and ClickHouse boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 

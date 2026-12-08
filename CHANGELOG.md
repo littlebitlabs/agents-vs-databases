@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 ### Added
-- Preview images for the prompt-injection and LangGraph comics.
+- Preview images for all 21 comics.
 
 ### Changed
 

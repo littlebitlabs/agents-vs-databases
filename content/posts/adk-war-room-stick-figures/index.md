@@ -6,6 +6,10 @@ draft: false
 tags: ["google adk", "clickhouse", "mcp", "multi-agent", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "3 ADK agents, Minimal and ClickHouse boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 

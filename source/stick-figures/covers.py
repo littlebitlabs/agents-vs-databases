@@ -19,7 +19,9 @@ def box(label, icon=None, main=False):
 
 
 MINIMAL, DATABASE = box("Minimal", "minimal"), box("Database")
-AGENTS = "AGENTS VS DATABASES"
+AGENTS, AUTH, RIPPLE = "AGENTS VS DATABASES", "INSIDE THE AUTH STACK", "RIPPLE EFFECTS"
+DIFY, CLICKHOUSE = box("", "dify"), box("ClickHouse", "clickhouse")
+GUIDE = "A stick-figure guide to"
 
 # slug: (series, title lines, boxes from left to right)
 COVERS = {
@@ -27,6 +29,39 @@ COVERS = {
                                     [box("ADK agent", "adk"), MINIMAL, DATABASE]),
     "langgraph-stick-figures": (AGENTS, ["A stick-figure guide to", "giving a LangGraph", "agent a database"],
                                 [box("Agent"), MINIMAL, DATABASE]),
+    "adk-stick-figures": (AGENTS, [GUIDE, "giving an ADK agent", "a database"],
+                          [box("Google ADK", "adk"), MINIMAL, DATABASE]),
+    "adk-war-room-stick-figures": (AGENTS, [GUIDE, "an AI revenue", "war room"],
+                                   [box("3 ADK agents", "adk"), MINIMAL, CLICKHOUSE]),
+    "crewai-stick-figures": (AGENTS, [GUIDE, "giving a CrewAI crew", "a database"],
+                             [box("CrewAI", "crewai"), MINIMAL, DATABASE]),
+    "dify-stick-figures": (AGENTS, [GUIDE, "giving a Dify workflow", "a database"], [DIFY, MINIMAL, DATABASE]),
+    "dify-insights-stick-figures": (AGENTS, [GUIDE, "Dify analytics", "without the emails"],
+                                    [DIFY, MINIMAL, CLICKHOUSE]),
+    "dify-ticketstorm-stick-figures": (AGENTS, [GUIDE, "a 2,000-bot", "flash sale"],
+                                       [DIFY, MINIMAL, box("Postgres", "postgresql"), CLICKHOUSE]),
+    "langflow-stick-figures": (AGENTS, [GUIDE, "giving a Langflow flow", "a database"],
+                               [box("Langflow", "langflow"), MINIMAL, DATABASE]),
+    "minimal-setup-stick-figures": (AGENTS, [GUIDE, "running Minimal", "yourself"],
+                                    [box("You", "terminal"), MINIMAL, DATABASE]),
+    "pitstop-stick-figures": (AGENTS, [GUIDE, "self-hosting Minimal"],
+                              [box("One compose\nfile"), MINIMAL, box("Sign-in, TLS,\ndata, app")]),
+    "inside-the-auth-stack-stick-figures": (AUTH, [GUIDE, "the auth stack: one", "request, end to end"],
+                                            [box("Agent"), box("Gateway"), MINIMAL, DATABASE]),
+    "auth-stack-gateway-stick-figures": (AUTH, [GUIDE, "the gateway"], [box("Agent"), box("Gateway"), MINIMAL]),
+    "auth-stack-identity-provider-stick-figures": (AUTH, [GUIDE, "the identity provider"],
+                                                   [box("Okta, Auth0,\nEntra ID"), box("Resolver"), MINIMAL]),
+    "auth-stack-resolver-stick-figures": (AUTH, [GUIDE, "the resolver"], [box("Token"), box("Resolver"), MINIMAL]),
+    "auth-stack-workspace-store-stick-figures": (AUTH, [GUIDE, "the workspace store"],
+                                                 [box("Gateway"), box("Resolver", main=True), box("Postgres", "postgresql")]),
+    "auth-stack-minimal-engine-stick-figures": (AUTH, [GUIDE, "the Minimal engine"], [box("Gateway"), MINIMAL, DATABASE]),
+    "auth-stack-non-human-callers-stick-figures": (AUTH, [GUIDE, "non-human callers"],
+                                                   [box("Agents, CI,\nscripts"), box("Gateway"), MINIMAL]),
+    "decoupling-stick-figures": (RIPPLE, ["One decoupling,", "many ripples: the", "stick-figure version"],
+                                 [box("Schema"), MINIMAL, box("Decisions, not code")]),
+    "governed-path-stick-figures": (RIPPLE, [GUIDE, "the governed path"], [box("One decision"), MINIMAL, DATABASE]),
+    "unwritten-code-stick-figures": (RIPPLE, ["The cost of", "unwritten code,", "in stick figures"],
+                                     [box("Your tables"), MINIMAL, box("Code you\nnever write")]),
 }
 
 

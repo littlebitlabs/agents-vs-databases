@@ -6,6 +6,10 @@ draft: false
 tags: ["crewai", "mcp", "database access", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "CrewAI, Minimal and Database boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 

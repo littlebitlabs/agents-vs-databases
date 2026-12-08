@@ -6,6 +6,10 @@ draft: false
 tags: ["minimal", "rbac", "rest api", "explainer"]
 series: ["Inside the Auth Stack"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Gateway, Minimal and Database boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 

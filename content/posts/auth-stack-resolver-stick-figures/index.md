@@ -6,6 +6,10 @@ draft: false
 tags: ["minimal", "jwt", "authentication", "explainer"]
 series: ["Inside the Auth Stack"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Token, Resolver and Minimal boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 

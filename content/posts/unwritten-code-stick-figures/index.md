@@ -6,6 +6,10 @@ draft: false
 tags: ["minimal", "tco", "explainer"]
 series: ["Ripple Effects"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Your tables, Minimal and Code you never write boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 

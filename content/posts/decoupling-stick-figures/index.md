@@ -6,6 +6,10 @@ draft: false
 tags: ["minimal", "architecture", "explainer"]
 series: ["Ripple Effects"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Schema, Minimal and Decisions, not code boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 

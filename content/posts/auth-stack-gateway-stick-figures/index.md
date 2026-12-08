@@ -6,6 +6,10 @@ draft: false
 tags: ["minimal", "api gateway", "forward auth", "explainer"]
 series: ["Inside the Auth Stack"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Agent, Gateway and Minimal boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 

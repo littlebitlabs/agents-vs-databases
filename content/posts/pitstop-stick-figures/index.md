@@ -6,6 +6,10 @@ draft: false
 tags: ["pitstop", "self-hosted", "docker", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "One compose file, Minimal and Sign-in, TLS, data, app boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 

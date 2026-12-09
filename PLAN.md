@@ -27,3 +27,8 @@
 ## 2026-12-09: license wording, decision
 - Decisions: the quick start and its comic keep their license line, as in the minimal-setup README (owner).
 - Next: review the branch, then merge to publish.
+
+## 2026-12-09: publish
+- Completed: the owner approved publishing; both branches go into main.
+- Backlog: preview images for the other posts and the home page; the wording still waiting for the owner.
+- Next: check the live pages.

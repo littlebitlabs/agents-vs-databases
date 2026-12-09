@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- Posts: administering Pitstop through a private port, and bringing your own sign-in.
+- Post: Make Pitstop yours, serving your own PostgreSQL database.
 - The LangGraph and Dify setup steps and both prompt-injection posts say the plain setup trusts identity headers.
 - A try-it line at the end of the prompt-injection comic and post and the LangGraph comic.
 - Preview images for all 21 comics.

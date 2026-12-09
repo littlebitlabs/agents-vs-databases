@@ -14,6 +14,11 @@
 - Gotchas: 7 days is the demo's token lifetime, not a default. Tell readers to set `expires_in_days`.
 - Patterns: when a claim changes, search the drawings and the scripts that draw them, not only the posts.
 
+## 2026-12-08 (Pitstop posts)
+- What was built: three posts under `content/posts/pitstop-*`, written from the guides in the public minimal-pitstop repo.
+- Patterns: `covers.py` also draws post covers; only `-stick-figures` slugs get "COMIC".
+- Gotchas: shrink screenshots with pngquant. A new Pitstop database is readable by every role until each table gets a permission template.
+
 ## 2026-12-09
 - Key decisions & why: take license and price wording from https://littlebitlabs.com/pricing. Minimal Core has a free license that stays free, so do not call it a trial.
 - Gotchas: "trial" is still right for other vendors' cloud services and for the `X-Trial-Slug` header.

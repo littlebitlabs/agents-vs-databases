@@ -13,6 +13,12 @@
 - Blocked: two more sentences about the engine and tokens need the owner's OK (auth-stack-minimal-engine "The takeaway", inside-the-auth-stack "So the answer...").
 - Next: review the branch, then merge to publish.
 
+## 2026-12-08: Pitstop posts
+- Completed: "Make Pitstop yours" and two follow-ups (admin through a private port, own sign-in), with screenshots and preview images.
+- Decisions: posts claim only what the Pitstop guides record as run; price statements come from the live pricing page.
+- Blocked: publishing waits for the owner.
+- Next: review the posts, then merge to publish.
+
 ## 2026-12-09: license wording
 - Completed: five posts call the Minimal license free, not a trial, following the pricing page.
 - Blocked: the quick start and its comic still say the "trial license" is for evaluation, not production traffic. The pricing page says any use, commercial included. New wording needs the owner's OK.
@@ -21,3 +27,8 @@
 ## 2026-12-09: license wording, decision
 - Decisions: the quick start and its comic keep their license line, as in the minimal-setup README (owner).
 - Next: review the branch, then merge to publish.
+
+## 2026-12-09: publish
+- Completed: the owner approved publishing; both branches go into main.
+- Backlog: preview images for the other posts and the home page; the wording still waiting for the owner.
+- Next: check the live pages.

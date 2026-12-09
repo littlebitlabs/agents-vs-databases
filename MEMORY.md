@@ -22,3 +22,4 @@
 ## 2026-12-09
 - Key decisions & why: take license and price wording from https://littlebitlabs.com/pricing. Minimal Core has a free license that stays free, so do not call it a trial.
 - Gotchas: "trial" is still right for other vendors' cloud services and for the `X-Trial-Slug` header.
+- Gotchas: do not write "hard stop" for the free license; the pricing page does not say what happens above 50,000 requests during the beta.

@@ -12,3 +12,8 @@
 - Completed: setup steps and prompt-injection posts say the plain setup trusts identity headers; token step and lifetime reworded; "no auth code" is now "no sign-in code" in text and drawings; quick start moved to setup 0.3.0 and 116 tools.
 - Blocked: two more sentences about the engine and tokens need the owner's OK (auth-stack-minimal-engine "The takeaway", inside-the-auth-stack "So the answer...").
 - Next: review the branch, then merge to publish.
+
+## 2026-12-09: license wording
+- Completed: five posts call the Minimal license free, not a trial, following the pricing page.
+- Blocked: the quick start and its comic still say the "trial license" is for evaluation, not production traffic. The pricing page says any use, commercial included. New wording needs the owner's OK.
+- Next: review the branch, then merge to publish.

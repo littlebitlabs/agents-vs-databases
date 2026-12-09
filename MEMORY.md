@@ -13,3 +13,7 @@
 - Key decisions & why: write "no sign-in code", not "no auth code" or "never sees a token": the engine checks its own access tokens, and a gateway can pass the caller's credential on to it.
 - Gotchas: 7 days is the demo's token lifetime, not a default. Tell readers to set `expires_in_days`.
 - Patterns: when a claim changes, search the drawings and the scripts that draw them, not only the posts.
+
+## 2026-12-09
+- Key decisions & why: take license and price wording from https://littlebitlabs.com/pricing. Minimal Core has a free license that stays free, so do not call it a trial.
+- Gotchas: "trial" is still right for other vendors' cloud services and for the `X-Trial-Slug` header.

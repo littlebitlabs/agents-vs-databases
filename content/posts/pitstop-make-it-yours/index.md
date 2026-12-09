@@ -23,6 +23,14 @@ Your database stays where it is. Minimal connects to it and puts rules in front 
 - **Switch off the demo administrator.** It can read the passwords of the databases you add.
 - **A new database is readable by every role,** the demo viewer included, until each table gets a permission template.
 
+## Before and after
+
+Both pictures follow Pitstop's own [architecture drawings](https://github.com/littlebitlabs/minimal-pitstop/blob/main/guides/architecture.md). Green marks what you add or change.
+
+[![Before: Callers reach Pitstop only through Caddy and the APISIX gateway. The resolver and Zitadel say who is calling. Minimal Core applies the role and serves the sample database. Your database is not connected.](before.svg)](before.svg)
+
+[![After: You set things up in Minimal Studio. Minimal Core also reaches your PostgreSQL database, with your rules and your endpoint. The connection is stored with Core's definitions. The demo administrator is off, your sign-in uses an authenticator, and AI assistants stay locked out of your tables.](after.svg)](after.svg)
+
 ## What you need
 
 - A running Pitstop install served over HTTPS: [LAN](https://github.com/littlebitlabs/minimal-pitstop/blob/main/guides/install-lan.md) (what this walk used) or [Hosted](https://github.com/littlebitlabs/minimal-pitstop/blob/main/guides/install-hosted.md). Studio in a browser refuses a Local install.

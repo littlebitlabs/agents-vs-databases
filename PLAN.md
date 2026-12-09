@@ -32,3 +32,11 @@
 - Completed: the owner approved publishing; both branches go into main.
 - Backlog: preview images for the other posts and the home page; the wording still waiting for the owner.
 - Next: check the live pages.
+
+## 2026-12-09: Pitstop diagrams
+- Completed: before and after pictures in two Pitstop posts.
+- Blocked: publishing waits for the owner.
+- Next: review the pictures, then merge to publish.
+
+## 2026-12-09: publish diagrams
+- Completed: the owner approved publishing the before and after pictures.

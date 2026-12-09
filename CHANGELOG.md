@@ -8,6 +8,7 @@
 - Preview images for all 21 comics.
 
 ### Changed
+- Five posts call the Minimal license free, not a trial, with the pricing page's numbers.
 - The quick start and its comic give minimal-setup 0.3.0, Minimal 0.69.2, Relay v0.2.4 and 116 tools.
 - Walkthroughs and comics describe the one-time token step without the server key.
 - Tool count: the home page says 116; posts that gave 115 as current add "116 on Minimal 0.69.2".

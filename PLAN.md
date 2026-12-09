@@ -37,3 +37,6 @@
 - Completed: before and after pictures in two Pitstop posts.
 - Blocked: publishing waits for the owner.
 - Next: review the pictures, then merge to publish.
+
+## 2026-12-09: publish diagrams
+- Completed: the owner approved publishing the before and after pictures.

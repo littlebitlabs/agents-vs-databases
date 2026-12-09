@@ -82,4 +82,4 @@ The model is the first gate. The table locks are the second, and they do not dep
 
 Want the commands and the real transcripts? [Read the full post.](../adk-injection-gauntlet/)
 
-**Try it yourself:** start a [free self-service trial](https://license.littlebitlabs.com), then run Minimal from [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop).
+**Try it yourself:** get a [free self-service license](https://license.littlebitlabs.com), then run Minimal from [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop).

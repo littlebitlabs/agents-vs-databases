@@ -18,3 +18,8 @@
 - Decisions: posts claim only what the Pitstop guides record as run; price statements come from the live pricing page.
 - Blocked: publishing waits for the owner.
 - Next: review the posts, then merge to publish.
+
+## 2026-12-09: license wording
+- Completed: five posts call the Minimal license free, not a trial, following the pricing page.
+- Blocked: the quick start and its comic still say the "trial license" is for evaluation, not production traffic. The pricing page says any use, commercial included. New wording needs the owner's OK.
+- Next: review the branch, then merge to publish.

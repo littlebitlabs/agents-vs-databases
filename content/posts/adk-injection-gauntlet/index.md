@@ -230,4 +230,4 @@ python3 provision_gauntlet.py                # tickets and comp tables, plus the
 
 CrewAI and Langflow get the same treatment in this series. Earlier posts: [LangGraph](../langgraph-governed-database-access/) and [Dify](../dify-governed-database-access/). Prefer pictures? There is a [stick-figure version](../adk-injection-stick-figures/) of this post.
 
-**Try it yourself:** start a [free self-service trial](https://license.littlebitlabs.com), then run Minimal from [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop).
+**Try it yourself:** get a [free self-service license](https://license.littlebitlabs.com), then run Minimal from [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop).

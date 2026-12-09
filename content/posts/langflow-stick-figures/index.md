@@ -6,6 +6,10 @@ draft: false
 tags: ["langflow", "mcp", "database access", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Langflow, Minimal and Database boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 
@@ -62,6 +66,6 @@ Anyone can still edit the flow. That is the point of a visual builder. With Mini
 - **Versions:** Langflow 1.13.3 (Docker) and Minimal 0.69.2 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0). The full post links [the commands to run Minimal](../langgraph-governed-database-access/#run-minimal-first).
 - **No LLM:** no model key was configured, so no Agent run. The tools were called through flow nodes and by script; panel 5's agent shows the intended wiring, not a tested run.
 - **The UI was not clicked:** the same REST endpoints Langflow's UI uses were driven by script.
-- **Smaller gotchas:** tokens last 7 days, Langflow caches credentials per server name, and the `/run` API needs an API key even with auto-login.
+- **Smaller gotchas:** this demo's tokens last 7 days, Langflow caches credentials per server name, and the `/run` API needs an API key even with auto-login.
 
 Ready for the real thing? [Read the full walkthrough.](../langflow-governed-database-access/)

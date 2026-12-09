@@ -22,7 +22,7 @@ First tested on 2026-11-20 and retested on 2026-12-05, against a local Minimal s
 
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
-| **What the agent holds** | The database credential | A Minimal access token (7 days by default) |
+| **What the agent holds** | The database credential | A Minimal access token (7 days in this demo) |
 | **What limits it** | The prompt and your graph logic | Per-table permissions, checked by Minimal on every call |
 | **A write** | Pauses for a human only if you build that | LangGraph still pauses for a human, and Minimal checks the table after the yes |
 | **A delete on a locked table** | Runs, if the credential allows it | Refused with a 403 that the model can read; the graph keeps running |
@@ -80,6 +80,8 @@ curl http://127.0.0.1:3045/minimal/proof/v1/ping      # expect: "message":"pong"
 
 That `pong` is Minimal running on your machine, with the API on `127.0.0.1:3045` and the MCP server on `127.0.0.1:3046`. Nothing is exposed beyond loopback.
 
+**Keep it that way.** Minimal trusts the headers that say who is calling (`X-User-Id`, `X-User-Roles`), so whoever can reach port 3045 can be anyone. Before others can reach it, put [a gateway](../auth-stack-gateway/) in front.
+
 ## Before you start
 
 - **Python 3.12+** (tested on 3.14) and Docker.
@@ -90,7 +92,7 @@ That `pong` is Minimal running on your machine, with the API on `127.0.0.1:3045`
   ```
 
   Expected: `{"listener":"mcp","status":"ok"}`.
-- **An MCP token.** It is created through the Minimal API with the server key and lasts 7 days by default. Keep it in an environment variable or a git-ignored file, never in code:
+- **An MCP token.** Create it through the Minimal API. In this demo it lasts 7 days. Set `expires_in_days` on your own tokens: without it, a token on this setup never expires. Keep it in an environment variable or a git-ignored file, never in code:
 
   ```bash
   export MINIMAL_MCP_TOKEN=<your token>
@@ -205,7 +207,7 @@ A delete on a locked table is refused by Minimal. The 403 reaches the model as a
 
 ## Gotchas
 
-- **Token expiry:** 7 days by default, then a bare 401. Re-mint the token.
+- **Token expiry:** 7 days in this demo, then a bare 401. Re-mint the token.
 - **Session loss:** a deleted session gives a 404 and does not recover by itself. Start a new one.
 - **Tool results** arrive as content-block lists. Flatten them to text before printing.
 - **Reject covers the whole turn.** If the model sends a read and a write in one message, rejecting also rejects the read. This is how the demo code works.
@@ -219,4 +221,4 @@ A delete on a locked table is refused by Minimal. The 403 reaches the model as a
 
 ## Next
 
-More in this series: [Dify](../dify-governed-database-access/), [Google ADK](../adk-governed-database-access/), [prompt injection with ADK](../adk-injection-gauntlet/), [a multi-agent revenue war room](../adk-revenue-war-room/), [Ticketstorm on Dify](../dify-ticketstorm/) and [Forkful insights on Dify](../dify-forkful-insights/). CrewAI and Langflow come next.
+More in this series: [Dify](../dify-governed-database-access/), [Google ADK](../adk-governed-database-access/), [CrewAI](../crewai-governed-database-access/), [Langflow](../langflow-governed-database-access/), [prompt injection with ADK](../adk-injection-gauntlet/), [a multi-agent revenue war room](../adk-revenue-war-room/), [Ticketstorm on Dify](../dify-ticketstorm/) and [Forkful insights on Dify](../dify-forkful-insights/).

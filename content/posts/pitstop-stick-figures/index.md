@@ -6,6 +6,10 @@ draft: false
 tags: ["pitstop", "self-hosted", "docker", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "One compose file, Minimal and Sign-in, TLS, data, app boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 
@@ -53,7 +57,7 @@ The repo ships the install as a skill for 13 coding agents. The agent reads the 
 
 - **Versions:** Pitstop compose file 0.4.0, downloaded with a pinned `curl` and checked against its published SHA-256. The repo's README records testing on Docker Desktop (a Mac with an Apple chip) and Docker Engine on Debian 13; Podman, rootless Docker and a remote Docker host are untested.
 - **The modes:** localhost (the default), lan and domain decide who can reach the stack, and the mode is fixed at the first start.
-- **The license** is self-service with a free trial, no card, and a hard stop, never an invoice. Use is governed by the Minimal license agreement with Littlebit Labs; the repo has no open-source license and no source.
+- **The [free license](https://littlebitlabs.com/pricing)** is self-service and needs no card: 50,000 requests a month, commercial use included, on your own hardware. Use is governed by the Minimal license agreement with Littlebit Labs; the repo has no open-source license and no source.
 - **The repo:** [minimal-pitstop](https://github.com/littlebitlabs/minimal-pitstop) has the compose file and the install guides.
 
 Ready for the real thing? [Read the full walkthrough.](../minimal-pitstop-self-hosted/)

@@ -1,6 +1,6 @@
 ---
 title: "Run Minimal yourself: three containers, five commands"
-description: "Run Minimal with the public minimal-setup repo: three containers, five commands, about ten minutes — then hand an AI agent 115 governed tools over your data."
+description: "Run Minimal with the public minimal-setup repo: three containers, five commands, about ten minutes — then hand an AI agent 116 governed tools over your data."
 date: 2026-11-23
 draft: false
 tags: ["minimal", "docker", "mcp", "setup"]
@@ -23,10 +23,10 @@ Your data already lives in a database. The question is what stands between it an
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
 | **REST endpoints over your tables** | You write and maintain them | You point Minimal at your tables and get them |
-| **Auth** | You build it | Access tokens, checked on every call |
+| **Auth** | You build it | A token on every MCP call. The REST port trusts identity headers: keep it private, or add [a gateway](../auth-stack-gateway/) |
 | **Permissions** | Hand-rolled, per endpoint | Per table and per verb, enforced by the runtime |
 | **An audit trail** | One more thing to build | Every call recorded |
-| **AI agents** | A custom integration each | One MCP server, 115 tools, the same rules |
+| **AI agents** | A custom integration each | One MCP server, 116 tools, the same rules |
 | **Getting there** | Your own build and deploy | Three containers, five commands, about ten minutes |
 
 **What Minimal adds:** it does not replace your database. It turns it into a governed API platform: REST and MCP (Model Context Protocol) over the same tables, under the same per-table rules, with every call recorded.
@@ -59,8 +59,8 @@ Add that address in the portal under **Relay access**. The machine that runs the
 
 ## Versions used
 
-- **minimal-setup** 0.2.2, the current release in the repo's [CHANGELOG](https://github.com/littlebitlabs/minimal-setup/blob/main/CHANGELOG.md). It pins **Minimal v0.62.13-2-g2b26815** and **Relay v0.2.3**, tested on a Mac (Apple Silicon) and on Ubuntu 24.04 (x86-64).
-- This is the exact stack every walkthrough in this series ran against.
+- **minimal-setup** 0.3.0, the current release in the repo's [CHANGELOG](https://github.com/littlebitlabs/minimal-setup/blob/main/CHANGELOG.md). It pins **Minimal 0.69.2** and **Relay v0.2.4**, tested on a Mac (Apple Silicon). These versions have not been run on a Linux server.
+- The walkthroughs rerun on 5 December 2026 used these versions.
 
 ## The five commands
 
@@ -100,7 +100,7 @@ One `docker compose up -d --build` starts the three containers. Only `minimal` p
 The fifth command is the proof: `"message":"pong"` from `127.0.0.1:3045`, with a 40-table schema loaded. The server key for Studio is one `grep` away.
 {{< /slide >}}
 {{< slide src="slide-4-mcp.svg" title="4. The agent's keys" alt="Terminal card: mcp-proto.py provisions a sample org and database, mints a 7-day token and proves every tool family of the 115 tools" >}}
-`mcp-proto.py` provisions a sample org and database, mints a 7-day token into a git-ignored file, and proves every tool family against the running stack: 115 tools.
+`mcp-proto.py` provisions a sample org and database, mints a 7-day token into a git-ignored file, and proves every tool family against the running stack: 116 tools.
 {{< /slide >}}
 {{< slide src="slide-5-403.svg" title="5. The 403" alt="Terminal card: the relay fails with license server returned unexpected status 403; the fix is to look up your public address and add it under Relay access in the portal" >}}
 The one failure you are most likely to meet. If your address is not on the **Relay access** list, the Relay exits with this 403 and nothing becomes ready. The portal's **Refused addresses** box names the caller.
@@ -109,7 +109,7 @@ The one failure you are most likely to meet. If your address is not on the **Rel
 
 ## Give an AI agent the keys
 
-Minimal's MCP server offers an agent **115 tools** — read and write tables, govern them, build APIs — under exactly the permissions its token carries, with every call recorded. The token does not exist until you create one. From the repo root:
+Minimal's MCP server offers an agent **116 tools** — read and write tables, govern them, build APIs — under exactly the permissions its token carries, with every call recorded. The token does not exist until you create one. From the repo root:
 
 ```bash
 cd ..
@@ -132,7 +132,7 @@ Straight from the repo's Known limitations, all kept:
 
 - **Everything speaks plain HTTP.** Behind loopback on one machine that is fine; across a network, use the SSH tunnel. Before opening a port to the world, read the compose guide's section 4c: Docker publishes ports through its own firewall rules, so `ufw` alone does not restrict them.
 - **A trial license from the portal is for evaluation**, not for serving production traffic.
-- **Tested with Minimal v0.62.13-2-g2b26815 and Relay v0.2.3**, on a Mac (Apple Silicon) and on Ubuntu 24.04 (x86-64). Other versions and platforms may differ.
+- **Tested with Minimal 0.69.2 and Relay v0.2.4** on a Mac (Apple Silicon). The server guides were last tested with Minimal v0.62.13 on Ubuntu 24.04 (x86-64). Other versions and platforms may differ.
 - **MCP through an SSH tunnel, and the agent setup skill end to end, are (not tested).**
 - The carousel cards above are illustrations built from the repo's documented commands and outputs, not screenshots of a recorded run.
 - **There is no open-source license in the repository.** Use of Minimal, the license relay and the files there is governed by your Minimal license agreement with Littlebit Labs, its [Terms of Service](https://littlebitlabs.com/company/terms) and [Privacy Policy](https://littlebitlabs.com/company/privacy).

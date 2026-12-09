@@ -296,7 +296,7 @@ $ tools/call auto_read_rows
 the API answered 403 Forbidden: {"code":403,"status":"Forbidden","message":"insufficient permissions for this operation on this table, got [admin]"}
 ```
 
-The MCP door lists 115 tools. `auto_read_rows` on `department` returns the same three rows as the REST call. On `salary` it gets the same `403`. (The department rows are shortened here; the full output is in transcript 05.)
+The MCP door lists 115 tools (116 on Minimal 0.69.2). `auto_read_rows` on `department` returns the same three rows as the REST call. On `salary` it gets the same `403`. (The department rows are shortened here; the full output is in transcript 05.)
 
 One thing to know: the Core's operator must switch MCP on for the space first, or the MCP door answers `403` to everything.
 
@@ -330,6 +330,6 @@ Look at the latency column. The two reads that reached the database took 257.3 m
 
 More films: [short cut](https://youtu.be/ef0H7MXjM9o) · [Studio walkthrough](https://youtu.be/9qn5j6RxH64) · [under a minute](https://youtube.com/shorts/z2ZEx7UIfSg).
 
-The quickstart (compose file, converter, loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/yugabytedb). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=yugabytedb&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=yugabytedb&utm_medium=blog&utm_campaign=tier3.
+The quickstart (compose file, converter, loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/yugabytedb). To run Minimal on your own machine, start at [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop?utm_source=yugabytedb&utm_medium=blog&utm_campaign=tier3). More about Minimal: [littlebitlabs.com](https://littlebitlabs.com/?utm_source=yugabytedb&utm_medium=blog&utm_campaign=tier3).
 
 If you run the quickstart and something does not match this post, tell us: hello@littlebitlabs.com.

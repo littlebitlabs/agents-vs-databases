@@ -92,7 +92,7 @@ The film ends with a line we kept on purpose: *"Yes, it's our product. But the t
 
 - The film makes no metric or customer claims. The six stages are its own copy; the 400-calls line is in-film fiction.
 - The storyline-2 frames are motion graphics, not screen recordings — for the real thing running, watch [the ClickHouse film](../minimal-on-clickhouse-cloud/) instead.
-- The film is unpublished and its narration has not yet had a human listen.
+- The film is unpublished.
 
 ## Next
 

@@ -1,15 +1,19 @@
 ---
 title: "A stick-figure guide to the Minimal engine"
-description: "Why the Minimal engine has no auth code, as a six-panel comic: the Librarian trusts the Doorman's slip, has no side door, and applies the role."
+description: "Why the Minimal engine has no sign-in code, as a six-panel comic: the Librarian trusts the Doorman's slip, has no side door, and applies the role."
 date: 2026-12-07T06:48:00Z
 draft: false
 tags: ["minimal", "rbac", "rest api", "explainer"]
 series: ["Inside the Auth Stack"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Gateway, Minimal and Database boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 
-This is the short, drawn version of [The Minimal engine: no auth code, on purpose](../auth-stack-minimal-engine/). Six panels, no code.
+This is the short, drawn version of [The Minimal engine: no sign-in code, on purpose](../auth-stack-minimal-engine/). Six panels, no code.
 
 Prefer video? [Watch the film](https://youtu.be/9uNsCwQVOlY).
 
@@ -19,9 +23,9 @@ The Librarian is the Minimal engine. It serves the REST API and MCP tools from y
 
 ## 1. No passport checks, ever
 
-![Panel 1: the Librarian, arms out, next to a row of books, says I don't check passports, never have; a card reads no password code, no token code, just roles and rules.](panel-1.svg)
+![Panel 1: the Librarian, arms out, next to a row of books, says I don't check passports, never have; a card reads no passwords, no sign-in code, just roles and rules.](panel-1.svg)
 
-The engine contains no authentication code. It never parses a token.
+The engine has no sign-in code. It does not check your provider's token; the ID checker does.
 
 ## 2. A slip from the Doorman
 

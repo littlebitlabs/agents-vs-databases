@@ -97,7 +97,7 @@ Then register the ClickHouse database on a Minimal project. We did this in Minim
 - The ClickHouse entry uses `db_type: clickhouse`, the cloud host on port `9440` (native TLS), and `ssl_mode: require`.
 - Raw reads through MCP then use `type: "ch"` (Postgres uses `"pg"`).
 
-You also need a space with MCP switched on, an MCP token, a session id and a feature to hang the Custom APIs on. In our run a provisioning script made them with the server key, the same limit as in the first post. Their tokens last one day. Treat the token and session id as secrets.
+You also need a space with MCP switched on, an MCP token, a session id and a feature to hang the Custom APIs on. In our run a provisioning script made them, as in the first post. Their tokens last one day. Treat the token and session id as secrets.
 
 On Minimal 0.69.2 the session id is optional, and the project needs `schema_write_roles` set before these APIs can be deployed, because they use the project's database login. That is another provisioning call with the server key.
 
@@ -235,7 +235,7 @@ On the older build, that `got [admin,power]` mattered. The token behind the Dify
 - **Conversion is a proxy.** `checkout_to_order_pct` counts event rows, not sessions or users, and the model said so itself.
 - **Narration and screen differ in two places.** The film says the agent has "three" Minimal tools and that the chat builds "revenue by plan". The chatflow file has five tools, and the API built on screen is `orders_by_country_plan`.
 - **The Minimal build for the filmed run is not recorded.** The Studio sidebar in the recordings shows `v0.191.0`. We could not tie that number to the runtime build in "Versions used".
-- **Setup outside the chat:** the organisation, project, space, MCP switch and tokens came from provisioning calls with the server key, which cannot be done over MCP. The session id was pasted by hand; on 0.69.2 it is optional.
+- **Setup outside the chat:** the organisation, project, space, MCP switch and tokens came from one-time provisioning calls, which cannot be done over MCP. The session id was pasted by hand; on 0.69.2 it is optional.
 - **Not measured:** large result sets, query cost, caching, and what happens when the day-long tokens expire.
 
 ## Stop

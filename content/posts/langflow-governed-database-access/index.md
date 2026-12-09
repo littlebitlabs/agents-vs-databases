@@ -22,7 +22,7 @@ First tested on 2026-11-20 and retested on 2026-12-05 with Langflow 1.13.3 (Dock
 
 | | Without Minimal | With Minimal |
 | --- | --- | --- |
-| **What the flow holds** | The database credential, sitting in a node | A Minimal access token (7 days by default) |
+| **What the flow holds** | The database credential, sitting in a node | A Minimal access token (7 days in this demo) |
 | **What limits it** | Whatever the flow's nodes do | Per-table permissions, checked by Minimal on every call |
 | **Who can wire a node to the database** | Anyone who can edit the flow | Anyone — and the locked tables stay locked |
 | **A delete on a locked table** | Runs, if the credential allows it | The node fails with Minimal's own 403 message |
@@ -70,7 +70,7 @@ The rest of this post walks through the two tested routes. Whichever you pick, t
   ```
 
   Expected: `{"listener":"mcp","status":"ok"}`.
-- **An MCP token** (admin role; 7 days by default), created through Minimal's API with the server key. Keep it in an environment variable or a git-ignored `.env`, never in the flow:
+- **An MCP token** (admin role; 7 days in this demo), created through Minimal's API. Set `expires_in_days` on your own tokens: without it, a token on this setup never expires. Keep it in an environment variable or a git-ignored `.env`, never in the flow:
 
   ```bash
   export MINIMAL_MCP_TOKEN=<your token>
@@ -182,7 +182,7 @@ A delete on a locked table **fails the node** with Minimal's 403 message, on bot
 - **Array arguments break route A.** Use route B, or let an Agent supply the arguments (untested, see below).
 - **Server names cache credentials.** Langflow caches MCP clients and tool lists per server name. Changing a token under the same name can silently keep using the old one, so a stale-credential bug looks like "it still works". Use a new server name, or restart Langflow.
 - **`/run` needs an API key** even with auto-login on (`POST /api/v1/api_key/`).
-- **Token lifetime:** 7 days by default, then every flow using it fails with the 401 message above.
+- **Token lifetime:** 7 days in this demo, then every flow using it fails with the 401 message above.
 - **A shared sample database name can hide tables.** A fresh organisation saw `[]` from `meta_list_tables` on a shared sample database; a database with its own name (we used `lfsampledb`) worked. Possibly a Minimal discovery issue; not investigated further.
 - **Tool count:** 116 tools is about 68k tokens of context; the 7-tool subset is about 5.6k. Never bind all of them to an agent.
 - **First start is slow:** Langflow downloads dependencies for its default stdio MCP servers, so listing servers with tool counts can take over a minute.

@@ -173,4 +173,4 @@ It drops the identity headers like the first route, asks nobody, and passes the 
 
 What is left after this is your app's screens.
 
-**Try Minimal, available in GitHub:** [github.com/littlebitlabs/minimal-setup](https://github.com/littlebitlabs/minimal-setup)
+**Try Minimal, available on GitHub:** [github.com/littlebitlabs/minimal-setup](https://github.com/littlebitlabs/minimal-setup)

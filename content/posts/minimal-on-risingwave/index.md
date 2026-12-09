@@ -299,7 +299,7 @@ $ tools/call auto_read_rows
 the API answered 403 Forbidden: {"code":403,"status":"Forbidden","message":"insufficient permissions for this operation on this table, got [admin]"}
 ```
 
-The MCP door lists 115 tools. `auto_read_rows` returns the same department rows and the same view rows as the REST calls. On `salary` it gets the same `403`. (The department rows are shortened here; the full output is in transcript 05.)
+The MCP door lists 115 tools (116 on Minimal 0.69.2). `auto_read_rows` returns the same department rows and the same view rows as the REST calls. On `salary` it gets the same `403`. (The department rows are shortened here; the full output is in transcript 05.)
 
 ![Minimal Studio, Access dialog for acme.department: read is open table-wide and on MCP, everything else is locked or blocked.](12-studio-access-department-mcp-read-open.jpg)
 *Opening MCP read on one table. Studio checks in this order: visibility, locks, template, row scope.*
@@ -336,6 +336,6 @@ GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme/mv_hours_by_departmen
 
 More films: [short cut](https://youtu.be/Hc21YWpSOFU) · [Studio walkthrough](https://youtu.be/sI_RzmogC_E) · [under a minute](https://youtube.com/shorts/A3jWKJinjhw).
 
-The quickstart (converter, loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/risingwave). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=risingwave&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=risingwave&utm_medium=blog&utm_campaign=tier3.
+The quickstart (converter, loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/risingwave). To run Minimal on your own machine, start at [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop?utm_source=risingwave&utm_medium=blog&utm_campaign=tier3). More about Minimal: [littlebitlabs.com](https://littlebitlabs.com/?utm_source=risingwave&utm_medium=blog&utm_campaign=tier3).
 
 If you run the quickstart and something does not match this post, tell us: hello@littlebitlabs.com.

@@ -20,7 +20,7 @@
   <text x="200.0" y="118" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">I don't check</text>
   <text x="200.0" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">passports. Never have.</text>
   <rect x="420" y="150" width="240" height="120" rx="10" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
-  <text x="540" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">No password code.</text>
-  <text x="540" y="208" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">No token code.</text>
+  <text x="540" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">No passwords.</text>
+  <text x="540" y="208" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">No sign-in code.</text>
   <text x="540" y="234" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Just roles and rules.</text>
 </svg>

@@ -84,7 +84,7 @@ Analogies earn trust by admitting their edges. SDN centralizes *forwarding* deci
 
 - The film is an argument, not a demo: no metrics, no customers, nobody named (the "insight behind Nicira" tag appears on screen only, crediting the idea, not claiming the people).
 - The six stages of policy drift it compresses are better experienced as the story in [the endpoint tragedy](../adding-one-endpoint-a-brief-tragedy/); the enforcement mechanism it gestures at is spelled out in [the check order post](../what-an-agent-passes-through/).
-- The film is unpublished and its narration has not yet had a human listen.
+- The film is unpublished.
 
 ## Next
 

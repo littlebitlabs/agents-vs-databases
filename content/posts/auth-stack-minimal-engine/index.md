@@ -1,6 +1,6 @@
 ---
-title: "The Minimal engine: a REST API with no auth code, on purpose"
-description: "The Minimal engine never parses a token. It trusts only the identity headers the gateway sets (X-Org-ID, X-User-ID, X-User-Roles) and applies the role: zero-trust edges, RBAC inside."
+title: "The Minimal engine: a REST API with no sign-in code, on purpose"
+description: "The Minimal engine has no sign-in code. It trusts the identity headers the gateway sets (X-Org-ID, X-User-ID, X-User-Roles) and applies the role: zero-trust edges, RBAC inside."
 date: 2026-12-07T06:49:00Z
 draft: false
 tags: ["minimal", "rbac", "rest api", "zero trust", "security"]
@@ -8,15 +8,15 @@ series: ["Inside the Auth Stack"]
 author: "Littlebit Labs"
 ---
 
-The Minimal engine serves your REST API and MCP tools from your database schema. It contains **no authentication code at all.** It never sees a password. It never parses a token.
+The Minimal engine serves your REST API and MCP tools from your database schema. It has **no sign-in code.** It never sees a password, and it does not check your provider's token: the resolver does. It does check its own access tokens.
 
 That is not a gap. It is the design. Auth is easy to get subtly wrong, so all of it lives in one small, tested place: the resolver. The engine's job starts after that.
 
-{{< video id="9uNsCwQVOlY" title="The Minimal engine: no auth code, on purpose" >}}
+{{< video id="9uNsCwQVOlY" title="The Minimal engine: no sign-in code, on purpose" >}}
 
 [Watch on YouTube](https://youtu.be/9uNsCwQVOlY) · [All seven films, in order](https://www.youtube.com/playlist?list=PLEDuOAcb-LCg)
 
-![The auth stack with the Minimal engine highlighted: the gateway forwards the request with identity headers to the engine, which sits on the private network and has no auth code.](overview.svg)
+![The auth stack with the Minimal engine highlighted: the gateway forwards the request with identity headers to the engine, which sits on the private network and has no sign-in code.](overview.svg)
 
 ## What arrives
 

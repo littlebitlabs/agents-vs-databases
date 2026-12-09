@@ -106,7 +106,7 @@ Start Minimal with the commands in [the LangGraph post](../langgraph-governed-da
 
 The scripts live in an example repo (link coming). The names below are the script names.
 
-> **Steps 1 to 4 are the older build's route** and were not re-checked on 0.69.2. For the new run we used `warroom/setup_new_stack.py` instead of Studio and `mint_warroom.py`: with the server key it creates the project, ClickHouse connection and space, turns MCP on and mints a 7-day admin token. Then `provision_warroom.py` sets the locks.
+> **Steps 1 to 4 are the older build's route** and were not re-checked on 0.69.2. For the new run we used `warroom/setup_new_stack.py` instead of Studio and `mint_warroom.py`: it creates the project, ClickHouse connection and space, turns MCP on and mints a 7-day admin token. Then `provision_warroom.py` sets the locks.
 
 ## 1. Register ClickHouse in Studio
 
@@ -134,7 +134,7 @@ The fault is planted: from Nov 18, Android 4.2.0 payments fail about 62% of the 
 python3 warroom/mint_warroom.py
 ```
 
-With the server key, this turns MCP on for the space, mints a **2-day** token owned by an `mcp:` user, starts a session and creates a permission template. It saves them in a git-ignored state file. Do not commit that file.
+This turns MCP on for the space, mints a **2-day** token owned by an `mcp:` user, starts a session and creates a permission template. It saves them in a git-ignored state file. Do not commit that file.
 
 Why not mint in Studio? Studio signs in as the operator, so its tokens are operator-owned, and the MCP listener wants an `mcp:` owner.
 
@@ -230,7 +230,7 @@ These come from the 22 November runs and were not all re-checked.
 
 - **ClickHouse Cloud trials sleep when idle.** Wake the service first, or Studio's connection test times out.
 - **Register ClickHouse in Studio**, not over MCP. `ddl_create_database` is org-gated.
-- **Mint the token with the server key**, not in Studio. The MCP listener needs an `mcp:` owner.
+- **Mint the token through the API**, not in Studio. The MCP listener needs an `mcp:` owner.
 - **Two unlock flags for MCP writes:** the MCP one and the table one.
 - **Pass `created_at` as `null`** for `DEFAULT` columns. Without it you get a 417.
 - **An ADK confirmation first returns an error message** ("requires confirmation, please approve or reject") before the approved call runs. That is the pause working.
@@ -248,10 +248,10 @@ These come from the 22 November runs and were not all re-checked.
 - **The halt is only a row.** Nothing stops a rollout. A real setup needs a step that reads that row and acts on it.
 - **Locks are per channel and per table.** Minimal Studio's operator view is a separate channel. We did not show column-level or row-level limits.
 - **Only Claude Haiku 5.5** (through LiteLLM) was used. Other models were not tried.
-- **Setup outside the agents:** the project, ClickHouse connection, space, token and locks come from server-key scripts (the older route used Studio for the first three).
+- **Setup outside the agents:** the project, ClickHouse connection, space, token and locks come from setup scripts (the older route used Studio for the first three).
 - **Not re-checked on 0.69.2:** Minimal Studio (it was not running), its screenshots and setup steps.
 - **Cost, latency and scale** were not measured. The views summarise a million events, and the analyst reads only their output.
 
 ## Next
 
-The other Google ADK stories in this series cover a single governed agent and a prompt-injection test. [LangGraph came first](../langgraph-governed-database-access/), and [Dify](../dify-governed-database-access/) followed. CrewAI and Langflow are still to come.
+The other Google ADK stories in this series cover a single governed agent and a prompt-injection test. [LangGraph came first](../langgraph-governed-database-access/), then [Dify](../dify-governed-database-access/), [CrewAI](../crewai-governed-database-access/) and [Langflow](../langflow-governed-database-access/).

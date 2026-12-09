@@ -6,12 +6,16 @@ draft: false
 tags: ["minimal", "docker", "mcp", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "You, Minimal and Database boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 
 This is the short, drawn version of [the full quick-start walkthrough](../minimal-setup-quick-start/). Seven panels, no code. The full post has the commands, versions and limits.
 
-**The takeaway:** Your data already lives in a database. [minimal-setup](https://github.com/littlebitlabs/minimal-setup) puts Minimal in front of it — three containers, five commands, about ten minutes — and out come a REST API and an MCP server with 115 tools, under per-table rules, with every call recorded.
+**The takeaway:** Your data already lives in a database. [minimal-setup](https://github.com/littlebitlabs/minimal-setup) puts Minimal in front of it — three containers, five commands, about ten minutes — and out come a REST API and an MCP server with 116 tools, under per-table rules, with every call recorded.
 
 ## 1. The starting point
 
@@ -51,13 +55,13 @@ The fifth command is the proof: `"message":"pong"`. Minimal is running on your m
 
 ## 7. The agent gets its tools
 
-![Panel 7: the agent asks 115 tools for me; a guard labelled Minimal with a triskelion badge answers exactly what your token allows, every call goes in the book; a clipboard hangs beside, and the database wears a padlock.](panel-7.svg)
+![Panel 7: the agent asks 116 tools for me; a guard labelled Minimal with a triskelion badge answers exactly what your token allows, every call goes in the book; a clipboard hangs beside, and the database wears a padlock.](panel-7.svg)
 
-One test script mints a 7-day token and proves the MCP server: 115 tools for reading and writing tables, governing them and building APIs — under exactly the permissions the token carries, with every call recorded. That is the stack every other post in this series starts from.
+One test script mints a 7-day token and proves the MCP server: 116 tools for reading and writing tables, governing them and building APIs — under exactly the permissions the token carries, with every call recorded. That is the stack every other post in this series starts from.
 
 ## What the comic leaves out
 
-- **Versions:** [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.2.2, which pins Minimal v0.62.13-2-g2b26815 and Relay v0.2.3, tested on a Mac (Apple Silicon) and Ubuntu 24.04 (x86-64).
+- **Versions:** [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0, which pins Minimal 0.69.2 and Relay v0.2.4, tested on a Mac (Apple Silicon).
 - **Plain HTTP:** fine behind loopback; across a network, use an SSH tunnel. Docker publishes ports through its own firewall rules, so `ufw` alone does not restrict them.
 - **The trial license** is for evaluation, not production traffic, and the repo has no open-source license: use is governed by the Minimal license agreement.
 - **Not tested:** MCP through an SSH tunnel, and the repo's agent-install skill end to end (no agent has followed it yet).

@@ -82,10 +82,10 @@ write("panel-6", "\n  ".join([
     t(445, 252, "and only 127.0.0.1 is published", 14),
     database(630, GY - 104, w=74, label="your data")]), 6)
 
-# 7. The agent gets 115 tools, under rules
+# 7. The agent gets 116 tools, under rules
 write("panel-7", "\n  ".join([
     person(130, "Agent", antenna=True, la=(-24, 26), ra=(34, -26)),
-    say(130, ["115 tools for me?"], 200),
+    say(130, ["116 tools for me?"], 200),
     person(400, "Minimal", hat="guard", badge=True, la=(-34, -20), ra=(30, 8)),
     say(400, ["Exactly what your token", "allows. Every call", "goes in the book."], 250),
     clipboard(470, 190),

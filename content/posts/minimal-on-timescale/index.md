@@ -311,6 +311,6 @@ Add a column to `holiday` in TimescaleDB and call the same endpoint: the column 
 
 More films: [short cut](https://youtu.be/e8rpcQjnRZI) · [Studio walkthrough](https://youtu.be/sJJen-ONDnM) · [under a minute](https://youtube.com/shorts/NHBF8jGXUDU).
 
-The quickstart (loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/timescale). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=timescale&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=timescale&utm_medium=blog&utm_campaign=tier3.
+The quickstart (loader, queries, smoke scripts and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/timescale). To run Minimal on your own machine, start at [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop?utm_source=timescale&utm_medium=blog&utm_campaign=tier3). More about Minimal: [littlebitlabs.com](https://littlebitlabs.com/?utm_source=timescale&utm_medium=blog&utm_campaign=tier3).
 
 If you run the quickstart and something does not match this post, tell us: hello@littlebitlabs.com.

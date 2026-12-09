@@ -6,6 +6,10 @@ draft: false
 tags: ["google adk", "mcp", "database access", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Google ADK, Minimal and Database boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 
@@ -66,7 +70,7 @@ The 403 arrives as a normal tool result. The model reads it, says what was refus
 - **Versions:** Google ADK 2.15.0 (Python 3.12), Claude Haiku 5.5 through LiteLLM 1.110.2, and Minimal 0.69.2 (from [minimal-setup](https://github.com/littlebitlabs/minimal-setup) 0.3.0) for the 5 December retest. The saved runs behind the panels used v0.62.13-2-g2b26815; the film was recorded again on 0.69.2. The full post has [the steps to run Minimal](../langgraph-governed-database-access/#run-minimal-first).
 - **Local and synthetic:** a local stack with made-up staff records.
 - **Real model, real transcripts:** panels 4 to 7 follow saved runs of the real model. The approvals in those saved runs came from a `--yes` flag, not from a person typing.
-- **Setup outside the chat:** the sample database, the token and the delete lock came from a one-time setup with the Minimal server key. The agent cannot change them over MCP.
+- **Setup outside the chat:** the sample database, the token and the delete lock came from a one-time setup. The agent cannot change them over MCP.
 - **Real model on 0.69.2:** the three demo lines and the approval gate were run again; [limits](../adk-governed-database-access/#what-we-did-not-test-and-the-limits).
 - **Not tested:** non-admin roles beyond opening a session, expiry in the middle of a run, `adk web`, and models other than Claude Haiku 5.5. We did not query the table again after the refused delete.
 - **The film:** an 80-second version exists. Its terminal scenes are styled replays of real runs on Minimal 0.69.2, not screen recordings.

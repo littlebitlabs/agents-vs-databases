@@ -8,7 +8,7 @@ series: ["Bring Your Own Identity"]
 author: "Littlebit Labs"
 ---
 
-A workspace used to be a line in `workspaces.json`, and changing one meant editing a file and restarting the resolver — fine for three workspaces, a ritual by thirty. Now the resolver's own Postgres is the **primary workspace store**: a workspace is a row, created and changed with a CLI, serveable the moment the command returns. The JSON file is not dead; it has retired to two honest jobs — a one-shot seed, and an optional answer-while-Postgres-is-down fallback.
+A workspace used to be a line in `workspaces.json`, and changing one meant editing a file and restarting the resolver — fine for three workspaces, a ritual by thirty. Now the resolver's own Postgres is the **primary workspace store**: a workspace is a row, created and changed with a CLI, servable the moment the command returns. The JSON file is not dead; it has retired to two honest jobs — a one-shot seed, and an optional answer-while-Postgres-is-down fallback.
 
 ## The takeaway
 
@@ -42,7 +42,7 @@ DATABASE_URL=postgres://… RESOLVER_CONFIG=./resolver.json ./resolver
 
 ## The CLI
 
-![Terminal: resolver workspace add creates the workspace, resolver workspace bind binds it to its provider tenant, and resolver workspace list shows one line per workspace with slug, status and providers — serveable the moment add returns, no restart. An illustration built from the resolver's documented commands.](cli-run.svg)
+![Terminal: resolver workspace add creates the workspace, resolver workspace bind binds it to its provider tenant, and resolver workspace list shows one line per workspace with slug, status and providers — servable the moment add returns, no restart. An illustration built from the resolver's documented commands.](cli-run.svg)
 
 ```bash
 resolver workspace add --slug acme --org-id 01ORG --project-id 01PROJ --space-id 01SPACE --feature-id 01FEAT

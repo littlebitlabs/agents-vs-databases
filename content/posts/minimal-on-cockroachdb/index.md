@@ -231,7 +231,7 @@ $ tools/call auto_read_rows
 the API answered 403 Forbidden: {"code":403,"status":"Forbidden","message":"insufficient permissions for this operation on this table, got [admin]"}
 ```
 
-MCP access is closed until you open it: for this run, MCP read was opened on `department` only, and `salary` stayed read-locked. The caller is a token of type "MCP agent" owned by an `mcp:` user. The door lists 115 tools; `auto_read_rows` returns the same department rows as REST and the same `403` on `salary`. (Rows shortened here; the full output is in transcript 05.)
+MCP access is closed until you open it: for this run, MCP read was opened on `department` only, and `salary` stayed read-locked. The caller is a token of type "MCP agent" owned by an `mcp:` user. The door lists 115 tools (116 on Minimal 0.69.2); `auto_read_rows` returns the same department rows as REST and the same `403` on `salary`. (Rows shortened here; the full output is in transcript 05.)
 
 ### The audit log
 
@@ -260,6 +260,6 @@ GET     200     /minimal/api/rest/auto/v1/acme/hrd/pg/acme_crdb/department    mc
 
 More films: [short cut](https://youtu.be/0f_8xpTgn7g) · [Studio walkthrough](https://youtu.be/knmTuqoMkb4) · [under a minute](https://youtube.com/shorts/Np4MDgs9qv0).
 
-The quickstart (converter, loader, queries, failover script and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/cockroachdb). To run Minimal on your own machine, start at https://github.com/littlebitlabs/minimal-pitstop?utm_source=cockroachdb&utm_medium=blog&utm_campaign=tier3. More about Minimal: https://littlebitlabs.com/?utm_source=cockroachdb&utm_medium=blog&utm_campaign=tier3.
+The quickstart (converter, loader, queries, failover script and every transcript quoted above) is in the [quickstart folder](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/cockroachdb). To run Minimal on your own machine, start at [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop?utm_source=cockroachdb&utm_medium=blog&utm_campaign=tier3). More about Minimal: [littlebitlabs.com](https://littlebitlabs.com/?utm_source=cockroachdb&utm_medium=blog&utm_campaign=tier3).
 
 If you run the quickstart and something does not match this post, tell us: hello@littlebitlabs.com.

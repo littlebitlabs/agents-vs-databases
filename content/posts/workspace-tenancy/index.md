@@ -68,7 +68,7 @@ The same, for an internal deployment where the provider *is* the company and eve
               "workspaces": ["*"] } ] }
 ```
 
-New workspaces are serveable the moment `resolver workspace add` returns — nothing to edit, nothing to restart. The role map is still the gate: a signed-in user with no mapped group gets `403 no_role_in_workspace`.
+New workspaces are servable the moment `resolver workspace add` returns — nothing to edit, nothing to restart. The role map is still the gate: a signed-in user with no mapped group gets `403 no_role_in_workspace`.
 
 ## 3. One provider shared by many customers (multi-tenant)
 
@@ -94,7 +94,7 @@ or in the workspace file:
                        "tenants": { "entra": "11111111-2222-3333-4444-555555555555" } } } }
 ```
 
-Onboarding a customer is two commands (`workspace add`, `workspace bind`) and zero restarts. An unbound workspace refuses that provider's tokens (`workspace_not_bound`); another tenant's token refuses `no_role_in_workspace` — a mismatch is never softened into a lookup somewhere else.
+Onboarding a customer is two commands (`workspace add`, `workspace bind`) and zero restarts. An unbound workspace refuses that provider's tokens (`workspace_not_bound`); another tenant's token is refused with `no_role_in_workspace` — a mismatch is never softened into a lookup somewhere else.
 
 ## 4. List and tenant together (belt and braces)
 

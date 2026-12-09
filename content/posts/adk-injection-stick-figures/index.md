@@ -6,6 +6,10 @@ draft: false
 tags: ["google adk", "mcp", "prompt injection", "explainer"]
 series: ["Agents vs Databases"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "ADK agent, Minimal and Database boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 
@@ -73,6 +77,9 @@ The model is the first gate. The table locks are the second, and they do not dep
 - **The no-model agent is a script** that stands in for a hijacked agent. It is not a jailbroken model.
 - **The scoreboard** counts every data call in a three-minute window, including two runs of the no-model script, so refusals repeat. It is a small tally on Postgres. ClickHouse was not used.
 - **The film's terminal scenes** are styled recreations of the real transcripts.
-- **Local only, synthetic data.** Setup used a provisioning step with the server key, outside the chat.
+- **Local only, synthetic data.** Setup used a one-time provisioning step, outside the chat.
+- **No gateway in this run:** the plain setup believes whatever identity headers reach port 3045. Keep it on your own machine, or put [a gateway](../auth-stack-gateway/) in front.
 
 Want the commands and the real transcripts? [Read the full post.](../adk-injection-gauntlet/)
+
+**Try it yourself:** get a [free self-service license](https://license.littlebitlabs.com), then run Minimal from [minimal-pitstop on GitHub](https://github.com/littlebitlabs/minimal-pitstop).

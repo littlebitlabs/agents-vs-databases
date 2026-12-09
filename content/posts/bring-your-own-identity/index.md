@@ -20,12 +20,12 @@ Your users already have an identity. They sign in at Auth0, or Okta, or Clerk, o
 | **Which claim holds the roles** | Hardcoded where each service guessed | One `roles_claim` line per provider |
 | **Multi-tenant isolation** | A `WHERE org_id = ?` everyone remembers | A tenant claim bound per workspace |
 | **A second provider** | A second code path | A second entry in one JSON file |
-| **What the engine sees** | The whole token, parsed again | Three headers; it never parses a token |
+| **What the engine sees** | The whole token, parsed again | Identity headers; it does not check your token |
 | **When something is off** | Depends which service you ask | `401/403` with a one-word reason |
 
 ## How it fits together
 
-Whichever provider you pick, the shape is the same: your app signs in at the provider and brings a JWT; the gateway asks the resolver about every request; the resolver checks the token against the provider's published signing keys and answers with identity headers — your engine never parses a token.
+Whichever provider you pick, the shape is the same: your app signs in at the provider and brings a JWT; the gateway asks the resolver about every request; the resolver checks the token against the provider's published signing keys and answers with identity headers — your engine never has to check a provider token.
 
 ![Flow: your app signs in at the identity provider and gets a JWT; the app sends each request with the bearer JWT to the gateway; the gateway posts to the resolver's auth verify endpoint; the resolver fetches the provider's signing keys, cached after the first fetch, and answers with identity headers or a refusal; the gateway forwards the request to the engine with X-User-ID, X-User-Roles and X-Org-ID.](flow.svg)
 
@@ -112,7 +112,7 @@ Ten guides, honestly labelled:
 
 ## The two that are not getting their own post
 
-**Keycloak** is the self-hosted answer, and the snippet above is its whole configuration. Two things to know: client roles do not live in `realm_access.roles` — they sit under `resource_access.<client>.roles`, so point `roles_claim` there if you use them — and `aud` only says `minimal-api` after you add an audience mapper to the client scope. Without it, every token refuses.
+**Keycloak** is the self-hosted answer, and the snippet above is its whole configuration. Two things to know: client roles do not live in `realm_access.roles` — they sit under `resource_access.<client>.roles`, so point `roles_claim` there if you use them — and `aud` only says `minimal-api` after you add an audience mapper to the client scope. Without it, every token is refused.
 
 **Entra ID** (Azure AD) is the one guide not yet walked through against a real tenant, so expect to double-check each screen. The snippet, as the guide ships it:
 

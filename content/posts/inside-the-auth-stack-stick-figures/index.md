@@ -6,6 +6,10 @@ draft: false
 tags: ["minimal", "oidc", "authentication", "explainer"]
 series: ["Inside the Auth Stack"]
 author: "Littlebit Labs"
+cover:
+  image: "cover.png"
+  alt: "Agent, Gateway, Minimal and Database boxes joined by arrows, under the post title"
+  relative: true
 ShowToc: false
 ---
 
@@ -45,7 +49,7 @@ The Doorman asks the ID checker, the resolver. It checks Okta's signature, the e
 
 ![Panel 5: the Doorman holds a green card reading acme · viewer and says checked and stamped; the Librarian holds out a small table and says viewers may read orders, here you go; the Agent, on the right, has a green check above it.](panel-5.svg)
 
-The Doorman passes the request on with a stamped slip: workspace `acme`, role `viewer`. The Librarian has no auth code. It reads the slip and checks the role against the table. Viewers may read orders.
+The Doorman passes the request on with a stamped slip: workspace `acme`, role `viewer`. The Librarian has no sign-in code. It reads the slip and checks the role against the table. Viewers may read orders.
 
 ## 6. An expired passport never reaches the library
 

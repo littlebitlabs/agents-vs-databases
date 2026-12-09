@@ -22,6 +22,14 @@ It follows Pitstop's [identity provider how-to](https://github.com/littlebitlabs
 - The **Generic OIDC, Microsoft and SAML** forms below are the console's own on release 0.5.3, but **none has been completed against a real company tenant**.
 - **GitHub** has not been tried.
 
+## Before and after
+
+In the second picture, ① the sign-in goes to your provider, ② your provider sends the person back, and ③ Pitstop issues its own token. Both pictures follow Pitstop's own [architecture drawings](https://github.com/littlebitlabs/minimal-pitstop/blob/main/guides/architecture.md).
+
+[![Before: Zitadel, Pitstop's identity service, keeps the users and passwords and issues the token that the gateway and resolver check. No outside provider is connected.](before.svg)](before.svg)
+
+[![After: Zitadel's sign-in page offers your provider. The sign-in goes there (1), your provider sends the person back (2) and Zitadel issues its own token (3). The gateway, resolver and Minimal do not change. A new person has no role until you grant one.](after.svg)](after.svg)
+
 ## What you need
 
 - A [LAN](https://github.com/littlebitlabs/minimal-pitstop/blob/main/guides/install-lan.md) or [Hosted](https://github.com/littlebitlabs/minimal-pitstop/blob/main/guides/install-hosted.md) install, so the callback address is `https`.

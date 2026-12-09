@@ -24,3 +24,8 @@
 - Gotchas: "trial" is still right for other vendors' cloud services and for the `X-Trial-Slug` header.
 - Gotchas: do not write "hard stop" for the free license; the pricing page does not say what happens above 50,000 requests during the beta.
 - Key decisions & why: the quick start and its comic keep the "trial license" line, as in the minimal-setup README. Owner decided on 2026-12-09; do not change it.
+
+## 2026-12-09 (diagrams)
+- What was built: `source/pitstop/diagrams.py` writes `before.svg` and `after.svg` into two Pitstop posts.
+- Key decisions & why: same tiers, names and colours as Pitstop's own tier picture, so readers see one architecture. Green is what changes.
+- Patterns: change the script and run it again; do not edit the SVG files by hand.

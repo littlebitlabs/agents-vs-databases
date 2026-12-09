@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Before and after architecture pictures in the two posts on your own database and your own sign-in.
 - Posts: administering Pitstop through a private port, and bringing your own sign-in.
 - Post: Make Pitstop yours, serving your own PostgreSQL database.
 - The LangGraph and Dify setup steps and both prompt-injection posts say the plain setup trusts identity headers.

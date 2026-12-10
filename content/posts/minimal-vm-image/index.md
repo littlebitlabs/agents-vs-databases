@@ -1,0 +1,103 @@
+---
+title: "Minimal as a VM image: two files and one setup page"
+description: "Import one disk image into Proxmox, KVM or OpenStack, add your Minimal license in a browser, and watch the VM start Postgres, Relay and Minimal, each stage on its own timer."
+date: 2026-12-10
+draft: true
+tags: ["minimal", "self-hosted", "postgres", "proxmox", "kvm", "openstack", "setup"]
+author: "Littlebit Labs"
+cover:
+  image: "cover.jpg"
+  alt: "The Ready page: Minimal's address, the server key with a Copy button, the tunnel command and the Finish button"
+  relative: true
+---
+
+Import one disk image into Proxmox, KVM or OpenStack, add your license in a browser, and watch the VM start Postgres, Relay and Minimal, each stage on its own timer.
+
+Minimal turns the database you already have into a governed API platform: REST endpoints over your tables, permissions per table and role, and an MCP server for AI agents. Running it yourself used to mean Docker Compose or a set of install scripts. The VM image removes that step.
+
+## What's in the image, and what isn't
+
+- Ubuntu 24.04 LTS, as a QCOW2 disk for Proxmox, KVM/libvirt and OpenStack, for ARM (arm64). An Intel/AMD build is on the way.
+- Postgres 16 with pg_cron and pgvector, from Ubuntu's own packages.
+- Minimal 0.69.2 and Relay 0.2.4. Every download is checked against a pinned SHA-256 when the image is built.
+- `minimal-setup`: the first-start setup page, and the same steps as a terminal command.
+
+What isn't in it matters as much: no license, no keys, no passwords, no SSH keys, no machine ID. Each VM makes its own the first time it starts, so two VMs from one image never share a secret.
+
+## Setting it up
+
+### Import and start
+
+Import the `.qcow2` and give the VM your SSH key through cloud-init: the Cloud-Init tab in Proxmox, `--cloud-init` in `virt-install`. The image has no password to guess.
+
+### Open the setup page
+
+The page listens inside the VM only. Open a tunnel from your computer, then ask the VM for its one-time link:
+
+```bash
+ssh -L 8070:localhost:8070 ubuntu@<vm>
+sudo minimal-setup url
+```
+
+Pick the license file and its secret file from the license portal. Swap them by mistake and the page says so before anything is written.
+
+![License step with two file choosers](images/01-licence.jpg)
+
+### Allow this VM
+
+Relay calls the Littlebit license server every time it starts, and the license server only answers addresses on your Relay access list. The page shows the address the license server will see, with a Copy button and a link to the portal. Add it, press Check, and the page counts the seconds while Relay calls home.
+
+![Relay access step while Relay calls the license server](images/04-relay-checking.jpg)
+
+### Start
+
+Three stages, each with its own timer: load the database schema, start Minimal, wait for Minimal to answer. A large counter and a running clock show where it is. Reload the page and it picks up where it left off.
+
+![Start step at stage 3 of 3, each finished stage with its time](images/08-start-stage3.jpg)
+
+### Ready, then Finish
+
+The Ready page shows Minimal's address, the server key with a Copy button, and the tunnel command for Minimal Studio. Finish makes Minimal and Relay start with the VM and closes the setup page for good.
+
+## When something goes wrong
+
+Every failure says what happened and what to do next, in the words of the part that failed.
+
+| Screen | What happened | What the page says to do |
+|---|---|---|
+| ![Relay access refused with 403](images/05-relay-refused-403.jpg) | Address not on the Relay access list (403) | Add the address, wait a minute, check again |
+| ![Relay cannot open the license file, with its log](images/06-relay-bad-licence.jpg) | A license file Relay can't open | Shows Relay's own log: the real cause, not a guess |
+| ![A start stage failed, with its reason and a Try again button](images/09-start-failed.jpg) | A stage fails | Stops with its reason and time; Try again reruns it, finished work is kept |
+| ![License and secret files swapped, caught before saving](images/02-licence-wrong-file.jpg) | License and secret files swapped | Caught before anything is saved |
+
+Screenshots use 203.0.113.7, an address reserved for documentation, and a made-up server key.
+
+## No browser? Same steps in a terminal
+
+Copy both license files to the VM and run one command. It runs the same checks and prints each stage as it finishes, which also suits automation.
+
+```bash
+sudo minimal-setup install minimal-license-acme.json minimal-license-secret-acme.json
+```
+
+## How the setup page stays safe
+
+- It listens on 127.0.0.1. You reach it through SSH, never from the network by default.
+- The link carries a one-time token, kept in a root-only file and never written to the console, the login message or the logs.
+- Want it on the network instead? One flag file serves it over HTTPS with a throwaway certificate, and the console prints its SHA-256 fingerprint to compare with your browser's warning. This mode is unit-tested but not yet tried in a VM, so treat it as a preview.
+- It closes on Finish, or when nobody uses it for an hour, and never opens again once setup is done.
+- The license files are readable by root and Minimal only.
+
+## How we tested it
+
+A boot test starts a throwaway copy of the built image and runs 19 checks: page on loopback only, token root-only and absent from logs, no secrets in the image, fresh host keys, password login off, schema loads. With a real license the same test runs the whole setup through the page, presses Finish, reboots, and checks that Minimal comes back: 26 checks.
+
+The ARM image builds in about two minutes on an Apple silicon Mac and weighs 750 MB.
+
+## Try it
+
+You'll need a Minimal license, and the VM's address on your Relay access list. Then it's two files and one page.
+
+- Get the image: [artifacts.littlebitlabs.com](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages) (the image appears here with the release)
+- Open the [license portal](https://license.littlebitlabs.com)
+- [Talk to us](https://littlebitlabs.com/contact)

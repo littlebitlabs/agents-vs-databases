@@ -2,7 +2,7 @@
 title: "Minimal as a VM image: two files and one setup page"
 description: "Import one disk image into Proxmox, KVM or OpenStack, add your Minimal license in a browser, and watch the VM start Postgres, Relay and Minimal, each stage on its own timer."
 date: 2026-12-10
-draft: true
+draft: false
 tags: ["minimal", "self-hosted", "postgres", "proxmox", "kvm", "openstack", "setup"]
 author: "Littlebit Labs"
 cover:
@@ -17,7 +17,9 @@ Minimal turns the database you already have into a governed API platform: REST e
 
 ## What's in the image, and what isn't
 
-- Ubuntu 24.04 LTS, as a QCOW2 disk for Proxmox, KVM/libvirt and OpenStack, for ARM (arm64). An Intel/AMD build is on the way.
+Release 0.1.0 contains:
+
+- Ubuntu 24.04 LTS, as a QCOW2 disk for Proxmox, KVM/libvirt and OpenStack, for ARM and Intel/AMD.
 - Postgres 16 with pg_cron and pgvector, from Ubuntu's own packages.
 - Minimal 0.69.2 and Relay 0.2.4. Every download is checked against a pinned SHA-256 when the image is built.
 - `minimal-setup`: the first-start setup page, and the same steps as a terminal command.
@@ -25,6 +27,18 @@ Minimal turns the database you already have into a governed API platform: REST e
 What isn't in it matters as much: no license, no keys, no passwords, no SSH keys, no machine ID. Each VM makes its own the first time it starts, so two VMs from one image never share a secret.
 
 ## Setting it up
+
+### Download
+
+Release 0.1.0 is public, no sign-in needed. Download the file for your hardware and check it against the published checksums:
+
+```bash
+BASE=https://artifacts.littlebitlabs.com/api/packages/littlebitlabs/generic/minimal-vm-image/0.1.0
+curl -fLO "$BASE/minimal-0.69.2-ubuntu-24.04-amd64.qcow2"   # Intel/AMD, 763 MB
+curl -fLO "$BASE/minimal-0.69.2-ubuntu-24.04-arm64.qcow2"   # ARM, 750 MB
+curl -fLO "$BASE/SHA256SUMS"
+sha256sum -c --ignore-missing SHA256SUMS                     # macOS: shasum -a 256 -c --ignore-missing SHA256SUMS
+```
 
 ### Import and start
 
@@ -38,6 +52,10 @@ The page listens inside the VM only. Open a tunnel from your computer, then ask 
 ssh -L 8070:localhost:8070 ubuntu@<vm>
 sudo minimal-setup url
 ```
+
+No SSH from your laptop? The VM's console tells you what to do: log in, run `sudo minimal-setup open`, then open the address it prints and type its 8-character pairing code. It also prints the certificate's SHA-256 fingerprint to compare with your browser's warning. Allow TCP port 8070 in your firewall until setup is done. The SSH tunnel stays the default, and the more private route.
+
+![The setup page asking for the pairing code shown on the VM's console](images/13-pairing.jpg)
 
 Pick the license file and its secret file from the license portal. Swap them by mistake and the page says so before anything is written.
 
@@ -86,20 +104,20 @@ sudo minimal-setup install minimal-license-acme.json minimal-license-secret-acme
 
 - It listens on 127.0.0.1. You reach it through SSH, never from the network by default.
 - The link carries a one-time token, kept in a root-only file and never written to the console, the login message or the logs.
-- Want it on the network instead? One flag file serves it over HTTPS with a throwaway certificate, and the console prints its SHA-256 fingerprint to compare with your browser's warning. This mode is unit-tested but not yet tried in a VM, so treat it as a preview.
-- It closes on Finish, or when nobody uses it for an hour, and never opens again once setup is done.
+- Console only? `sudo minimal-setup open` serves it over HTTPS with a throwaway certificate and prints its SHA-256 fingerprint. A browser must first pair with an 8-character code that works once, locks after 5 wrong tries, and is never written to the console or the logs.
+- It closes on Finish (network mode too), or when nobody uses it for an hour, and never opens again once setup is done.
 - The license files are readable by root and Minimal only.
 
 ## How we tested it
 
-A boot test starts a throwaway copy of the built image and runs 19 checks: page on loopback only, token root-only and absent from logs, no secrets in the image, fresh host keys, password login off, schema loads. With a real license the same test runs the whole setup through the page, presses Finish, reboots, and checks that Minimal comes back: 26 checks.
+A boot test starts a throwaway copy of the built image and runs 27 checks: page on loopback only, the console-only path, token root-only and absent from logs, no secrets in the image, fresh host keys, password login off, schema loads. With a real license the same test runs the whole setup through the page, presses Finish, reboots, and checks that Minimal comes back: 27 checks. Both architectures pass the same boot test; the full run with a real license is verified on ARM.
 
-The ARM image builds in about two minutes on an Apple silicon Mac and weighs 750 MB.
+The ARM image builds in about two minutes on an Apple silicon Mac and weighs 750 MB. The Intel/AMD image builds in about three and a half minutes and weighs about 730 MB.
 
 ## Try it
 
 You'll need a Minimal license, and the VM's address on your Relay access list. Then it's two files and one page.
 
-- Get the image: [artifacts.littlebitlabs.com](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages) (the image appears here with the release)
+- Get the image: [minimal-vm-image 0.1.0](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages/generic/minimal-vm-image/0.1.0) (Intel/AMD 763 MB, ARM 750 MB)
 - Open the [license portal](https://license.littlebitlabs.com)
 - [Talk to us](https://littlebitlabs.com/contact)

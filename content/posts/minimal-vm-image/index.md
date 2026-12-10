@@ -53,6 +53,8 @@ Relay calls the Littlebit license server every time it starts, and the license s
 
 Three stages, each with its own timer: load the database schema, start Minimal, wait for Minimal to answer. A large counter and a running clock show where it is. Reload the page and it picks up where it left off.
 
+Beside every step, a live panel shows what runs on this VM: the license server outside, then Relay, Minimal Core and Postgres 16 inside the VM, each with its state and time.
+
 ![Start step at stage 3 of 3, each finished stage with its time](images/08-start-stage3.jpg)
 
 ### Ready, then Finish

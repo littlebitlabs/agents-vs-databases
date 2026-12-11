@@ -17,9 +17,9 @@ Minimal turns the database you already have into a governed API platform: REST e
 
 ## What's in the image, and what isn't
 
-Release 0.1.0 contains:
+Release 0.1.1 contains:
 
-- Ubuntu 24.04 LTS, as a QCOW2 disk for Proxmox, KVM/libvirt and OpenStack, for ARM and Intel/AMD.
+- Ubuntu 24.04 LTS (Ubuntu's minimal cloud image), as a QCOW2 disk for Proxmox, KVM/libvirt and OpenStack, for ARM and Intel/AMD. Logs are in `journalctl`; there are no man pages or vim, and `sudo unminimize` brings them back.
 - Postgres 16 with pg_cron and pgvector, from Ubuntu's own packages.
 - Minimal 0.69.2 and Relay 0.2.4. Every download is checked against a pinned SHA-256 when the image is built.
 - `minimal-setup`: the first-start setup page, and the same steps as a terminal command.
@@ -30,12 +30,12 @@ What isn't in it matters as much: no license, no keys, no passwords, no SSH keys
 
 ### Download
 
-Release 0.1.0 is public, no sign-in needed. Download the file for your hardware and check it against the published checksums:
+Release 0.1.1 is public, no sign-in needed. Download the file for your hardware and check it against the published checksums:
 
 ```bash
-BASE=https://artifacts.littlebitlabs.com/api/packages/littlebitlabs/generic/minimal-vm-image/0.1.0
-curl -fLO "$BASE/minimal-0.69.2-ubuntu-24.04-amd64.qcow2"   # Intel/AMD, 763 MB
-curl -fLO "$BASE/minimal-0.69.2-ubuntu-24.04-arm64.qcow2"   # ARM, 750 MB
+BASE=https://artifacts.littlebitlabs.com/api/packages/littlebitlabs/generic/minimal-vm-image/0.1.1
+curl -fLO "$BASE/minimal-0.69.2-ubuntu-24.04-amd64.qcow2"   # Intel/AMD, 443 MB
+curl -fLO "$BASE/minimal-0.69.2-ubuntu-24.04-arm64.qcow2"   # ARM, 402 MB
 curl -fLO "$BASE/SHA256SUMS"
 sha256sum -c --ignore-missing SHA256SUMS                     # macOS: shasum -a 256 -c --ignore-missing SHA256SUMS
 ```
@@ -110,14 +110,14 @@ sudo minimal-setup install minimal-license-acme.json minimal-license-secret-acme
 
 ## How we tested it
 
-A boot test starts a throwaway copy of the built image and runs 27 checks: page on loopback only, the console-only path, token root-only and absent from logs, no secrets in the image, fresh host keys, password login off, schema loads. With a real license the same test runs the whole setup through the page, presses Finish, reboots, and checks that Minimal comes back: 27 checks. Both architectures pass the same boot test; the full run with a real license is verified on ARM.
+A boot test starts a throwaway copy of the built image and runs 29 checks: page on loopback only, the console-only path, token root-only and absent from logs, no secrets or build leftovers in the image, fresh host keys, password login off, schema loads. Both 0.1.1 images pass it. The full setup with a real license (Relay, start, Finish, reboot, Minimal comes back) was run on the earlier 0.1.0 ARM image; it has not been rerun on 0.1.1 yet.
 
-The ARM image builds in about two minutes on an Apple silicon Mac and weighs 750 MB. The Intel/AMD image builds in about three and a half minutes and weighs about 730 MB.
+The 0.1.1 images are about half the size of 0.1.0: 402 MB for ARM and 443 MB for Intel/AMD.
 
 ## Try it
 
 You'll need a Minimal license, and the VM's address on your Relay access list. Then it's two files and one page.
 
-- Get the image: [minimal-vm-image 0.1.0](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages/generic/minimal-vm-image/0.1.0) (Intel/AMD 763 MB, ARM 750 MB)
+- Get the image: [minimal-vm-image 0.1.1](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages/generic/minimal-vm-image/0.1.1) (Intel/AMD 443 MB, ARM 402 MB)
 - Open the [license portal](https://license.littlebitlabs.com)
 - [Talk to us](https://littlebitlabs.com/contact)

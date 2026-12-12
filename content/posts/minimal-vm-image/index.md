@@ -110,7 +110,7 @@ sudo minimal-setup install minimal-license-acme.json minimal-license-secret-acme
 
 ## How we tested it
 
-A boot test starts a throwaway copy of the built image and runs 29 checks: page on loopback only, the console-only path, token root-only and absent from logs, no secrets or build leftovers in the image, fresh host keys, password login off, schema loads. Both 0.1.1 images pass it. The full setup with a real license (Relay, start, Finish, reboot, Minimal comes back) was run on the earlier 0.1.0 ARM image; it has not been rerun on 0.1.1 yet.
+A boot test starts a throwaway copy of the built image and runs 29 checks: page on loopback only, the console-only path, token root-only and absent from logs, no secrets or build leftovers in the image, fresh host keys, password login off, schema loads. Both 0.1.1 images pass it. The full setup with a real license (Relay, start, Finish, reboot, Minimal comes back) passed on the 0.1.1 ARM image, as downloaded, in a local VM. It has not been run on Intel/AMD yet.
 
 The 0.1.1 images are about half the size of 0.1.0: 402 MB for ARM and 443 MB for Intel/AMD.
 

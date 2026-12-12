@@ -110,14 +110,40 @@ sudo minimal-setup install minimal-license-acme.json minimal-license-secret-acme
 
 ## How we tested it
 
-A boot test starts a throwaway copy of the built image and runs 29 checks: page on loopback only, the console-only path, token root-only and absent from logs, no secrets or build leftovers in the image, fresh host keys, password login off, schema loads. Both 0.1.1 images pass it. The full setup with a real license (Relay, start, Finish, reboot, Minimal comes back) was run on the earlier 0.1.0 ARM image; it has not been rerun on 0.1.1 yet.
+A boot test starts a throwaway copy of the built image and runs 29 checks: page on loopback only, the console-only path, token root-only and absent from logs, no secrets or build leftovers in the image, fresh host keys, password login off, schema loads. Both 0.1.1 images pass it. The full setup with a real license (Relay, start, Finish, reboot, Minimal comes back) passed on the 0.1.1 ARM image, as downloaded, in a local VM. It has not been run on Intel/AMD yet.
 
 The 0.1.1 images are about half the size of 0.1.0: 402 MB for ARM and 443 MB for Intel/AMD.
+
+## Want the full stack? The Pitstop image
+
+This image runs Minimal on its own. If you want sign-in and a gateway too, there is a second image: **minimal-pitstop**. It is Ubuntu 24.04 with Docker and Pitstop 0.5.5 (Minimal and its full stack), with every container image already on the disk, so nothing is pulled on first start.
+
+Release 0.1.2 is public, for ARM and Intel/AMD:
+
+```bash
+BASE=https://artifacts.littlebitlabs.com/api/packages/littlebitlabs/generic/minimal-pitstop-vm-image/0.1.2
+curl -fLO "$BASE/minimal-pitstop-0.5.5-ubuntu-24.04-amd64.qcow2"   # Intel/AMD, 2.2 GB
+curl -fLO "$BASE/minimal-pitstop-0.5.5-ubuntu-24.04-arm64.qcow2"   # ARM, 2.1 GB
+curl -fLO "$BASE/SHA256SUMS"
+sha256sum -c --ignore-missing SHA256SUMS
+```
+
+Give it 2 vCPU, 4 GiB of memory and a 40 GB disk, and your SSH key through cloud-init. Start it, and Pitstop's install wizard waits inside the VM, the same way the setup page does here:
+
+```bash
+ssh -L 8070:localhost:8070 ubuntu@<vm>
+pitstop-url        # on the VM: prints the wizard's one-time link
+```
+
+In the wizard, give it your license key file, its file secret and your organization slug. Add the VM's public address to Relay access first. **Finish** closes the wizard for good, and the stack starts with the VM from then on. An unused wizard closes itself after an hour; `sudo systemctl restart pitstop-wizard` opens it again with a new link.
+
+Both 0.1.2 images pass the 29 first-start checks. A full install with a real license has been run on ARM; not yet on Intel/AMD.
 
 ## Try it
 
 You'll need a Minimal license, and the VM's address on your Relay access list. Then it's two files and one page.
 
 - Get the image: [minimal-vm-image 0.1.1](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages/generic/minimal-vm-image/0.1.1) (Intel/AMD 443 MB, ARM 402 MB)
+- Or the full stack: [minimal-pitstop-vm-image 0.1.2](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages/generic/minimal-pitstop-vm-image/0.1.2) (Intel/AMD 2.2 GB, ARM 2.1 GB)
 - Open the [license portal](https://license.littlebitlabs.com)
 - [Talk to us](https://littlebitlabs.com/contact)

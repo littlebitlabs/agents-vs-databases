@@ -137,6 +137,6 @@ This image runs Minimal on its own. **minimal-pitstop** adds sign-in, a gateway,
 You'll need a Minimal license, and the VM's address on your Relay access list. Then it's two files and one page.
 
 - Get the image: [minimal-vm-image 0.1.1](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages/generic/minimal-vm-image/0.1.1) (Intel/AMD 443 MB, ARM 402 MB)
-- Or the full stack: [minimal-pitstop-vm-image 0.1.2](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages/generic/minimal-pitstop-vm-image/0.1.2) (Intel/AMD 2.2 GB, ARM 2.1 GB)
+- Or the full stack: [minimal-pitstop-vm-image 0.1.3](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages/generic/minimal-pitstop-vm-image/0.1.3) (Intel/AMD 2.4 GB, ARM 2.3 GB)
 - Open the [license portal](https://license.littlebitlabs.com)
 - [Talk to us](https://littlebitlabs.com/contact)

@@ -34,6 +34,8 @@ We ran this on a MariaDB Cloud service on the free tier. The agent side took the
 | Minimal | Core 0.69.2, self-hosted on a Hetzner Cloud server from the [Minimal VM image](../minimal-vm-image/) |
 | The agent | Claude Code 2.1.311 with Claude Sonnet 5.5 |
 
+**Tested versions:** we ran this on MariaDB Cloud's 12.3 (this post) and on our own MariaDB 10.11 ([first post](../minimal-on-mariadb/)).
+
 ## First, the cloud side
 
 ### 1. Check who can reach the database

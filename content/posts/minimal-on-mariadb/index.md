@@ -46,7 +46,7 @@ Your product's code does not change.
 | Minimal | Core 0.69.2, from the [Minimal VM image](../minimal-vm-image/) 0.1.1, on a Hetzner Cloud server with 2 vCPU and 3.7 GiB RAM |
 | The agent | Claude Code 2.1.311 with Claude Sonnet 5.5 |
 
-For a MariaDB in the cloud, see the [MariaDB Cloud post](../cloud-mariadb/).
+**Tested versions:** we ran this on MariaDB 10.11 (this post) and on MariaDB Cloud's 12.3 ([cloud post](../cloud-mariadb/)).
 
 ## Step 1: Connect the database
 

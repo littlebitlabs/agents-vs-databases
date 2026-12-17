@@ -25,9 +25,9 @@ GUIDE = "A stick-figure guide to"
 
 # slug: (series, title lines, boxes from left to right)
 COVERS = {
-    "minimal-on-mariadb": (AGENTS, ["Minimal for MariaDB:", "give AI agents", "answers, not tables"],
+    "minimal-on-mariadb": (AGENTS, ["Connect AI agents to", "MariaDB with Minimal:", "answers, not tables"],
                            [box("AI agent"), MINIMAL, box("MariaDB", "mariadb")]),
-    "cloud-mariadb": (AGENTS, ["MariaDB Cloud for", "AI agents: answers", "over MCP"],
+    "cloud-mariadb": (AGENTS, ["Connect AI agents to", "MariaDB Cloud with Minimal:", "answers, not tables"],
                       [box("AI agent"), MINIMAL, box("MariaDB Cloud", "mariadb")]),
     "pitstop-make-it-yours": (AGENTS, ["Make Pitstop yours:", "serve your own", "database"],
                               [box("Your database"), MINIMAL, box("Your API")]),

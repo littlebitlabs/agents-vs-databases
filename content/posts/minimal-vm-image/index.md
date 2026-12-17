@@ -1,8 +1,9 @@
 ---
 title: "Minimal as a VM image: two files and one setup page"
-description: "Import one disk image into Proxmox, KVM or OpenStack, add your Minimal license in a browser, and watch the VM start Postgres, Relay and Minimal, each stage on its own timer."
+description: "Start a VM from one disk image, add your Minimal license in a browser, and watch the VM start Postgres, Relay and Minimal, each stage on its own timer."
 date: 2026-12-10
 draft: false
+series: ["Minimal from a VM image"]
 tags: ["minimal", "self-hosted", "postgres", "proxmox", "kvm", "openstack", "setup"]
 author: "Littlebit Labs"
 cover:
@@ -11,7 +12,7 @@ cover:
   relative: true
 ---
 
-Import one disk image into Proxmox, KVM or OpenStack, add your license in a browser, and watch the VM start Postgres, Relay and Minimal, each stage on its own timer.
+Start a VM from one disk image, add your license in a browser, and watch the VM start Postgres, Relay and Minimal, each stage on its own timer.
 
 Minimal turns the database you already have into a governed API platform: REST endpoints over your tables, permissions per table and role, and an MCP server for AI agents. Running it yourself used to mean Docker Compose or a set of install scripts. The VM image removes that step.
 
@@ -19,7 +20,7 @@ Minimal turns the database you already have into a governed API platform: REST e
 
 Release 0.1.1 contains:
 
-- Ubuntu 24.04 LTS (Ubuntu's minimal cloud image), as a QCOW2 disk for Proxmox, KVM/libvirt and OpenStack, for ARM and Intel/AMD. Logs are in `journalctl`; there are no man pages or vim, and `sudo unminimize` brings them back.
+- Ubuntu 24.04 LTS (Ubuntu's minimal cloud image), as a QCOW2 disk with cloud-init, for ARM and Intel/AMD. We have run it on QEMU and DigitalOcean; Proxmox, KVM/libvirt and OpenStack take the same format but are not tried yet. Logs are in `journalctl`; there are no man pages or vim, and `sudo unminimize` brings them back.
 - Postgres 16 with pg_cron and pgvector, from Ubuntu's own packages.
 - Minimal 0.69.2 and Relay 0.2.4. Every download is checked against a pinned SHA-256 when the image is built.
 - `minimal-setup`: the first-start setup page, and the same steps as a terminal command.
@@ -77,7 +78,7 @@ Beside every step, a live panel shows what runs on this VM: the license server o
 
 ### Ready, then Finish
 
-The Ready page shows Minimal's address, the server key with a Copy button, and the tunnel command for Minimal Studio. Finish makes Minimal and Relay start with the VM and closes the setup page for good.
+The Ready page shows Minimal's address, the server key with a Copy button, and the tunnel command for Minimal Studio (Studio reaches Minimal through that tunnel; signing in with the server key has not been tested on the image yet). Finish makes Minimal and Relay start with the VM and closes the setup page for good.
 
 ## When something goes wrong
 
@@ -110,34 +111,26 @@ sudo minimal-setup install minimal-license-acme.json minimal-license-secret-acme
 
 ## How we tested it
 
-A boot test starts a throwaway copy of the built image and runs 29 checks: page on loopback only, the console-only path, token root-only and absent from logs, no secrets or build leftovers in the image, fresh host keys, password login off, schema loads. Both 0.1.1 images pass it. The full setup with a real license (Relay, start, Finish, reboot, Minimal comes back) passed on the 0.1.1 ARM image, as downloaded, in a local VM. It has not been run on Intel/AMD yet.
+A boot test starts a throwaway copy of the built image and runs 29 checks: page on loopback only, the console-only path, token root-only and absent from logs, no secrets or build leftovers in the image, fresh host keys, password login off, schema loads. Both 0.1.1 images pass it. The full setup with a real license (Relay, start, Finish, reboot, Minimal comes back) passed on the 0.1.1 images as downloaded: ARM in a local VM, Intel/AMD on a DigitalOcean droplet.
 
 The 0.1.1 images are about half the size of 0.1.0: 402 MB for ARM and 443 MB for Intel/AMD.
 
-## Want the full stack? The Pitstop image
+## On DigitalOcean
 
-This image runs Minimal on its own. If you want sign-in and a gateway too, there is a second image: **minimal-pitstop**. It is Ubuntu 24.04 with Docker and Pitstop 0.5.5 (Minimal and its full stack), with every container image already on the disk, so nothing is pulled on first start.
-
-Release 0.1.2 is public, for ARM and Intel/AMD:
+The Intel/AMD image runs as a DigitalOcean custom image. DigitalOcean imports straight from the download link:
 
 ```bash
-BASE=https://artifacts.littlebitlabs.com/api/packages/littlebitlabs/generic/minimal-pitstop-vm-image/0.1.2
-curl -fLO "$BASE/minimal-pitstop-0.5.5-ubuntu-24.04-amd64.qcow2"   # Intel/AMD, 2.2 GB
-curl -fLO "$BASE/minimal-pitstop-0.5.5-ubuntu-24.04-arm64.qcow2"   # ARM, 2.1 GB
-curl -fLO "$BASE/SHA256SUMS"
-sha256sum -c --ignore-missing SHA256SUMS
+URL=https://artifacts.littlebitlabs.com/api/packages/littlebitlabs/generic/minimal-vm-image/0.1.1/minimal-0.69.2-ubuntu-24.04-amd64.qcow2
+doctl compute image create minimal --region nyc3 --image-distribution Ubuntu --image-url "$URL"
+# wait until the image is available (about 11 minutes), then:
+doctl compute droplet create minimal --region nyc3 --size s-1vcpu-2gb --image <image-id> --ssh-keys <key-id>
 ```
 
-Give it 2 vCPU, 4 GiB of memory and a 40 GB disk, and your SSH key through cloud-init. Start it, and Pitstop's install wizard waits inside the VM, the same way the setup page does here:
+**Log in as `root`, not `ubuntu`:** DigitalOcean puts your SSH key on root for custom images. Everything after that is the same: `ssh -L 8070:localhost:8070 root@<droplet>`, then `minimal-setup url`.
 
-```bash
-ssh -L 8070:localhost:8070 ubuntu@<vm>
-pitstop-url        # on the VM: prints the wizard's one-time link
-```
+## Want the full stack?
 
-In the wizard, give it your license key file, its file secret and your organization slug. Add the VM's public address to Relay access first. **Finish** closes the wizard for good, and the stack starts with the VM from then on. An unused wizard closes itself after an hour; `sudo systemctl restart pitstop-wizard` opens it again with a new link.
-
-Both 0.1.2 images pass the 29 first-start checks. A full install with a real license has been run on ARM; not yet on Intel/AMD.
+This image runs Minimal on its own. **minimal-pitstop** adds sign-in, a gateway, a sample app and a dataset, in one disk image: see [Pitstop from a VM image](../pitstop-from-a-vm-image/), and [Pitstop Hosted](../pitstop-hosted-from-a-vm-image/) for a public address with real certificates.
 
 ## Try it
 

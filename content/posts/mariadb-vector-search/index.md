@@ -3,7 +3,7 @@ title: "Let AI agents search MariaDB Cloud by meaning, with Minimal"
 description: "MariaDB can search vectors itself. We let an AI agent ask which roles are most like a Senior Engineer in Platform: it got five roles back by meaning, and the table of vectors stayed closed."
 summary: "MariaDB can search vectors itself. We let an AI agent ask which roles are most like a Senior Engineer in Platform: it got five roles back by meaning, and the table of vectors stayed closed."
 date: 2026-12-17
-draft: true
+draft: false
 tags: ["mariadb", "mariadb-cloud", "mcp", "ai-agents", "vector-search"]
 series: ["Cloud Databases"]
 author: "Littlebit Labs"

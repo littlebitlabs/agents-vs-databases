@@ -25,6 +25,10 @@ AI agent ──MCP, own token──► Minimal (your server) ──TLS──► 
                              tables closed, calls recorded
 ```
 
+{{< video id="lSES4GxJvuQ" title="How AI agents get answers from MariaDB Cloud, not tables" >}}
+
+[Watch on YouTube](https://youtu.be/lSES4GxJvuQ) · [The screen-by-screen walkthrough](https://youtu.be/7UMoBPTrmx4)
+
 We ran this on a MariaDB Cloud service on the free tier. The agent side took the same steps as on a [MariaDB we run ourselves](../minimal-on-mariadb/). The cloud side had four things worth knowing first.
 
 | | |

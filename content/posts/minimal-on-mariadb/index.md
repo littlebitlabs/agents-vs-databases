@@ -22,6 +22,10 @@ Then we asked it for individual salaries. It tried the `salary` table, was refus
 ![A terminal: the agent calls Minimal's call_api and answers with typical pay for ten departments, Platform withheld. Asked for individual salaries, it calls auto_read_rows, gets 403 Forbidden, and says the table is locked against reads by agents.](23-terminal-ai-agent.jpg)
 *Claude Code in a terminal, with Minimal as its only tools.*
 
+{{< video id="ywjKA8Om0JI" title="How AI agents get answers from MariaDB, not tables" >}}
+
+[Watch on YouTube](https://youtu.be/ywjKA8Om0JI) · [The screen-by-screen walkthrough](https://youtu.be/VvzvGLsQ33c)
+
 That is a useful way to let AI agents into a product: give them the answer, and keep the table. This post shows how we did it with Minimal on a plain MariaDB, and one permission to get right before you copy it.
 
 ## The problem with giving an agent a database login

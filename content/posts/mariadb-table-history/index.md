@@ -24,6 +24,10 @@ Then we asked it to show the table as it was before the reorganisation. Refused:
 ![A terminal: the agent calls Minimal's call_api and lists each team's size before the reorganisation and now. Asked for the staff table itself, it calls auto_read_rows, gets 403 Forbidden, and says the table is locked against agent reads.](01-terminal-ai-agent-history.jpg)
 *Claude Code in a terminal, with Minimal as its only tools.*
 
+{{< video id="I2xzDqaCU1A" title="How AI agents get answers from MariaDB's table history" >}}
+
+[Watch on YouTube](https://youtu.be/I2xzDqaCU1A)
+
 This post is the follow-up to [connecting AI agents to MariaDB with Minimal](../minimal-on-mariadb/). Same server, same data, one new ingredient: a MariaDB feature called system-versioned tables.
 
 ## MariaDB remembers

@@ -3,7 +3,7 @@ title: "Give AI agents answers from MariaDB's history, with Minimal"
 description: "MariaDB remembers every change a table goes through. We let an AI agent ask how Acme's teams looked before a reorganisation: it got a finished answer from that history, and the table itself stayed closed."
 summary: "MariaDB remembers every change a table goes through. We let an AI agent ask how Acme's teams looked before a reorganisation: it got a finished answer from that history, and the table itself stayed closed."
 date: 2026-12-17
-draft: true
+draft: false
 tags: ["mariadb", "mcp", "ai-agents", "system-versioned-tables"]
 series: ["Database Quickstarts"]
 author: "Littlebit Labs"

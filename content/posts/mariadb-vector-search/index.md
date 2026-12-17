@@ -24,6 +24,10 @@ Then we asked it to show the table the vectors live in. Refused: the table is cl
 ![A terminal: the agent calls Minimal's call_api and lists the five roles closest to a Senior Engineer in Platform, with distances. Asked for the role_embedding table itself, it calls auto_read_rows, gets 403 Forbidden, and says the table is locked against agent reads.](01-terminal-ai-agent-vectors.jpg)
 *Claude Code in a terminal, with Minimal as its only tools.*
 
+{{< video id="CfvFImbyOcQ" title="How AI agents search MariaDB Cloud by meaning" >}}
+
+[Watch on YouTube](https://youtu.be/CfvFImbyOcQ)
+
 This post is the follow-up to [connecting AI agents to MariaDB Cloud with Minimal](../cloud-mariadb/). Same cloud service, same data, one new ingredient: MariaDB's built-in vector search. It is also the second MariaDB feature in this series that works through Minimal unchanged, after [table history](../mariadb-table-history/).
 
 ## MariaDB searches by meaning

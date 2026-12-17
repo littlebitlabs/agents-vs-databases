@@ -140,6 +140,7 @@ Loading the data and our REST tests used 0.07 of the free tier's 10 MCU-hours a 
 - [Custom APIs, in the Book of Minimal](https://littlebitlabs.com/docs/book-of-minimal/vol-2#ch-01-custom-api-and-definitions)
 - [Watch the demo](https://www.youtube.com/watch?v=1oVSOmVbtUA)
 - [The same setup on your own MariaDB](../minimal-on-mariadb/), step by step
+- [Search MariaDB Cloud by meaning](../mariadb-vector-search/): the follow-up, with vector search
 - [The Acme data](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/tidb/sql) loads on MariaDB Cloud without changes
 
 If something here does not match what you see, tell us: hello@littlebitlabs.com.

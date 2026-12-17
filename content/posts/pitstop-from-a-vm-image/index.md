@@ -1,6 +1,6 @@
 ---
 title: "Minimal Pitstop from a VM image: the full stack in one disk"
-description: "One QCOW2 disk with Pitstop 0.5.5 and every container image on it. Start a VM, open the install wizard over SSH, and get Minimal with sign-in, a gateway, a sample app and a dataset."
+description: "One QCOW2 disk with Pitstop 0.7.0 and every container image on it. Start a VM, open the install wizard over SSH, and get Minimal with sign-in, a gateway, a sample app and a dataset."
 date: 2026-12-12T01:00:00Z
 draft: false
 series: ["Minimal from a VM image"]
@@ -23,24 +23,24 @@ cover:
 
 ## Download and check
 
-Release 0.1.2 is public, no sign-in needed:
+Release 0.1.3, with Pitstop 0.7.0, is public, no sign-in needed:
 
 ```bash
-BASE=https://artifacts.littlebitlabs.com/api/packages/littlebitlabs/generic/minimal-pitstop-vm-image/0.1.2
-curl -fLO "$BASE/minimal-pitstop-0.5.5-ubuntu-24.04-amd64.qcow2"   # Intel/AMD, 2.2 GB
-curl -fLO "$BASE/minimal-pitstop-0.5.5-ubuntu-24.04-arm64.qcow2"   # ARM, 2.1 GB
+BASE=https://artifacts.littlebitlabs.com/api/packages/littlebitlabs/generic/minimal-pitstop-vm-image/0.1.3
+curl -fLO "$BASE/minimal-pitstop-0.7.0-ubuntu-24.04-amd64.qcow2"   # Intel/AMD, 2.4 GB
+curl -fLO "$BASE/minimal-pitstop-0.7.0-ubuntu-24.04-arm64.qcow2"   # ARM, 2.3 GB
 curl -fLO "$BASE/SHA256SUMS"
 sha256sum -c --ignore-missing SHA256SUMS      # macOS: shasum -a 256 -c --ignore-missing SHA256SUMS
 ```
 
-Import the `.qcow2` as the VM's disk, give it your SSH key through cloud-init, and start it. We have run it on QEMU (ARM) and on DigitalOcean (Intel/AMD); Proxmox, KVM/libvirt and OpenStack take the same format but we have not tried them yet.
+Import the `.qcow2` as the VM's disk, give it your SSH key through cloud-init, and start it. We have run 0.1.3 in local VMs on a Mac, and 0.1.2 also on DigitalOcean (Intel/AMD); Proxmox, KVM/libvirt and OpenStack take the same format but we have not tried them yet.
 
 ## Open the wizard
 
 The install wizard waits inside the VM. Open a tunnel, then ask for its one-time link:
 
 ```bash
-ssh -L 8070:localhost:8070 ubuntu@<vm>
+ssh -L 8070:127.0.0.1:8070 ubuntu@<vm>
 pitstop-url                   # on the VM: prints the wizard's link
 ```
 
@@ -91,10 +91,13 @@ If you can only reach the VM's console, set a password through cloud-init to log
 
 Every run used the published downloads, a real license, **Finish** and a reboot, in Local mode. The steps went through the wizard's own API from a script; the screenshots come from the same running VMs.
 
-- **ARM:** 38 of 38 checks, QEMU on an Apple silicon Mac.
-- **Intel/AMD:** 41 of 41, a DigitalOcean droplet with 2 vCPU and 4 GB.
+- **0.1.3 (Pitstop 0.7.0), ARM:** 35 of 35 first-start checks, and 44 of 44 with a real license, in a local VM.
+- **0.1.3, Intel/AMD:** 35 of 35 first-start checks, built and booted under emulation on a Mac. Not yet run with a real license, on real x86 hardware or on a cloud server.
+- **0.1.2 (Pitstop 0.5.5):** ARM 38 of 38 in QEMU on an Apple silicon Mac; Intel/AMD 41 of 41 on a DigitalOcean droplet with 2 vCPU and 4 GB.
+
+The screenshots are from 0.1.2.
 
 ## Next
 
 - [Pitstop Hosted](../pitstop-hosted-from-a-vm-image/): the same image on a public address with trusted certificates.
-- [Get the image](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages/generic/minimal-pitstop-vm-image/0.1.2) · [License portal](https://license.littlebitlabs.com) · [Talk to us](https://littlebitlabs.com/contact)
+- [Get the image](https://artifacts.littlebitlabs.com/littlebitlabs/-/packages/generic/minimal-pitstop-vm-image/0.1.3) · [License portal](https://license.littlebitlabs.com) · [Talk to us](https://littlebitlabs.com/contact)

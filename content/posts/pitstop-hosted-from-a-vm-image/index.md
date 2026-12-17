@@ -12,6 +12,8 @@ cover:
   relative: true
 ---
 
+> **Ran on release 0.1.2 (Pitstop 0.5.5).** Release 0.1.3, with Pitstop 0.7.0, is out, but Hosted mode and DigitalOcean have not been run on it yet; the steps below use 0.1.2. On 0.1.3, open the tunnel with `127.0.0.1` in place of `localhost`.
+
 [Pitstop in Local mode](../pitstop-from-a-vm-image/) answers on the VM only. **Hosted** mode puts it on a public address with trusted certificates, so people and apps reach it from anywhere over https, without a tunnel. Same image, same wizard; one different answer at the first step. We ran it on a DigitalOcean droplet; the steps are the same on any server with a public address.
 
 ## 1. Start the server

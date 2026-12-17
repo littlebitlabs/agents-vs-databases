@@ -1,5 +1,5 @@
 ---
-title: "MariaDB Cloud for AI agents: answers over MCP, not tables"
+title: "Connect AI agents to MariaDB Cloud with Minimal: answers, not tables"
 description: "Give AI agents a finished, masked answer from MariaDB Cloud over MCP, with every table closed. What to set up on the cloud side first, and what the agent saw."
 summary: "Give AI agents a finished, masked answer from MariaDB Cloud over MCP, with every table closed. What to set up on the cloud side first, and what the agent saw."
 date: 2026-12-17
@@ -9,7 +9,7 @@ series: ["Cloud Databases"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "MariaDB Cloud for AI agents: answers over MCP, not tables"
+  alt: "Connect AI agents to MariaDB Cloud with Minimal: answers, not tables"
   relative: true
 ---
 

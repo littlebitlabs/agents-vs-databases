@@ -1,5 +1,5 @@
 ---
-title: "Minimal for MariaDB: give AI agents answers, not tables"
+title: "Connect AI agents to MariaDB with Minimal: answers, not tables"
 description: "Minimal lets AI agents use the MariaDB your product already runs on: they get a finished, masked answer, the tables stay closed, and every call is recorded."
 summary: "Minimal lets AI agents use the MariaDB your product already runs on: they get a finished, masked answer, the tables stay closed, and every call is recorded."
 date: 2026-12-17
@@ -9,7 +9,7 @@ series: ["Database Quickstarts"]
 author: "Littlebit Labs"
 cover:
   image: "cover.png"
-  alt: "Minimal for MariaDB: give AI agents answers, not tables"
+  alt: "Connect AI agents to MariaDB with Minimal: answers, not tables"
   relative: true
 ---
 

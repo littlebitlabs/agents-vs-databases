@@ -5,8 +5,8 @@
   </defs>
   <rect width="1200" height="630" fill="url(#g)"/>
   <text x="80" y="110" fill="#a5b4fc" font-size="28" font-weight="600" letter-spacing="2">AGENTS VS DATABASES</text>
-  <text x="80" y="200" fill="#ffffff" font-size="64" font-weight="700">Minimal for MariaDB:</text>
-  <text x="80" y="275" fill="#ffffff" font-size="64" font-weight="700">give AI agents</text>
+  <text x="80" y="200" fill="#ffffff" font-size="64" font-weight="700">Connect AI agents to</text>
+  <text x="80" y="275" fill="#ffffff" font-size="64" font-weight="700">MariaDB with Minimal:</text>
   <text x="80" y="350" fill="#ffffff" font-size="64" font-weight="700">answers, not tables</text>
   <g font-size="26" font-weight="600">
     <rect x="80" y="430" width="230" height="86" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="2"/><text x="195.0" y="483" text-anchor="middle" fill="#ffffff">AI agent</text>

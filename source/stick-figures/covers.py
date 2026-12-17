@@ -31,6 +31,8 @@ COVERS = {
                       [box("AI agent"), MINIMAL, box("MariaDB Cloud", "mariadb")]),
     "mariadb-table-history": (AGENTS, ["Give AI agents answers", "from MariaDB's history,", "with Minimal"],
                               [box("AI agent"), MINIMAL, box("MariaDB (history)", "mariadb")]),
+    "mariadb-vector-search": (AGENTS, ["Let AI agents search", "MariaDB Cloud by meaning,", "with Minimal"],
+                              [box("AI agent"), MINIMAL, box("MariaDB Cloud (vectors)", "mariadb")]),
     "pitstop-make-it-yours": (AGENTS, ["Make Pitstop yours:", "serve your own", "database"],
                               [box("Your database"), MINIMAL, box("Your API")]),
     "pitstop-admin-over-tunnel": (AGENTS, ["Administer Pitstop", "through a private", "port"],

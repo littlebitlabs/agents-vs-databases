@@ -211,6 +211,7 @@ The same tables and custom APIs are available to your apps over REST, under the 
 - [Minimal for MySQL and MariaDB](https://littlebitlabs.com/products/minimal-core/mysql-mariadb)
 - [Custom APIs, in the Book of Minimal](https://littlebitlabs.com/docs/book-of-minimal/vol-2#ch-01-custom-api-and-definitions)
 - [Watch the demo](https://www.youtube.com/watch?v=1oVSOmVbtUA)
+- [Answers from MariaDB's history](../mariadb-table-history/): the follow-up, with system-versioned tables
 - [Put Minimal on a server](../minimal-vm-image/) with the VM image
 - [The Acme data](https://github.com/littlebitlabs/agents-vs-databases/tree/main/quickstarts/tidb/sql) loads on MariaDB without changes
 
